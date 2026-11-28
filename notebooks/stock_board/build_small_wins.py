@@ -4,6 +4,12 @@ S&P 500 Winning Record Checklist: paper trades that are closed as soon as they a
 On each weekly signal day EVERY stock that passes the checks (stock_screen.py) and has no open trade is bought. No
 qualifying stock, no trade. (Until 2026-11-28, before anything was bought, only the top one was taken.)
 
+Two views of the same picks:
+  all picks  : every pick is listed and scored win or loss (one share from its first buying close) -- the strategy's record;
+  your money : at most S$100 goes in per trading day (share plus buy fee). Whole shares only. A pick is bought, in rank
+               order, on the first of its first 5 trading days on which one share fits what is left of that day's S$100;
+               otherwise it is never bought (it stays listed and scored).
+
 Locked exit (2026-11-28):
   buy ONE share at the first close after the trade is logged (set 2026-11-28, before anything was bought);
   sell at the first daily close where the US$ profit after fees is 5% or more of the cost;
@@ -33,6 +39,8 @@ HTML_PATH = HERE / "stock_board.html"
 MIN_COVERAGE = 0.95   # share of the universe that must have a price on the latest day, else nothing is logged
 
 SHARES = 1            # one share of each pick: the aim is to test whether the strategy works, with small money
+DAY_LIMIT_SGD = 100.0 # most money put in on one trading day, buy fee included
+BUY_WINDOW = 5        # trading days (from the first buying close) in which a pick can still be bought
 TARGET = 0.05         # sell once the profit after fees reaches this share of the cost
 LIMIT = 252           # trading days
 FEE_USD = 1.0         # per order
@@ -41,9 +49,11 @@ SLIP = 0.0005
 TRACKS = {"stock": "Unbeaten Stock"}
 COLS = ["track", "signal_date", "ticker", "name", "sector", "logged_at_utc", "status", "market_on", "n_pass",
         "stock_wins", "same_wins", "market_wins", "entry_date", "entry_px_usd", "usdsgd_entry", "shares", "cost_sgd",
-        "exit_date", "exit_reason", "days_held", "net_pct", "win", "pnl_sgd"]
+        "exit_date", "exit_reason", "days_held", "net_pct", "win", "pnl_sgd",
+        "buy_status", "buy_note", "buy_date", "buy_px_usd", "buy_usdsgd", "buy_cost_sgd", "buy_exit_date",
+        "buy_exit_reason", "buy_days_held", "buy_net_pct", "buy_win", "buy_pnl_sgd"]
 TEXT_COLS = ["track", "signal_date", "ticker", "name", "sector", "logged_at_utc", "status", "entry_date", "exit_date",
-             "exit_reason"]
+             "exit_reason", "buy_status", "buy_note", "buy_date", "buy_exit_date", "buy_exit_reason"]
 
 
 # ---------------------------------------------------------------- data
@@ -185,6 +195,73 @@ def fill_and_close(log, spy, x, raw, fx):
     return log
 
 
+def spend(log, spy, x, raw, fx):
+    """The S$100-a-day money account: which listed picks actually get bought, and when each bought share is sold."""
+    dates = spy.index
+    picks = log[log.status.isin(["OPEN", "SOLD"])]
+    log.loc[picks.index[picks.buy_status.isna()], "buy_status"] = "WAITING"
+    waiting = log[log.buy_status == "WAITING"]
+    if len(waiting):
+        for k in range(dates.get_loc(pd.Timestamp(waiting.entry_date.min())), len(dates)):
+            d = dates[k]
+            ds = str(d.date())
+            left = DAY_LIMIT_SGD - sum(r.buy_cost_sgd + FEE_USD * r.buy_usdsgd for r in log[log.buy_date == ds].itertuples())
+            for i, r in log[log.buy_status == "WAITING"].sort_index().iterrows():   # log order = signal day, then rank
+                age = k - dates.get_loc(pd.Timestamp(r.entry_date))
+                if age < 0 or age >= BUY_WINDOW:
+                    continue
+                px, rate = raw.at[d, r.ticker], float(fx.at[d])
+                if not np.isfinite(px):
+                    continue
+                need = (SHARES * px + FEE_USD) * rate
+                if need <= left:
+                    left -= need
+                    log.loc[i, ["buy_status", "buy_date"]] = ["BOUGHT", ds]
+                    log.loc[i, ["buy_px_usd", "buy_usdsgd", "buy_cost_sgd"]] = [round(float(px), 4), round(rate, 5),
+                                                                              round(SHARES * float(px) * rate, 2)]
+                    log.loc[i, "buy_note"] = np.nan
+                else:
+                    over = need > DAY_LIMIT_SGD
+                    if not over or pd.isna(log.at[i, "buy_note"]):
+                        log.loc[i, "buy_note"] = "one share over S$100" if over else "day's S$100 already used"
+        for i, r in log[log.buy_status == "WAITING"].iterrows():
+            if len(dates) - 1 - dates.get_loc(pd.Timestamp(r.entry_date)) >= BUY_WINDOW - 1:
+                log.loc[i, "buy_status"] = "NOT_BOUGHT"
+    for i, r in log[(log.buy_status == "BOUGHT") & log.buy_exit_date.isna()].iterrows():
+        e = dates.get_loc(pd.Timestamp(r.buy_date))
+        closes = x[r.ticker].iloc[e:].ffill().values
+        res = exit_scan(closes, r.buy_cost_sgd / r.buy_usdsgd)
+        if res:
+            held, net, why = res
+            d1 = dates[e + held]
+            money_row = pd.Series(dict(cost_sgd=r.buy_cost_sgd, usdsgd_entry=r.buy_usdsgd))
+            pnl = sgd_profit(money_row, closes[held] / closes[0], float(fx.at[d1]))
+            log.loc[i, ["buy_exit_date", "buy_exit_reason"]] = [str(d1.date()), why]
+            log.loc[i, ["buy_days_held", "buy_net_pct", "buy_win", "buy_pnl_sgd"]] = [
+                held, round(100 * net, 3), float(pnl > 0), round(pnl, 2)]
+    return log
+
+
+def money_view(log):
+    """The bought picks only, shaped like the pick log, using the money account's own dates and prices."""
+    b = log[log.buy_status == "BOUGHT"]
+    v = pd.DataFrame({"track": b.track, "ticker": b.ticker, "name": b["name"], "signal_date": b.signal_date,
+                      "status": np.where(b.buy_exit_date.notna(), "SOLD", "OPEN"), "entry_date": b.buy_date,
+                      "entry_px_usd": b.buy_px_usd, "usdsgd_entry": b.buy_usdsgd, "shares": SHARES,
+                      "cost_sgd": b.buy_cost_sgd, "exit_date": b.buy_exit_date, "exit_reason": b.buy_exit_reason,
+                      "days_held": b.buy_days_held, "net_pct": b.buy_net_pct, "win": b.buy_win, "pnl_sgd": b.buy_pnl_sgd},
+                     index=b.index)
+    return v
+
+
+def money_word(r):
+    if r.buy_status == "BOUGHT":
+        return f"<b style='color:var(--gold)'>bought</b> {day(r.buy_date)} for S${r.buy_cost_sgd:,.2f}"
+    if r.buy_status == "NOT_BOUGHT":
+        return f"not bought <small>({escape(str(r.buy_note))})</small>"
+    return "waiting"
+
+
 def sgd_profit(r, gross, rate_now):
     """S$ that comes back minus S$ put in, after buy fee, sell fee and slippage."""
     cost_usd = r.cost_sgd / r.usdsgd_entry
@@ -283,23 +360,32 @@ def table(head, rows, empty):
             + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + "</table></div>")
 
 
-def scoreboard(pos, tied):
-    sold, open_ = pos[pos.status == "SOLD"], pos[pos.status == "OPEN"]
-    wins = int(sold.win.sum()) if len(sold) else 0
-    net = float(pos.now_pnl.sum()) if len(pos) else 0.0
-    rows = [["Trades bought", f"{len(pos)}"], ["Open now", f"{len(open_)}"], ["Sold", f"{len(sold)}"],
-            ["Results", f"{wins} won, {len(sold)-wins} lost"],
-            ["Hit rate", f"<b>{wins/len(sold):.0%}</b>" if len(sold) else "none sold yet"],
-            ["Profit from sold trades", money(float(sold.now_pnl.sum()) if len(sold) else 0.0)],
-            ["Average per sold trade", money(float(sold.now_pnl.mean())) if len(sold) else "&ndash;"],
-            ["Open trades now", money(float(open_.now_pnl.sum()) if len(open_) else 0.0)],
-            ["Net profit after fees", f'<b style="color:{col(net)}">{money(net)}</b>'],
-            ["Money tied up now", money(float(open_.cost_sgd.sum()) if len(open_) else 0.0, False)],
-            ["Most money tied up at once", money(0.0 if tied is None else float(tied.sum(axis=1).max()), False)]]
-    return table(["", "Paper account"], rows, "")
+def scoreboard(pos, mpos, mtied):
+    def stats(p):
+        sold = p[p.status == "SOLD"]
+        open_ = p[p.status == "OPEN"]
+        wins = int(sold.win.sum()) if len(sold) else 0
+        return sold, open_, [f"{len(p)}", f"{len(open_)}", f"{len(sold)}", f"{wins} won, {len(sold)-wins} lost",
+                             f"<b>{wins/len(sold):.0%}</b>" if len(sold) else "none finished yet",
+                             f"{sold.now_net.mean():+.1f}%" if len(sold) else "&ndash;"]
+    _, _, a = stats(pos)
+    sold, open_, m = stats(mpos)
+    net = float(mpos.now_pnl.sum()) if len(mpos) else 0.0
+    dash = "&ndash;"
+    a += [dash] * 5
+    m += [money(float(sold.now_pnl.sum()) if len(sold) else 0.0),
+          money(float(open_.now_pnl.sum()) if len(open_) else 0.0),
+          f'<b style="color:{col(net)}">{money(net)}</b>',
+          money(float(open_.cost_sgd.sum()) if len(open_) else 0.0, False),
+          money(0.0 if mtied is None else float(mtied.sum(axis=1).max()), False)]
+    names = ["Picks", "Open now", "Finished (sold)", "Results", "Hit rate", "Average return per finished pick",
+             "Profit from sold trades", "Open trades now", "Net profit after fees", "Money tied up now",
+             "Most money tied up at once"]
+    return table(["", "All picks (the strategy's record)", "Your money (S$100 a day)"],
+                 [[n, x_, y_] for n, x_, y_ in zip(names, a, m)], "")
 
 
-def render(log, pos, prof, tied, M, mask, score, tickers, info, spy, raw, fx, now_utc):
+def render(log, pos, mpos, mprof, mtied, M, mask, score, tickers, info, spy, raw, fx, now_utc):
     w = len(M["dates"]) - 1
     sig = M["dates"][w]
     left = max(1, 5 - (len(spy) - 1 - M["iw"][w]))
@@ -314,32 +400,31 @@ def render(log, pos, prof, tied, M, mask, score, tickers, info, spy, raw, fx, no
             return f'<div class="card"><div class="big">No new picks this week</div><div class="muted">{why}.</div></div>'
         rows = []
         for r in this.itertuples():
+            px = float(raw[r.ticker].dropna().iloc[-1])
             if isinstance(r.entry_date, str):
-                cost_usd = r.cost_sgd / r.usdsgd_entry
-                goal = r.entry_px_usd * (1 + TARGET + 2 * FEE_USD / cost_usd + SLIP)
-                buy = f"{day(r.entry_date)} @ US${r.entry_px_usd:,.2f}"
-                shares, cost, sell = f"{int(r.shares)}", f"S${r.cost_sgd:,.2f}", f"US${goal:,.2f}"
+                scored = f"{day(r.entry_date)} @ US${r.entry_px_usd:,.2f}"
+                cost, mine = f"S${r.cost_sgd:,.2f}", money_word(r)
             else:
-                px = float(raw[r.ticker].dropna().iloc[-1])
-                buy, shares, cost, sell = "next close", f"{SHARES}", f"about S${SHARES*px*fx.iloc[-1]:,.0f}", "5% above buy, after fees"
+                scored = "next close"
+                est = (SHARES * px + FEE_USD) * float(fx.iloc[-1])
+                cost = f"about S${SHARES*px*fx.iloc[-1]:,.0f}"
+                mine = "to buy if it fits the day's S$100" if est <= DAY_LIMIT_SGD else "over S$100 at the latest price"
             rows.append([f"<b class='gold'>{escape(r.ticker)}</b> <small>{escape(str(r.name_))}</small>",
-                         f"{int(r.stock_wins)}/{B.N_STOCK}", f"{int(r.same_wins)}/{B.N_SAME}", buy, shares, cost, sell])
+                         f"{int(r.stock_wins)}/{B.N_STOCK}", f"{int(r.same_wins)}/{B.N_SAME}", scored, cost, mine])
         return (f'<div class="card"><div class="big">{len(this)} pick(s) this week</div>'
-                f'<div class="muted">signal {day(sig)} &middot; market record {int(mkt)}/{B.N_MKT} (needs {B.MIN_MKT})</div>'
-                + table(["Stock", f"Stock record (needs {B.MIN_STOCK})", f"Same conditions (needs {B.MIN_SAME})", "Bought", "Shares", "Cost", "Sells at"], rows, "")
+                f'<div class="muted">signal {day(sig)} &middot; market record {int(mkt)}/{B.N_MKT} (needs {B.MIN_MKT}) &middot; each sells 5% above its buy, after fees</div>'
+                + table(["Stock", f"Stock record (needs {B.MIN_STOCK})", f"Same conditions (needs {B.MIN_SAME})", "Scored from", "One share", "Your money"], rows, "")
                 + '</div>')
 
     name = lambda r: f'<b>{escape(r.ticker)}</b> <small>{escape(str(r["name"]))}</small>'
     pend = log[log.status == "PENDING_ENTRY"]
-    open_rows = [[name(r), day(r.signal_date), "waiting for its buying close"] + ["&ndash;"] * 6 for _, r in pend.iterrows()]
+    open_rows = [[name(r), day(r.signal_date), "waiting for its buying close"] + ["&ndash;"] * 4 for _, r in pend.iterrows()]
     for _, r in (pos[pos.status == "OPEN"].sort_values("entry_date").iterrows() if len(pos) else []):
-        open_rows.append([name(r), day(r.signal_date), f"{day(r.entry_date)} @ US${r.entry_px_usd:,.2f}", f"{int(r.shares)}",
-                          f"S${r.cost_sgd:,.2f}", f'<span style="color:{col(r.now_net)}">{r.now_net:+.1f}%</span>',
-                          f"{max(0.0, 100*TARGET - r.now_net):.1f} pts",
-                          f'<span style="color:{col(r.now_pnl)}">{money(r.now_pnl)}</span>', f"{int(r.held)}/{LIMIT}"])
-    sold_rows = [[name(r), f"{day(r.entry_date)} &rarr; {day(r.exit_date)}", f"{int(r.days_held)}", f"S${r.cost_sgd:,.2f}",
-                  r.exit_reason, f'<span style="color:{col(r.pnl_sgd)}">{"WIN" if r.win else "LOSS"}</span>',
-                  f"{r.net_pct:+.1f}%", f'<span style="color:{col(r.pnl_sgd)}">{money(r.pnl_sgd)}</span>']
+        open_rows.append([name(r), day(r.signal_date), f"{day(r.entry_date)} @ US${r.entry_px_usd:,.2f}",
+                          f'<span style="color:{col(r.now_net)}">{r.now_net:+.1f}%</span>',
+                          f"{max(0.0, 100*TARGET - r.now_net):.1f} pts", f"{int(r.held)}/{LIMIT}", money_word(r)])
+    sold_rows = [[name(r), f"{day(r.entry_date)} &rarr; {day(r.exit_date)}", f"{int(r.days_held)}", r.exit_reason,
+                  f'<span style="color:{col(r.net_pct)}">{"WIN" if r.win else "LOSS"}</span>', f"{r.net_pct:+.1f}%", money_word(r)]
                  for _, r in (pos[pos.status == "SOLD"].sort_values("exit_date", ascending=False).iterrows() if len(pos) else [])]
     busy = set(log[log.status.isin(["OPEN", "PENDING_ENTRY"])].ticker)
     passing = [[f"{n}", f"<b>{tickers[j]}</b> <small>{escape(str(info.at[tickers[j], 'name']))}</small>",
@@ -379,26 +464,27 @@ def render(log, pos, prof, tied, M, mask, score, tickers, info, spy, raw, fx, no
 <h2>This week's picks</h2>{card()}
 <div class="note">Market check: <b style="color:{col(1 if on else -1)}">{"ON" if on else "OFF"}</b> ({int(mkt)}/{B.N_MKT}). Next weekly check in {left} trading day(s).</div>
 
-<h2>Net profit</h2><div class="card">{chart(pos, prof)}</div>
+<h2>Net profit &mdash; your money</h2><div class="card">{chart(mpos, mprof)}</div>
 
-<h2>Scoreboard</h2><div class="card">{scoreboard(pos, tied)}</div>
+<h2>Scoreboard</h2><div class="card">{scoreboard(pos, mpos, mtied)}</div>
 
-<h2>Trades we are on</h2><div class="card">{table(["Trade", "Signal", "Bought", "Shares", "Cost", "Ahead after fees", "To target", "Profit now", "Days held"], open_rows, "No open trades.")}</div>
+<h2>Picks we are on</h2><div class="card">{table(["Pick", "Signal", "Scored from", "Ahead after fees", "To target", "Days held", "Your money"], open_rows, "No open picks.")}</div>
 
-<h2>Sold trades</h2><div class="card">{table(["Trade", "Held", "Days", "Cost", "Sold because", "Result", "Net US$", "Profit"], sold_rows, "Nothing sold yet.")}</div>
+<h2>Finished picks</h2><div class="card">{table(["Pick", "Held", "Days", "Sold because", "Result", "Net US$", "Your money"], sold_rows, "Nothing finished yet.")}</div>
 
 <h2>Stocks passing on {day(sig)}</h2><div class="card">{table(["Rank", "Stock", "Stock record", "Same conditions", "Latest price", ""], passing, "No stock passes this week.")}</div>
 
 <h2>Weekly log</h2><div class="card">{table(["Signal day", "Bought", "Stocks passing", "Sold so far"], history, "Nothing logged yet.")}</div>
 
 <h2>The rules</h2><div class="card">
-<p><b>Buy:</b> one share of each, at the first close after it is logged. Every stock that passes on the weekly signal day is bought, unless it already has an open trade.</p>
+<p><b>Picks:</b> each is scored on one share from the first close after it is logged. Every stock that passes on the weekly signal day is bought, unless it already has an open trade.</p>
+<p style="margin-top:8px"><b>Your money:</b> at most S$100 goes in per trading day, buy fee included, in whole shares. A pick is bought, in rank order, on the first of its first 5 trading days on which one share fits; otherwise it is never bought. Every pick is still listed and scored win or loss.</p>
 <p style="margin-top:8px"><b>Sell:</b> at the first daily close that is 5% or more ahead in US$ after fees. If that has not happened after 252 trading days, sell then.</p>
 <p style="margin-top:8px"><b>Win:</b> more S$ comes back than went in. Fees assumed: US$1 to buy, US$1 to sell, 0.05% slippage. Profit includes dividends and the USD/SGD move.</p>
 <p style="margin-top:8px"><b>Which stock:</b> counting 12-month holds started weekly, the stock won {B.MIN_STOCK}+ of its last {B.N_STOCK}; {B.MIN_SAME}+ of its last {B.N_SAME} that began with the market on today's side of its 200-day average; and the market won {B.MIN_MKT}+ of its last {B.N_MKT}. Every one that passes is bought.</p>
 <h2 style="margin-top:18px">Past test (not the live record)</h2>
 {table(["Period", "Trades", "Ended in profit", "Average per trade, share of money put in"], [["2008&ndash;2016", "804", "90.2%", "+3.9%"], ["2017 onward", "126", "88.9%", "+3.4%"]], "")}
-<div class="note">The past test put about S$1,000 in each trade; with one share, the US$1 fees weigh more on cheap shares and expensive shares count for more in the S$ profit. It sold at closing prices and left out currency moves. The 5% target and the stock rule were both chosen after looking at the later years, and the test covers only companies in the S&amp;P 500 today, so expect weaker live results. Nothing here is investment advice and nothing is traded.</div></div>
+<div class="note">The past test covers all picks, with about S$1,000 in each trade and no daily limit; it does not show what a S$100-a-day account would have made. With one share, the US$1 fees weigh more on cheap shares. It sold at closing prices and left out currency moves. The 5% target and the stock rule were both chosen after looking at the later years, and the test covers only companies in the S&amp;P 500 today, so expect weaker live results. Nothing here is investment advice and nothing is traded.</div></div>
 </div></body></html>"""
     HTML_PATH.write_text(html, encoding="utf-8")
 
@@ -418,9 +504,11 @@ def main():
     now = pd.Timestamp.now(tz="UTC")
     log = log_new_weeks(load_log(), M, mask, score, tickers, info, now)
     log = fill_and_close(log, spy, x, raw, fx)
+    log = spend(log, spy, x, raw, fx)
     log.to_csv(LOG_PATH, index=False)
-    pos, prof, tied = positions(log, spy, x, fx)
-    render(log, pos, prof, tied, M, mask, score, tickers, info, spy, raw, fx, now)
+    pos, _, _ = positions(log, spy, x, fx)
+    mpos, mprof, mtied = positions(money_view(log), spy, x, fx)
+    render(log, pos, mpos, mprof, mtied, M, mask, score, tickers, info, spy, raw, fx, now)
     week = log[log.signal_date == str(M["dates"][-1].date())]
     print(f"Stock checklist: prices to {spy.index[-1].date()} | signal {M['dates'][-1].date()} | "
           f"{', '.join(week.ticker.dropna()) or 'no new picks'} | {int(log.status.eq('PENDING_ENTRY').sum())} waiting, "
