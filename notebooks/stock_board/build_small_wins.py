@@ -227,29 +227,46 @@ def day(s):
 
 
 GOLD = "#C9A84C"
+DASH = 'stroke-dasharray="6,3"'
 
 
-def chart(prof):
-    w, h, l, r_, t, b = 900, 240, 74, 14, 14, 26
-    if prof is None or len(prof) < 2:
-        return '<div class="empty">The profit line starts once a trade has been bought and a later close is in.</div>'
-    lo, hi = min(0.0, prof.values.min()), max(0.0, prof.values.max())
+def chart(pos, prof):
+    """Football-style net profit line (profit from SOLD trades, adding up as each is sold) plus the same figure with open
+    trades included. Before anything is bought it shows an empty axis at S$0."""
+    w, h, l, r_, t, b = 900, 240, 74, 20, 14, 26
+    frame = f'<svg viewBox="0 0 {w} {h}" style="width:100%;height:auto;" role="img" aria-label="Net paper profit over time">'
+    if prof is None or not len(prof):
+        return (f'{frame}<line x1="{l}" y1="{h/2}" x2="{w-r_}" y2="{h/2}" stroke="#2C302C"/>'
+                f'<text x="{l-8}" y="{h/2+4}" text-anchor="end" font-size="11" fill="#7A8F7A">S$0</text></svg>'
+                '<div class="legend">The line starts with the first trade bought.</div>')
+    sold = pd.Series(0.0, prof.index)
+    for r in pos[pos.status == "SOLD"].itertuples():
+        sold[sold.index >= pd.Timestamp(r.exit_date)] += r.pnl_sgd
+    total = prof.sum(axis=1)
+    lo = min(0.0, float(sold.min()), float(total.min()))
+    hi = max(0.0, float(sold.max()), float(total.max()))
     span = (hi - lo) or 1.0
     n = len(prof)
-    xa = lambda i: l + i / (n - 1) * (w - l - r_)
+    xa = lambda i: l + (i / (n - 1) if n > 1 else 0.5) * (w - l - r_)
     ya = lambda v: h - b - (v - lo) / span * (h - t - b)
-    line = lambda c, colr: (f'<polyline points="{" ".join(f"{xa(i):.1f},{ya(v):.1f}" for i, v in enumerate(prof[c]))}" '
-                            f'fill="none" stroke="{colr}" stroke-width="2"/>')
+    colr = "#4DB87A" if sold.iloc[-1] >= 0 else "#E05555"
+
+    def line(series, c, extra=""):
+        pts = " ".join(f"{xa(i):.1f},{ya(v):.1f}" for i, v in enumerate(series))
+        return (f'<polyline points="{pts}" fill="none" stroke="{c}" stroke-width="2" {extra}/>'
+                f'<circle cx="{xa(n-1):.1f}" cy="{ya(series.iloc[-1]):.1f}" r="4" fill="{c}"/>')
+
     labels = "".join(
         f'<text x="{l-8}" y="{ya(v)+4:.1f}" text-anchor="end" font-size="11" fill="#7A8F7A">'
         f'{"+" if v > 0 else "&minus;" if v < 0 else ""}S${abs(v):,.0f}</text>'
         for v in sorted({0.0, lo, hi}) if v == 0 or abs(ya(v) - ya(0)) > 13)
-    ends = (f'<text x="{l}" y="{h-6}" font-size="11" fill="#7A8F7A">{day(prof.index[0])}</text>'
-            f'<text x="{w-r_}" y="{h-6}" text-anchor="end" font-size="11" fill="#7A8F7A">{day(prof.index[-1])}</text>')
-    return (f'<svg viewBox="0 0 {w} {h}" style="width:100%;height:auto;" role="img" aria-label="Net paper profit over time">'
-            f'<line x1="{l}" y1="{ya(0):.1f}" x2="{w-r_}" y2="{ya(0):.1f}" stroke="#2C302C" stroke-dasharray="3,3"/>'
-            f'{labels}{ends}{line("stock", GOLD)}</svg>'
-            f'<div class="legend"><span style="color:{GOLD}">&#9644;</span> Net profit after fees, sold and open trades</div>')
+    ends = f'<text x="{l}" y="{h-6}" font-size="11" fill="#7A8F7A">{day(prof.index[0])}</text>'
+    if n > 1:
+        ends += f'<text x="{w-r_}" y="{h-6}" text-anchor="end" font-size="11" fill="#7A8F7A">{day(prof.index[-1])}</text>'
+    return (f'{frame}<line x1="{l}" y1="{ya(0):.1f}" x2="{w-r_}" y2="{ya(0):.1f}" stroke="#2C302C" stroke-dasharray="3,3"/>'
+            f'{labels}{ends}{line(total, GOLD, DASH)}{line(sold, colr)}</svg>'
+            f'<div class="legend"><span style="color:{colr}">&#9644;</span> Net profit from sold trades ({money(float(sold.iloc[-1]))}) &nbsp; '
+            f'<span style="color:{GOLD}">&#9473; &#9473;</span> Including open trades ({money(float(total.iloc[-1]))}) &nbsp; after fees</div>')
 
 
 def table(head, rows, empty):
@@ -355,7 +372,9 @@ def render(log, pos, prof, tied, M, mask, score, tickers, info, spy, raw, fx, no
 <h2>This week's pick</h2>{card()}
 <div class="note">Market check: <b style="color:{col(1 if on else -1)}">{"ON" if on else "OFF"}</b> ({int(mkt)}/{B.N_MKT}). Next weekly check in {left} trading day(s).</div>
 
-<h2>Scoreboard</h2><div class="card">{scoreboard(pos, tied)}<div style="margin-top:14px">{chart(prof)}</div></div>
+<h2>Net profit</h2><div class="card">{chart(pos, prof)}</div>
+
+<h2>Scoreboard</h2><div class="card">{scoreboard(pos, tied)}</div>
 
 <h2>Trades we are on</h2><div class="card">{table(["Trade", "Signal", "Bought", "Shares", "Cost", "Ahead after fees", "To target", "Profit now", "Days held"], open_rows, "No open trades.")}</div>
 
