@@ -1,357 +1,54 @@
-<title>Stock Dip Board &mdash; CPE Framework</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rule B Stock Picks</title>
 <style>
-  :root{
-    --bg:#0C0E0D; --card:#141614; --card2:#1B1E1B; --border:#2C302C; --border2:#3A3F3A;
-    --text:#DDE8DD; --muted:#7A8F7A; --faint:#1B1E1B;
-    --gold:#C9A84C; --green:#4DB87A; --red:#E05555; --warn:#E8A020;
-    --mono:'IBM Plex Mono',monospace; --serif:'DM Serif Display',serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--text);font-size:14px;}
-  a{color:var(--gold);text-decoration:none;}
-  .page{max-width:1000px;margin:0 auto;padding:32px 24px 80px;}
-  .header{background:linear-gradient(160deg,#141614,#1B1E1B);border:1px solid var(--border2);
-           border-radius:16px;padding:32px 40px;margin-bottom:28px;
-           display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;}
-  .h-title{font-family:var(--serif);font-size:28px;color:var(--text);margin-bottom:6px;}
-  .h-title em{font-style:italic;color:var(--gold);}
-  .h-sub{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
-  .h-meta{font-size:12px;color:var(--muted);}
-  .h-badge{background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);
-            border-radius:12px;padding:12px 20px;text-align:center;}
-  .h-badge-num{font-family:var(--mono);font-size:28px;font-weight:600;color:var(--gold);}
-  .h-badge-label{font-size:10px;color:var(--muted);display:block;margin-top:2px;letter-spacing:.1em;text-transform:uppercase;}
-  .section{margin-bottom:28px;}
-  .section-title{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
-  .card{background:var(--card);border-radius:14px;border:1px solid var(--border);padding:20px 24px;}
-  .tilt-table{width:100%;border-collapse:collapse;}
-  .tilt-table th{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
-                  padding:10px 14px;border-bottom:2px solid var(--border);text-align:left;background:var(--faint);}
-  .tilt-table td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:middle;}
-  .tilt-table tr:last-child td{border-bottom:none;}
-  .tilt-table tr:hover td{background:var(--card2);}
-  .ac-cell{display:flex;align-items:center;gap:10px;}
-  .ac-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
-  .ac-name{font-weight:600;font-size:13px;color:var(--text);}
-  .ac-desc{font-size:10px;color:var(--muted);margin-top:2px;}
-  .tilt-pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:100px;font-family:var(--mono);font-size:9px;
-              font-weight:600;letter-spacing:.06em;white-space:nowrap;}
-  .weight-bar-bg{background:var(--border);border-radius:4px;height:6px;display:inline-block;vertical-align:middle;margin-top:4px;}
-  .weight-bar-fill{height:100%;border-radius:4px;}
-  .buy-stats{display:flex;gap:18px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);
-              font-family:var(--mono);font-size:11px;color:var(--text);flex-wrap:wrap;}
-  .buy-stat-l{color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.06em;}
-  .note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:10px;}
-  .disclaimer{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-size:11px;
-               color:var(--muted);line-height:1.7;margin-top:28px;}
-  .disclaimer code{font-family:var(--mono);background:var(--card2);border:1px solid var(--border);border-radius:4px;
-               padding:1px 5px;font-size:10.5px;color:var(--text);}
-  .mono{font-family:var(--mono);}
-  @media(max-width:700px){ .header{grid-template-columns:1fr;} .page{padding:16px 12px 60px;} }
-</style>
-<div class="page">
+ :root{--bg:#0C0E0D;--card:#141614;--card2:#1B1E1B;--border:#2C302C;--text:#DDE8DD;--muted:#7A8F7A;--gold:#C9A84C;--green:#4DB87A;--red:#E05555;
+   --mono:'IBM Plex Mono',ui-monospace,monospace}
+ *{box-sizing:border-box;margin:0;padding:0} body{background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif}
+ .page{max-width:1000px;margin:0 auto;padding:32px 16px 70px}
+ .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
+ h1{font:400 28px 'DM Serif Display',Georgia,serif} h1 em{color:var(--gold)}
+ h2{font:600 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:28px 0 12px}
+ .muted,small{color:var(--muted);font-size:12px} .gold{color:var(--gold)} .big{font-size:22px;font-weight:600}
+ .stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:14px;font-family:var(--mono);font-size:14px}
+ .stats label{display:block;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+ .note{margin-top:12px;font-size:12px;color:var(--muted)} .empty{color:var(--muted);padding:10px 0;text-align:center}
+ .scroll{overflow-x:auto} table{width:100%;border-collapse:collapse;font-size:12px}
+ th{font:600 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:2px solid var(--border);white-space:nowrap}
+ td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top} tr:last-child td{border-bottom:none}
+ .legend{font-size:11px;color:var(--muted);margin-top:6px} details summary{cursor:pointer;color:var(--gold)}
+</style></head><body><div class="page">
+<div class="card"><h1>Rule B <em>Stock Picks</em></h1>
+<div class="muted">Paper portfolio only, no real money &middot; locked 28 Nov 2026 &middot; updated 28 Nov 2026, 22:46 SGT &middot; prices to 27 Nov 2026 &middot; 495 S&amp;P 500 stocks scanned</div></div>
 
-<div class="header">
-  <div>
-    <div class="h-sub">CPE Framework &mdash; Stock Board</div>
-    <div class="h-title">ETF <em>Dip &amp; Volatility</em> Checklist</div>
-    <div class="h-meta">Updated: 2026-11-28 15:42 SGT &nbsp;.&nbsp; prices through Fri 27 Nov 2026 (US close)
-      &nbsp;.&nbsp; 52 ETFs scanned &nbsp;.&nbsp; 21-bar bets only</div>
-  </div>
-  <div class="h-badge"><div class="h-badge-num">10</div><span class="h-badge-label">Qualifying Now</span></div>
-</div>
+<h2>This week's pick</h2><div class="card"><div class="big"><span class="gold">APH</span> Amphenol</div><div class="muted">Information Technology &middot; signal 24 Nov 2026 &middot; held 252 trading days</div><div class="stats"><div><label>Stock record</label>156/156 <small>needs 154</small></div><div><label>Same conditions</label>104/104 <small>needs 96</small></div><div><label>Market record</label>103/104 <small>needs 102</small></div></div><div class="note">To be bought on paper at the first close after 2026-11-28 14:39 UTC (about 1 share(s), S$96.95 at the latest price).</div>
+<div class="note">Market check this week: <b style="color:var(--green)">ON</b> (103/104). Next weekly signal in 3 trading day(s).</div></div>
 
-<div class="section">
-  <div class="section-title">Qualifying ETFs &mdash; 21-bar bet: target +0.5&sigma; before stop &minus;1.5&sigma;</div>
-  <div class="card" style="padding:0;overflow:hidden;">
-    <table class="tilt-table"><thead><tr>
-      <th style="width:300px">ETF</th><th>Status</th><th>1-month drop</th><th>Volatility</th>
-      <th style="text-align:right">Last close</th><th style="text-align:right">Target</th><th style="text-align:right">Stop</th><th>Horizon</th>
-    </tr></thead><tbody>
-        <tr>
-          <td><div class="ac-cell"><span class="ac-dot" style="background:var(--gold);"></span>
-            <div><div class="ac-name">ARKK <span style="color:var(--muted);font-weight:400;">&middot; ARK Innovation ETF</span></div>
-            <div class="ac-desc">Sector ETFs: backtest hit 77% vs 69% always-long, n=2650</div></div></div></td>
-          <td><span class="tilt-pill" style="color:var(--green);background:rgba(77,184,122,0.12);border:1px solid rgba(77,184,122,0.3);">IN PLAY since 2026-11-27</span></td>
-          <td class="mono">-19.3% <div class="weight-bar-bg" style="width:64px;"><div class="weight-bar-fill" style="width:100%;background:var(--red);"></div></div><div class="ac-desc">bottom 5% of its own 5y</div></td>
-          <td class="mono">1.61&times; <div class="weight-bar-bg" style="width:64px;"><div class="weight-bar-fill" style="width:56%;background:var(--gold);"></div></div><div class="ac-desc">top 5% of its own 5y</div></td>
-          <td class="mono" style="text-align:right;">69.50</td>
-          <td class="mono" style="text-align:right;color:var(--green);">74.16<div class="ac-desc">+6.7%</div></td>
-          <td class="mono" style="text-align:right;color:var(--red);">55.52<div class="ac-desc">-20.2%</div></td>
-          <td class="mono" style="font-size:11px;">21 bars<div class="ac-desc">about Mon 28 Dec 2026</div></td>
-        </tr>
-        <tr>
-          <td><div class="ac-cell"><span class="ac-dot" style="background:var(--gold);"></span>
-            <div><div class="ac-name">XLK <span style="color:var(--muted);font-weight:400;">&middot; Technology SPDR</span></div>
-            <div class="ac-desc">Sector ETFs: backtest hit 77% vs 69% always-long, n=2650</div></div></div></td>
-          <td><span class="tilt-pill" style="color:var(--green);background:rgba(77,184,122,0.12);border:1px solid rgba(77,184,122,0.3);">IN PLAY since 2026-11-27</span></td>
-          <td class="mono">-16.2% <div class="weight-bar-bg" style="width:64px;"><div class="weight-bar-fill" style="width:100%;background:var(--red);"></div></div><div class="ac-desc">bottom 0% of its own 5y</div></td>
-          <td class="mono">1.94&times; <div class="weight-bar-bg" style="width:64px;"><div class="weight-bar-fill" style="width:72%;background:var(--gold);"></div></div><div class="ac-desc">top 2% of its own 5y</div></td>
-          <td class="mono" style="text-align:right;">160.15</td>
-          <td class="mono" style="text-align:right;color:var(--green);">169.12<div class="ac-desc">+5.7%</div></td>
-          <td class="mono" style="text-align:right;color:var(--red);">133.25<div class="ac-desc">-17.0%</div></td>
-          <td class="mono" style="font-size:11px;">21 bars<div class="ac-desc">about Mon 28 Dec 2026</div></td>
-        </tr>
-        <tr>
-          <td><div class="ac-cell"><span class="ac-dot" style="background:var(--gold);"></span>
-            <div><div class="ac-name">QQQ <span style="color:var(--muted);font-weight:400;">&middot; Invesco Nasdaq-100 ETF</span></div>
-            <div class="ac-desc">US equity ETFs: backtest hit 83% vs 73% always-long, n=1085</div></div></div></td>
-          <td><span class="tilt-pill" style="color:var(--green);background:rgba(77,184,122,0.12);border:1px solid rgba(77,184,122,0.3);">IN PLAY since 2026-11-27</span></td>
-          <td class="mono">-10.3% <div class="weight-bar-bg" style="width:64px;"><div class="weight-bar-fill" style="width:69%;background:var(--red);"></div></div><div class="ac-desc">bottom 5% of its own 5y</div></td>
-          <td class="mono">2.04&times; <div class="weight-bar-bg" style="width:64px;"><div class="weight-bar-fill" style="width:77%;background:var(--gold);"></div></div><div class="ac-desc">top 1% of its own 5y</div></td>
-          <td class="mono" style="text-align:right;">650.99</td>
-          <td class="mono" style="text-align:right;color:var(--green);">679.65<div class="ac-desc">+4.5%</div></td>
-          <td class="mono" style="text-align:right;color:var(--red);">565.02<div class="ac-desc">-13.4%</div></td>
-          <td class="mono" style="font-size:11px;">21 bars<div class="ac-desc">about Mon 28 Dec 2026</div></td>
-        </tr>
-        <tr>
-          <td><div class="ac-cell"><span class="ac-dot" style="background:var(--gold);"></span>
-            <div><div class="ac-name">XLE <span style="color:var(--muted);font-weight:400;">&middot; Energy SPDR</span></div>
-            <div class="ac-desc">Sector ETFs: backtest hit 77% vs 69% always-long, n=2650</div></div></div></td>
-          <td><span class="tilt-pill" style="color:var(--gold);background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);">NEW &middot; enters next close</span></td>
-          <td class="mono">-9.9% <div class="weight-bar-bg" style="width:64px;"><div class="weight-bar-fill" style="width:66%;background:var(--red);"></div></div><div class="ac-desc">bottom 5% of its own 5y</div></td>
-          <td class="mono">1.31&times; <div class="weight-bar-bg" style="width:64px;"><div class="weight-bar-fill" style="width:41%;background:var(--gold);"></div></div><div class="ac-desc">top 9% of its own 5y</div></td>
-          <td class="mono" style="text-align:right;">61.67</td>
-          <td class="mono" style="text-align:right;color:var(--green);">63.90<div class="ac-desc">+3.6%</div></td>
-          <td class="mono" style="text-align:right;color:var(--red);">54.97<div class="ac-desc">-10.9%</div></td>
-          <td class="mono" style="font-size:11px;">21 bars<div class="ac-desc">about Tue 29 Dec 2026</div></td>
-        </tr>
-        <tr>
-          <td><div class="ac-cell"><span class="ac-dot" style="background:var(--gold);"></span>
-            <div><div class="ac-name">VUG <span style="color:var(--muted);font-weight:400;">&middot; Vanguard Growth ETF</span></div>
-            <div class="ac-desc">Factor ETFs: backtest hit 80% vs 73% always-long, n=953</div></div></div></td>
-          <td><span class="tilt-pill" style="color:var(--green);background:rgba(77,184,122,0.12);border:1px solid rgba(77,184,122,0.3);">IN PLAY since 2026-11-27</span></td>
-          <td class="mono">-9.1% <div class="weight-bar-bg" style="width:64px;"><div class="weight-bar-fill" style="width:61%;background:var(--red);"></div></div><div class="ac-desc">bottom 6% of its own 5y</div></td>
-          <td class="mono">2.05&times; <div class="weight-bar-bg" style="width:64px;"><div class="weight-bar-fill" style="width:78%;background:var(--gold);"></div></div><div class="ac-desc">top 1% of its own 5y</div></td>
-          <td class="mono" style="text-align:right;">80.73</td>
-          <td class="mono" style="text-align:right;color:var(--green);">83.94<div class="ac-desc">+4.0%</div></td>
-          <td class="mono" style="text-align:right;color:var(--red);">71.11<div class="ac-desc">-12.1%</div></td>
-          <td class="mono" style="font-size:11px;">21 bars<div class="ac-desc">about Mon 28 Dec 2026</div></td>
-        </tr>
-        <tr>
-          <td><div class="ac-cell"><span class="ac-dot" style="background:var(--gold);"></span>
-            <div><div class="ac-name">EEM <span style="color:var(--muted);font-weight:400;">&middot; iShares MSCI Emerging Markets ETF</span></div>
-            <div class="ac-desc">World / regional ETFs: backtest hit 74% vs 65% always-long, n=1743</div></div></div></td>
-          <td><span class="tilt-pill" style="color:var(--green);background:rgba(77,184,122,0.12);border:1px solid rgba(77,184,122,0.3);">IN PLAY since 2026-11-27</span></td>
-          <td class="mono">-8.5% <div class="weight-bar-bg" style="width:64px;"><div class="weight-bar-fill" style="width:57%;background:var(--red);"></div></div><div class="ac-desc">bottom 5% of its own 5y</div></td>
-          <td class="mono">1.63&times; <div class="weight-bar-bg" style="width:64px;"><div class="weight-bar-fill" style="width:57%;background:var(--gold);"></div></div><div class="ac-desc">top 7% of its own 5y</div></td>
-          <td class="mono" style="text-align:right;">58.10</td>
-          <td class="mono" style="text-align:right;color:var(--green);">60.68<div class="ac-desc">+4.5%</div></td>
-          <td class="mono" style="text-align:right;color:var(--red);">50.37<div class="ac-desc">-13.6%</div></td>
-          <td class="mono" style="font-size:11px;">21 bars<div class="ac-desc">about Mon 28 Dec 2026</div></td>
-        </tr>
-        <tr>
-          <td><div class="ac-cell"><span class="ac-dot" style="background:var(--gold);"></span>
-            <div><div class="ac-name">EWJ <span style="color:var(--muted);font-weight:400;">&middot; iShares MSCI Japan ETF</span></div>
-            <div class="ac-desc">World / regional ETFs: backtest hit 74% vs 65% always-long, n=1743</div></div></div></td>
-          <td><span class="tilt-pill" style="color:var(--green);background:rgba(77,184,122,0.12);border:1px solid rgba(77,184,122,0.3);">IN PLAY since 2026-11-27</span></td>
-          <td class="mono">-6.2% <div class="weight-bar-bg" style="width:64px;"><div class="weight-bar-fill" style="width:42%;background:var(--red);"></div></div><div class="ac-desc">bottom 8% of its own 5y</div></td>
-          <td class="mono">1.62&times; <div class="weight-bar-bg" style="width:64px;"><div class="weight-bar-fill" style="width:56%;background:var(--gold);"></div></div><div class="ac-desc">top 3% of its own 5y</div></td>
-          <td class="mono" style="text-align:right;">89.07</td>
-          <td class="mono" style="text-align:right;color:var(--green);">92.18<div class="ac-desc">+3.5%</div></td>
-          <td class="mono" style="text-align:right;color:var(--red);">79.75<div class="ac-desc">-10.6%</div></td>
-          <td class="mono" style="font-size:11px;">21 bars<div class="ac-desc">about Mon 28 Dec 2026</div></td>
-        </tr>
-        <tr>
-          <td><div class="ac-cell"><span class="ac-dot" style="background:var(--gold);"></span>
-            <div><div class="ac-name">SPY <span style="color:var(--muted);font-weight:400;">&middot; SPDR S&P 500 ETF</span></div>
-            <div class="ac-desc">US equity ETFs: backtest hit 83% vs 73% always-long, n=1085</div></div></div></td>
-          <td><span class="tilt-pill" style="color:var(--green);background:rgba(77,184,122,0.12);border:1px solid rgba(77,184,122,0.3);">IN PLAY since 2026-11-27</span></td>
-          <td class="mono">-5.7% <div class="weight-bar-bg" style="width:64px;"><div class="weight-bar-fill" style="width:38%;background:var(--red);"></div></div><div class="ac-desc">bottom 8% of its own 5y</div></td>
-          <td class="mono">2.10&times; <div class="weight-bar-bg" style="width:64px;"><div class="weight-bar-fill" style="width:80%;background:var(--gold);"></div></div><div class="ac-desc">top 2% of its own 5y</div></td>
-          <td class="mono" style="text-align:right;">728.32</td>
-          <td class="mono" style="text-align:right;color:var(--green);">748.93<div class="ac-desc">+2.9%</div></td>
-          <td class="mono" style="text-align:right;color:var(--red);">666.49<div class="ac-desc">-8.6%</div></td>
-          <td class="mono" style="font-size:11px;">21 bars<div class="ac-desc">about Mon 28 Dec 2026</div></td>
-        </tr>
-        <tr>
-          <td><div class="ac-cell"><span class="ac-dot" style="background:var(--gold);"></span>
-            <div><div class="ac-name">VTI <span style="color:var(--muted);font-weight:400;">&middot; Vanguard Total Stock Market ETF</span></div>
-            <div class="ac-desc">US equity ETFs: backtest hit 83% vs 73% always-long, n=1085</div></div></div></td>
-          <td><span class="tilt-pill" style="color:var(--green);background:rgba(77,184,122,0.12);border:1px solid rgba(77,184,122,0.3);">IN PLAY since 2026-11-27</span></td>
-          <td class="mono">-5.2% <div class="weight-bar-bg" style="width:64px;"><div class="weight-bar-fill" style="width:35%;background:var(--red);"></div></div><div class="ac-desc">bottom 10% of its own 5y</div></td>
-          <td class="mono">2.06&times; <div class="weight-bar-bg" style="width:64px;"><div class="weight-bar-fill" style="width:78%;background:var(--gold);"></div></div><div class="ac-desc">top 2% of its own 5y</div></td>
-          <td class="mono" style="text-align:right;">359.40</td>
-          <td class="mono" style="text-align:right;color:var(--green);">369.41<div class="ac-desc">+2.8%</div></td>
-          <td class="mono" style="text-align:right;color:var(--red);">329.37<div class="ac-desc">-8.5%</div></td>
-          <td class="mono" style="font-size:11px;">21 bars<div class="ac-desc">about Mon 28 Dec 2026</div></td>
-        </tr>
-        <tr>
-          <td><div class="ac-cell"><span class="ac-dot" style="background:var(--gold);"></span>
-            <div><div class="ac-name">VT <span style="color:var(--muted);font-weight:400;">&middot; Vanguard Total World ETF</span></div>
-            <div class="ac-desc">World / regional ETFs: backtest hit 74% vs 65% always-long, n=1743</div></div></div></td>
-          <td><span class="tilt-pill" style="color:var(--green);background:rgba(77,184,122,0.12);border:1px solid rgba(77,184,122,0.3);">IN PLAY since 2026-11-27</span></td>
-          <td class="mono">-5.1% <div class="weight-bar-bg" style="width:64px;"><div class="weight-bar-fill" style="width:34%;background:var(--red);"></div></div><div class="ac-desc">bottom 9% of its own 5y</div></td>
-          <td class="mono">1.89&times; <div class="weight-bar-bg" style="width:64px;"><div class="weight-bar-fill" style="width:70%;background:var(--gold);"></div></div><div class="ac-desc">top 2% of its own 5y</div></td>
-          <td class="mono" style="text-align:right;">150.18</td>
-          <td class="mono" style="text-align:right;color:var(--green);">154.31<div class="ac-desc">+2.8%</div></td>
-          <td class="mono" style="text-align:right;color:var(--red);">137.79<div class="ac-desc">-8.4%</div></td>
-          <td class="mono" style="font-size:11px;">21 bars<div class="ac-desc">about Mon 28 Dec 2026</div></td>
-        </tr></tbody></table>
-  </div>
-  <div class="note">A bet means: buy at the next close after the signal, sell at the target or the stop (checked on daily closes) or after
-  21 trading days, whichever comes first. Levels use each ETF's own volatility: &sigma; is the last 63 days' daily standard deviation
-  &times; &radic;21. These 10 ETFs mostly move together, so treat them as largely one bet on the same market bounce, not 10 separate ones. 63-bar bets: <b>no rule passed validation</b> (4,229 out-of-sample bets, hit rate lift
-  +1.0 pts, t = 0.26), so none are listed.</div>
-</div>
+<h2>Paper portfolio</h2><div class="card">
+<div class="stats" style="margin-top:0">
+ <div><label>Picks bought</label>0</div><div><label>Money put in</label>S$0.00</div>
+ <div><label>Value of open picks</label>S$0.00</div>
+ <div><label>Net profit</label><span style="color:var(--green)">+S$0.00</span></div>
+ <div><label>Closed profit</label>+S$0.00</div>
+ <div><label>Average return per pick</label>&ndash; <small>in US$, every pick counted equally</small></div>
+ <div><label>Same money in market</label>+S$0.00</div>
+ <div><label>Results</label>0 won, 0 lost</div>
+ <div><label>Hit rate</label>none finished <small>past test 83%</small></div>
+</div><div style="margin-top:14px"><div class="empty">The profit line starts once a pick has been bought and a later close is in.</div></div>
+<div class="note">Each pick buys as many whole shares as about S$100 covers, or 1 share if one costs more. Profit includes dividends, the USD/SGD move and a 0.05% cost. A win or loss is judged on the US$ return, so a win can still show a small S$ loss.</div></div>
 
-<div class="section">
-  <div class="section-title">Live Record &mdash; every signal logged from the day this board started</div>
-  <div class="card">
-    <svg viewBox="0 0 900 200" style="width:100%;height:200px;"><line x1="52" y1="100.0" x2="884" y2="100.0" stroke="#2C302C"/><text x="44" y="104.0" text-anchor="end" font-family="monospace" font-size="10" fill="#7A8F7A">0%</text></svg>
-    
-      <div class="buy-stats" style="border-top:none;padding-top:0;margin-top:0;">
-        <div><div class="buy-stat-l">Signals logged</div><span>11</span></div>
-        <div><div class="buy-stat-l">Awaiting entry / open</div><span>11</span></div>
-        <div><div class="buy-stat-l">Resolved</div><span>0</span></div>
-        <div><div class="buy-stat-l">Backtest (out of sample)</div><span style="color:var(--muted)">73.5% / +1.53%</span></div>
-      </div>
-    <div class="note">Cumulative P&amp;L in % of position, one unit per bet, summed in the order bets resolved. A bet is held until its
-    target, stop or time limit and is never re-scored on later days. One live bet per ETF at a time.
-    The first outcomes arrive within about a month.</div>
-  </div>
-  <div class="card" style="padding:0;overflow:hidden;margin-top:14px;"><table class="tilt-table"><thead><tr>
-        <th>ETF</th><th>Signal bar</th><th>Status</th><th style="text-align:right">Entry</th><th style="text-align:right">Target</th>
-        <th style="text-align:right">Stop</th><th>Horizon</th></tr></thead><tbody><tr><td class="mono">SPY</td><td class="mono">2026-11-25</td>
-          <td class="mono">OPEN</td><td class="mono" style="text-align:right;">728.32</td>
-          <td class="mono" style="text-align:right;">748.93</td>
-          <td class="mono" style="text-align:right;">666.49</td>
-          <td class="mono">21 bars</td></tr><tr><td class="mono">QQQ</td><td class="mono">2026-11-25</td>
-          <td class="mono">OPEN</td><td class="mono" style="text-align:right;">650.99</td>
-          <td class="mono" style="text-align:right;">679.65</td>
-          <td class="mono" style="text-align:right;">565.02</td>
-          <td class="mono">21 bars</td></tr><tr><td class="mono">VTI</td><td class="mono">2026-11-25</td>
-          <td class="mono">OPEN</td><td class="mono" style="text-align:right;">359.40</td>
-          <td class="mono" style="text-align:right;">369.41</td>
-          <td class="mono" style="text-align:right;">329.37</td>
-          <td class="mono">21 bars</td></tr><tr><td class="mono">VT</td><td class="mono">2026-11-25</td>
-          <td class="mono">OPEN</td><td class="mono" style="text-align:right;">150.18</td>
-          <td class="mono" style="text-align:right;">154.31</td>
-          <td class="mono" style="text-align:right;">137.79</td>
-          <td class="mono">21 bars</td></tr><tr><td class="mono">EEM</td><td class="mono">2026-11-25</td>
-          <td class="mono">OPEN</td><td class="mono" style="text-align:right;">58.10</td>
-          <td class="mono" style="text-align:right;">60.68</td>
-          <td class="mono" style="text-align:right;">50.37</td>
-          <td class="mono">21 bars</td></tr><tr><td class="mono">VWO</td><td class="mono">2026-11-25</td>
-          <td class="mono">OPEN</td><td class="mono" style="text-align:right;">54.08</td>
-          <td class="mono" style="text-align:right;">55.86</td>
-          <td class="mono" style="text-align:right;">48.75</td>
-          <td class="mono">21 bars</td></tr><tr><td class="mono">EWJ</td><td class="mono">2026-11-25</td>
-          <td class="mono">OPEN</td><td class="mono" style="text-align:right;">89.07</td>
-          <td class="mono" style="text-align:right;">92.18</td>
-          <td class="mono" style="text-align:right;">79.75</td>
-          <td class="mono">21 bars</td></tr><tr><td class="mono">XLK</td><td class="mono">2026-11-25</td>
-          <td class="mono">OPEN</td><td class="mono" style="text-align:right;">160.15</td>
-          <td class="mono" style="text-align:right;">169.12</td>
-          <td class="mono" style="text-align:right;">133.25</td>
-          <td class="mono">21 bars</td></tr><tr><td class="mono">ARKK</td><td class="mono">2026-11-25</td>
-          <td class="mono">OPEN</td><td class="mono" style="text-align:right;">69.50</td>
-          <td class="mono" style="text-align:right;">74.16</td>
-          <td class="mono" style="text-align:right;">55.52</td>
-          <td class="mono">21 bars</td></tr><tr><td class="mono">VUG</td><td class="mono">2026-11-25</td>
-          <td class="mono">OPEN</td><td class="mono" style="text-align:right;">80.73</td>
-          <td class="mono" style="text-align:right;">83.94</td>
-          <td class="mono" style="text-align:right;">71.11</td>
-          <td class="mono">21 bars</td></tr><tr><td class="mono">XLE</td><td class="mono">2026-11-27</td>
-          <td class="mono">PENDING ENTRY</td><td class="mono" style="text-align:right;">&mdash;</td>
-          <td class="mono" style="text-align:right;">+3.6%</td>
-          <td class="mono" style="text-align:right;">-10.9%</td>
-          <td class="mono">21 bars</td></tr></tbody></table></div>
-</div>
+<h2>Picks we are on</h2><div class="card"><div class="scroll"><table><tr><th>Stock</th><th>Signal</th><th>Bought</th><th>Shares</th><th>Cost</th><th>Profit now</th><th>Market, same money</th><th>Days held</th></tr><tr><td><b>APH</b> <small>Amphenol</small></td><td>24 Nov 2026</td><td>waiting for its buying close</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr></table></div></div>
 
-<div class="section">
-  <div class="section-title">Paper Account &mdash; US$100,000 of simulated money, 10% per pick, at most 10 positions</div>
-  <div class="card">
-    <div class="buy-stats" style="border-top:none;padding-top:0;margin-top:0;">
-          <div><div class="buy-stat-l">Account value</div><span style="color:var(--green)">US$100,016</span></div>
-          <div><div class="buy-stat-l">Return since 27 Nov 2026</div><span style="color:var(--green)">+0.02%</span></div>
-          <div><div class="buy-stat-l">SPY over the same days</div><span>+0.00%</span></div>
-          <div><div class="buy-stat-l">Invested</div><span>100%</span></div>
-          <div><div class="buy-stat-l">Open positions</div><span>10</span></div>
-          <div><div class="buy-stat-l">Picks skipped (account full)</div><span>0</span></div></div><div class="card" style="padding:0;overflow:hidden;margin-top:14px;"><table class="tilt-table"><thead><tr>
-          <th>ETF</th><th>Bought</th><th style="text-align:right">Entry</th><th style="text-align:right">Last</th><th style="text-align:right">Size</th>
-          <th style="text-align:right">P&amp;L</th><th>Status</th></tr></thead><tbody><tr><td class="mono">SPY</td><td class="mono">27 Nov 2026</td><td class="mono" style="text-align:right;">728.32</td><td class="mono" style="text-align:right;">728.32</td><td class="mono" style="text-align:right;">US$10,002</td><td class="mono" style="text-align:right;color:var(--green);">+US$0 (+0.0%)</td><td class="mono">open</td></tr><tr><td class="mono">QQQ</td><td class="mono">27 Nov 2026</td><td class="mono" style="text-align:right;">650.99</td><td class="mono" style="text-align:right;">650.99</td><td class="mono" style="text-align:right;">US$10,002</td><td class="mono" style="text-align:right;color:var(--green);">+US$0 (+0.0%)</td><td class="mono">open</td></tr><tr><td class="mono">VTI</td><td class="mono">27 Nov 2026</td><td class="mono" style="text-align:right;">359.40</td><td class="mono" style="text-align:right;">359.40</td><td class="mono" style="text-align:right;">US$10,002</td><td class="mono" style="text-align:right;color:var(--green);">+US$0 (+0.0%)</td><td class="mono">open</td></tr><tr><td class="mono">VT</td><td class="mono">27 Nov 2026</td><td class="mono" style="text-align:right;">150.18</td><td class="mono" style="text-align:right;">150.18</td><td class="mono" style="text-align:right;">US$10,002</td><td class="mono" style="text-align:right;color:var(--green);">+US$0 (+0.0%)</td><td class="mono">open</td></tr><tr><td class="mono">EEM</td><td class="mono">27 Nov 2026</td><td class="mono" style="text-align:right;">58.10</td><td class="mono" style="text-align:right;">58.10</td><td class="mono" style="text-align:right;">US$10,002</td><td class="mono" style="text-align:right;color:var(--green);">+US$0 (+0.0%)</td><td class="mono">open</td></tr><tr><td class="mono">VWO</td><td class="mono">27 Nov 2026</td><td class="mono" style="text-align:right;">54.08</td><td class="mono" style="text-align:right;">54.08</td><td class="mono" style="text-align:right;">US$10,002</td><td class="mono" style="text-align:right;color:var(--green);">+US$0 (+0.0%)</td><td class="mono">open</td></tr><tr><td class="mono">EWJ</td><td class="mono">27 Nov 2026</td><td class="mono" style="text-align:right;">89.07</td><td class="mono" style="text-align:right;">89.07</td><td class="mono" style="text-align:right;">US$10,002</td><td class="mono" style="text-align:right;color:var(--green);">+US$0 (+0.0%)</td><td class="mono">open</td></tr><tr><td class="mono">XLK</td><td class="mono">27 Nov 2026</td><td class="mono" style="text-align:right;">160.15</td><td class="mono" style="text-align:right;">160.15</td><td class="mono" style="text-align:right;">US$10,002</td><td class="mono" style="text-align:right;color:var(--green);">+US$0 (+0.0%)</td><td class="mono">open</td></tr><tr><td class="mono">ARKK</td><td class="mono">27 Nov 2026</td><td class="mono" style="text-align:right;">69.50</td><td class="mono" style="text-align:right;">69.50</td><td class="mono" style="text-align:right;">US$10,002</td><td class="mono" style="text-align:right;color:var(--green);">+US$0 (+0.0%)</td><td class="mono">open</td></tr><tr><td class="mono">VUG</td><td class="mono">27 Nov 2026</td><td class="mono" style="text-align:right;">80.73</td><td class="mono" style="text-align:right;">80.73</td><td class="mono" style="text-align:right;">US$10,002</td><td class="mono" style="text-align:right;color:var(--green);">+US$0 (+0.0%)</td><td class="mono">open</td></tr></tbody></table></div>
-    <div class="note">Rules: each pick is bought at its entry close with 10% of the account's value, no leverage; at most 10 positions at once and one per ETF
-    (the deepest 1-month drop is funded first); sold at the target, stop or time limit; 5 bps round-trip cost; idle cash earns the 13-week T-bill yield. Prices are in US$ with no currency conversion.
-    Nothing here is real money.</div>
-    
-    <div class="section-title" style="margin-top:26px;">What following every pick would have done, 2010 &ndash; 2026 (walk-forward rules, same sizing)</div>
-    <svg viewBox="0 0 900 260" style="width:100%;height:260px;"><line x1="52" y1="221.3" x2="884" y2="221.3" stroke="#2C302C" stroke-dasharray="3,3"/><text x="44" y="225.3" text-anchor="end" font-family="monospace" font-size="10" fill="#7A8F7A">100</text><line x1="52" y1="156.0" x2="884" y2="156.0" stroke="#2C302C" stroke-dasharray="3,3"/><text x="44" y="160.0" text-anchor="end" font-family="monospace" font-size="10" fill="#7A8F7A">200</text><line x1="52" y1="90.6" x2="884" y2="90.6" stroke="#2C302C" stroke-dasharray="3,3"/><text x="44" y="94.6" text-anchor="end" font-family="monospace" font-size="10" fill="#7A8F7A">400</text><line x1="52" y1="25.3" x2="884" y2="25.3" stroke="#2C302C" stroke-dasharray="3,3"/><text x="44" y="29.3" text-anchor="end" font-family="monospace" font-size="10" fill="#7A8F7A">800</text><text x="52.0" y="254" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">2010</text><text x="150.9" y="254" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">2012</text><text x="249.7" y="254" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">2014</text><text x="348.6" y="254" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">2016</text><text x="447.4" y="254" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">2018</text><text x="546.3" y="254" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">2020</text><text x="645.1" y="254" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">2022</text><text x="744.0" y="254" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">2024</text><text x="842.8" y="254" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">2026</text><polyline points="52.0,223.0 56.1,219.1 60.2,216.9 64.4,217.1 68.5,220.7 72.6,223.8 76.7,223.8 80.8,223.3 85.0,222.7 89.1,223.0 93.2,223.5 97.3,223.7 101.4,223.9 105.5,224.1 109.7,223.8 113.8,224.1 117.9,222.3 122.0,222.5 126.1,222.4 130.3,222.9 134.4,236.0 138.5,224.3 142.6,219.6 146.7,221.1 150.9,219.9 155.0,219.9 159.1,219.9 163.2,219.9 167.3,219.9 171.4,219.9 175.6,219.9 179.7,219.9 183.8,219.9 187.9,219.9 192.0,219.9 196.2,219.9 200.3,219.9 204.4,219.8 208.5,219.9 212.6,216.6 216.8,219.3 220.9,221.8 225.0,217.1 229.1,216.0 233.2,214.8 237.3,214.4 241.5,214.3 245.6,214.7 249.7,216.3 253.8,212.9 257.9,212.7 262.1,212.3 266.2,212.1 270.3,212.2 274.4,212.2 278.5,210.0 282.7,211.8 286.8,210.0 290.9,213.2 295.0,213.0 299.1,214.6 303.2,211.4 307.4,210.6 311.5,210.2 315.6,210.1 319.7,211.3 323.8,211.2 328.0,207.2 332.1,208.5 336.2,204.7 340.3,204.0 344.4,203.4 348.6,202.1 352.7,203.6 356.8,202.0 360.9,202.0 365.0,202.0 369.1,201.0 373.3,200.4 377.4,200.3 381.5,200.0 385.6,199.7 389.7,199.9 393.9,199.6 398.0,199.3 402.1,199.3 406.2,199.2 410.3,199.1 414.5,199.0 418.6,198.8 422.7,197.0 426.8,196.9 430.9,196.8 435.0,196.7 439.2,196.5 443.3,196.2 447.4,195.6 451.5,196.4 455.6,195.9 459.8,196.6 463.9,193.6 468.0,193.9 472.1,193.4 476.2,194.2 480.4,193.4 484.5,194.9 488.6,192.9 492.7,200.3 496.8,192.9 501.0,192.6 505.1,192.3 509.2,191.5 513.3,191.2 517.4,191.0 521.5,190.8 525.7,190.4 529.8,189.1 533.9,188.4 538.0,188.2 542.1,188.0 546.3,188.1 550.4,190.0 554.5,208.9 558.6,205.3 562.7,202.5 566.9,201.6 571.0,201.6 575.1,201.6 579.2,203.0 583.3,202.3 587.4,202.3 591.6,202.3 595.7,202.3 599.8,202.3 603.9,203.1 608.0,201.4 612.2,201.4 616.3,200.6 620.4,200.7 624.5,200.8 628.6,201.2 632.8,200.2 636.9,200.6 641.0,197.0 645.1,197.1 649.2,200.6 653.3,200.0 657.5,204.1 661.6,201.9 665.7,202.7 669.8,198.7 673.9,198.7 678.1,198.3 682.2,197.5 686.3,196.0 690.4,195.5 694.5,195.0 698.7,194.5 702.8,194.0 706.9,193.1 711.0,192.5 715.1,192.0 719.2,191.4 723.4,190.8 727.5,190.2 731.6,189.5 735.7,188.6 739.8,188.0 744.0,187.4 748.1,186.9 752.2,186.3 756.3,185.7 760.4,185.1 764.6,184.4 768.7,183.3 772.8,176.7 776.9,176.2 781.0,175.7 785.1,175.6 789.3,175.0 793.4,174.0 797.5,173.6 801.6,172.5 805.7,166.3 809.9,163.2 814.0,162.4 818.1,161.9 822.2,161.2 826.3,160.8 830.5,160.3 834.6,157.8 838.7,157.2 842.8,156.8 846.9,153.5 851.0,158.2 855.2,153.0 859.3,152.3 863.4,150.1 867.5,156.0 871.6,154.5 875.8,154.1 879.9,153.6 884.0,153.6" fill="none" stroke="#C9A84C" stroke-width="2"/><text x="882" y="148.6" text-anchor="end" font-family="monospace" font-size="10" fill="#C9A84C">205</text><polyline points="52.0,226.3 56.1,223.4 60.2,217.9 64.4,216.4 68.5,224.2 72.6,229.2 76.7,223.0 80.8,227.3 85.0,219.3 89.1,215.7 93.2,215.7 97.3,209.6 101.4,207.5 105.5,204.2 109.7,204.2 113.8,201.5 117.9,202.6 122.0,204.2 126.1,206.1 130.3,211.4 134.4,218.2 138.5,208.5 142.6,208.8 146.7,207.9 150.9,203.6 155.0,199.6 159.1,196.6 163.2,197.2 167.3,203.1 171.4,199.3 175.6,198.2 179.7,195.9 183.8,193.5 187.9,195.3 192.0,194.7 196.2,193.9 200.3,189.2 204.4,188.0 208.5,184.5 212.6,182.7 216.8,180.5 220.9,181.8 225.0,177.0 229.1,179.9 233.2,176.9 237.3,172.7 241.5,169.9 245.6,167.5 249.7,170.9 253.8,166.7 257.9,165.9 262.1,165.3 266.2,163.1 270.3,161.2 274.4,162.5 278.5,158.8 282.7,160.1 286.8,157.9 290.9,155.4 295.0,155.6 299.1,158.4 303.2,153.3 307.4,154.8 311.5,153.9 315.6,152.7 319.7,154.6 323.8,152.5 328.0,158.4 332.1,160.8 336.2,153.2 340.3,152.8 344.4,154.5 348.6,159.3 352.7,159.3 356.8,153.2 360.9,152.8 365.0,151.3 369.1,150.9 373.3,147.5 377.4,147.4 381.5,147.4 385.6,149.1 389.7,145.7 393.9,143.8 398.0,142.1 402.1,138.5 406.2,138.4 410.3,137.4 414.5,136.1 418.6,135.5 422.7,133.6 426.8,133.3 430.9,131.4 435.0,129.2 439.2,126.4 443.3,125.3 447.4,120.1 451.5,123.6 455.6,126.2 459.8,125.7 463.9,123.5 468.0,122.9 472.1,119.5 476.2,116.5 480.4,116.0 484.5,122.7 488.6,121.0 492.7,129.7 496.8,122.4 501.0,119.4 505.1,117.7 509.2,114.0 513.3,120.2 517.4,113.8 521.5,112.4 525.7,114.0 529.8,112.2 533.9,110.1 538.0,106.8 542.1,104.1 546.3,104.1 550.4,111.9 554.5,124.5 558.6,113.2 562.7,108.8 566.9,107.1 571.0,101.8 575.1,95.4 579.2,99.0 583.3,101.4 587.4,91.6 591.6,88.2 595.7,89.2 599.8,86.6 603.9,82.4 608.0,77.6 612.2,76.9 616.3,74.8 620.4,72.6 624.5,69.8 628.6,74.3 632.8,67.9 636.9,68.7 641.0,64.4 645.1,69.5 649.2,72.4 653.3,68.9 657.5,77.5 661.6,77.3 665.7,85.4 669.8,77.1 673.9,81.0 678.1,90.2 682.2,82.8 686.3,77.7 690.4,83.3 694.5,77.6 698.7,80.0 702.8,76.5 706.9,75.1 711.0,74.6 715.1,68.7 719.2,65.7 723.4,67.2 727.5,71.8 731.6,73.9 735.7,65.6 739.8,61.4 744.0,59.9 748.1,55.1 752.2,52.1 756.3,56.0 760.4,51.3 764.6,48.1 768.7,46.9 772.8,44.8 776.9,42.8 781.0,43.6 785.1,38.2 789.3,40.5 793.4,38.0 797.5,39.2 801.6,44.6 805.7,45.4 809.9,39.7 814.0,34.9 818.1,32.8 822.2,30.9 826.3,27.6 830.5,25.4 834.6,25.2 838.7,25.1 842.8,23.7 846.9,24.5 851.0,29.3 855.2,19.9 859.3,15.1 863.4,16.5 867.5,16.5 871.6,14.0 875.8,14.3 879.9,15.2 884.0,20.2" fill="none" stroke="#7A8F7A" stroke-width="2"/><text x="882" y="15.2" text-anchor="end" font-family="monospace" font-size="10" fill="#7A8F7A">845</text><polyline points="52.0,224.9 56.1,222.0 60.2,219.6 64.4,219.8 68.5,224.7 72.6,225.9 76.7,225.8 80.8,226.0 85.0,225.7 89.1,225.2 93.2,225.5 97.3,224.0 101.4,223.3 105.5,223.0 109.7,222.7 113.8,222.8 117.9,222.7 122.0,223.5 126.1,223.4 130.3,223.4 134.4,230.9 138.5,220.6 142.6,215.7 146.7,214.9 150.9,214.1 155.0,214.1 159.1,214.1 163.2,214.1 167.3,214.1 171.4,214.0 175.6,214.0 179.7,214.0 183.8,214.0 187.9,214.0 192.0,214.0 196.2,214.0 200.3,214.0 204.4,213.9 208.5,213.6 212.6,212.0 216.8,211.8 220.9,213.1 225.0,208.3 229.1,209.0 233.2,207.2 237.3,206.1 241.5,205.8 245.6,205.3 249.7,206.1 253.8,202.4 257.9,202.1 262.1,200.5 266.2,200.3 270.3,200.3 274.4,200.3 278.5,198.6 282.7,199.0 286.8,196.5 290.9,194.9 295.0,194.1 299.1,195.5 303.2,192.2 307.4,192.2 311.5,191.9 315.6,192.1 319.7,192.2 323.8,191.5 328.0,188.5 332.1,190.7 336.2,187.3 340.3,187.1 344.4,187.4 348.6,186.0 352.7,186.0 356.8,184.6 360.9,184.6 365.0,184.6 369.1,183.7 373.3,183.3 377.4,183.2 381.5,183.2 385.6,183.2 389.7,182.8 393.9,181.6 398.0,181.3 402.1,181.2 406.2,181.1 410.3,181.0 414.5,180.9 418.6,180.9 422.7,180.5 426.8,180.4 430.9,180.3 435.0,180.2 439.2,180.0 443.3,179.7 447.4,179.4 451.5,178.3 455.6,179.0 459.8,178.6 463.9,177.0 468.0,176.7 472.1,176.0 476.2,175.7 480.4,175.2 484.5,177.1 488.6,175.3 492.7,182.3 496.8,176.5 501.0,176.1 505.1,175.9 509.2,175.3 513.3,175.0 517.4,174.8 521.5,174.5 525.7,174.3 529.8,173.9 533.9,173.5 538.0,173.2 542.1,173.0 546.3,173.0 550.4,178.5 554.5,191.1 558.6,180.6 562.7,179.9 566.9,179.8 571.0,179.7 575.1,179.7 579.2,179.9 583.3,179.3 587.4,179.2 591.6,179.2 595.7,179.2 599.8,179.2 603.9,178.4 608.0,175.3 612.2,175.3 616.3,175.1 620.4,175.2 624.5,174.9 628.6,175.2 632.8,175.1 636.9,175.4 641.0,173.2 645.1,173.3 649.2,176.1 653.3,172.6 657.5,181.2 661.6,180.1 665.7,182.1 669.8,175.6 673.9,175.2 678.1,174.9 682.2,172.0 686.3,171.9 690.4,171.4 694.5,170.9 698.7,170.4 702.8,169.8 706.9,169.2 711.0,168.7 715.1,168.1 719.2,167.5 723.4,166.9 727.5,166.3 731.6,166.0 735.7,165.1 739.8,164.5 744.0,163.9 748.1,163.3 752.2,162.7 756.3,162.1 760.4,161.5 764.6,161.0 768.7,159.8 772.8,153.9 776.9,153.4 781.0,152.9 785.1,151.9 789.3,151.5 793.4,150.8 797.5,150.4 801.6,149.7 805.7,145.5 809.9,142.4 814.0,141.8 818.1,141.3 822.2,140.6 826.3,140.2 830.5,139.8 834.6,138.5 838.7,138.0 842.8,137.6 846.9,137.5 851.0,138.9 855.2,135.3 859.3,134.8 863.4,135.1 867.5,134.9 871.6,133.7 875.8,133.3 879.9,132.8 884.0,132.0" fill="none" stroke="#4D8FB8" stroke-width="2"/><text x="882" y="127.0" text-anchor="end" font-family="monospace" font-size="10" fill="#4D8FB8">258</text></svg><div class="note" style="margin-top:4px;"><span style="margin-right:16px;"><span style="display:inline-block;width:10px;height:3px;background:#C9A84C;vertical-align:middle;margin-right:5px;"></span>Paper account (rule picks)</span><span style="margin-right:16px;"><span style="display:inline-block;width:10px;height:3px;background:#7A8F7A;vertical-align:middle;margin-right:5px;"></span>SPY buy and hold</span><span style="margin-right:16px;"><span style="display:inline-block;width:10px;height:3px;background:#4D8FB8;vertical-align:middle;margin-right:5px;"></span>SPY at the account's average exposure + T-bills</span> &nbsp; (start = 100, log scale, month-end)</div>
-    <table class="tilt-table" style="margin-top:12px;"><thead><tr><th></th><th style="text-align:right">Total return</th><th style="text-align:right">Per year</th>
-      <th style="text-align:right">Worst drop</th></tr></thead><tbody>
-      <tr><td>Paper account (rule picks)</td><td class="mono" style="text-align:right;">+105%</td><td class="mono" style="text-align:right;">4.3%</td><td class="mono" style="text-align:right;color:var(--red);">-33%</td></tr>
-      <tr><td>SPY at the account's average exposure (22%) + T-bills</td><td class="mono" style="text-align:right;">+158%</td><td class="mono" style="text-align:right;">5.8%</td><td class="mono" style="text-align:right;color:var(--red);">-29%</td></tr>
-      <tr><td>SPY buy and hold (fully invested)</td><td class="mono" style="text-align:right;">+745%</td><td class="mono" style="text-align:right;">13.5%</td><td class="mono" style="text-align:right;color:var(--red);">-34%</td></tr>
-    </tbody></table>
-    <div style="overflow-x:auto;margin-top:12px;"><table class="tilt-table"><thead><tr><th>Year</th><th style="text-align:right">10</th><th style="text-align:right">11</th><th style="text-align:right">12</th><th style="text-align:right">13</th><th style="text-align:right">14</th><th style="text-align:right">15</th><th style="text-align:right">16</th><th style="text-align:right">17</th><th style="text-align:right">18</th><th style="text-align:right">19</th><th style="text-align:right">20</th><th style="text-align:right">21</th><th style="text-align:right">22</th><th style="text-align:right">23</th><th style="text-align:right">24</th><th style="text-align:right">25</th><th style="text-align:right">26</th></tr></thead><tbody>
-      <tr><td>Paper account</td><td class="mono" style="text-align:right;color:var(--red);">-3%</td><td class="mono" style="text-align:right;color:var(--green);">+3%</td><td class="mono" style="text-align:right;color:var(--green);">+1%</td><td class="mono" style="text-align:right;color:var(--green);">+6%</td><td class="mono" style="text-align:right;color:var(--green);">+2%</td><td class="mono" style="text-align:right;color:var(--green);">+11%</td><td class="mono" style="text-align:right;color:var(--green);">+4%</td><td class="mono" style="text-align:right;color:var(--green);">+4%</td><td class="mono" style="text-align:right;color:var(--red);">-4%</td><td class="mono" style="text-align:right;color:var(--green);">+14%</td><td class="mono" style="text-align:right;color:var(--red);">-14%</td><td class="mono" style="text-align:right;color:var(--green);">+6%</td><td class="mono" style="text-align:right;color:var(--green);">+2%</td><td class="mono" style="text-align:right;color:var(--green);">+8%</td><td class="mono" style="text-align:right;color:var(--green);">+15%</td><td class="mono" style="text-align:right;color:var(--green);">+21%</td><td class="mono" style="text-align:right;color:var(--green);">+4%</td></tr><tr><td style="color:var(--muted);">SPY</td><td class="mono" style="text-align:right;color:var(--muted);">+13%</td><td class="mono" style="text-align:right;color:var(--muted);">+2%</td><td class="mono" style="text-align:right;color:var(--muted);">+16%</td><td class="mono" style="text-align:right;color:var(--muted);">+32%</td><td class="mono" style="text-align:right;color:var(--muted);">+13%</td><td class="mono" style="text-align:right;color:var(--muted);">+1%</td><td class="mono" style="text-align:right;color:var(--muted);">+12%</td><td class="mono" style="text-align:right;color:var(--muted);">+22%</td><td class="mono" style="text-align:right;color:var(--muted);">-5%</td><td class="mono" style="text-align:right;color:var(--muted);">+31%</td><td class="mono" style="text-align:right;color:var(--muted);">+18%</td><td class="mono" style="text-align:right;color:var(--muted);">+29%</td><td class="mono" style="text-align:right;color:var(--muted);">-18%</td><td class="mono" style="text-align:right;color:var(--muted);">+26%</td><td class="mono" style="text-align:right;color:var(--muted);">+25%</td><td class="mono" style="text-align:right;color:var(--muted);">+18%</td><td class="mono" style="text-align:right;color:var(--muted);">+5%</td></tr></tbody></table></div>
-    <div class="note"><b>Read this plainly:</b> following these picks with 10% per ETF would have returned about 4.3% a year, less than SPY at the same average
-    exposure (5.8%) and far less than holding SPY (13.5%). The account was invested only 22% of the time on average,
-    then went from 20% to 100% invested as dips piled up in the February&ndash;March 2020 fall and lost 33%
-    (2020-02-13 to 2020-03-18). The picks that were funded won 68% of the time for an average +0.60% per pick
-    (868 funded, 7883 skipped because the account was full or already held the ETF), far below the +1.53% per bet in the
-    evidence table, because that table counts every qualifying ETF on every day, mostly the same market bounce many times over. The rule's per-bet statistics are real;
-    they do not add up to a strategy that beats holding SPY.</div>
-  </div>
-</div>
+<h2>Finished picks</h2><div class="card"><div class="empty">The first result arrives 252 trading days after the first buy.</div></div>
 
+<h2>All stocks passing on 24 Nov 2026</h2><div class="card"><div class="scroll"><table><tr><th>Rank</th><th>Stock</th><th>Stock record</th><th>Same conditions</th><th>Latest price</th><th></th></tr><tr><td>1</td><td><b>APH</b> <small>Amphenol</small></td><td>156/156</td><td>104/104</td><td>US$75.14</td><td>already picked</td></tr><tr><td>2</td><td><b>PH</b> <small>Parker Hannifin</small></td><td>155/156</td><td>103/104</td><td>US$912.36</td><td></td></tr><tr><td>3</td><td><b>FLEX</b> <small>Flex Ltd.</small></td><td>155/156</td><td>102/104</td><td>US$69.77</td><td></td></tr><tr><td>4</td><td><b>JPM</b> <small>JPMorgan Chase</small></td><td>156/156</td><td>101/104</td><td>US$322.96</td><td></td></tr><tr><td>5</td><td><b>GE</b> <small>GE Aerospace</small></td><td>154/156</td><td>102/104</td><td>US$323.94</td><td></td></tr><tr><td>6</td><td><b>PWR</b> <small>Quanta Services</small></td><td>154/156</td><td>102/104</td><td>US$580.60</td><td></td></tr><tr><td>7</td><td><b>CASY</b> <small>Casey&#x27;s</small></td><td>156/156</td><td>100/104</td><td>US$715.02</td><td></td></tr><tr><td>8</td><td><b>CBOE</b> <small>Cboe Global Markets</small></td><td>156/156</td><td>100/104</td><td>US$351.12</td><td></td></tr><tr><td>9</td><td><b>WMT</b> <small>Walmart</small></td><td>156/156</td><td>99/104</td><td>US$133.13</td><td></td></tr><tr><td>10</td><td><b>FIX</b> <small>Comfort Systems USA</small></td><td>155/156</td><td>96/104</td><td>US$1,128.64</td><td></td></tr></table></div></div>
 
-<div class="section">
-  <div class="section-title">Walk-Forward Evidence (2010 &ndash; 2026, out of sample) &mdash; rule: mom21_lo + vol_stressed @90th pct</div>
-  <div class="card">
-    <div class="buy-stats" style="border-top:none;padding-top:0;margin-top:0;">
-      <div><div class="buy-stat-l">Bets</div><span>8,751</span></div>
-      <div><div class="buy-stat-l">Independent blocks</div><span>127 months</span></div>
-      <div><div class="buy-stat-l">Hit rate</div><span style="color:var(--gold)">73.5%</span></div>
-      <div><div class="buy-stat-l">Same ETFs always-long</div><span>68.3%</span></div>
-      <div><div class="buy-stat-l">Break-even hit rate</div><span>59.6%</span></div>
-      <div><div class="buy-stat-l">Avg P&amp;L / bet</div><span style="color:var(--green)">+1.53%</span></div>
-      <div><div class="buy-stat-l">Always-long P&amp;L / bet</div><span>+0.50%</span></div>
-      <div><div class="buy-stat-l">Cluster t-stat</div><span>2.97</span></div>
-    </div>
-    <div class="section-title" style="margin-top:22px;">Excess P&amp;L per bet by year &mdash; rule bets minus the same ETFs' always-long bets</div>
-    <svg viewBox="0 0 900 200" style="width:100%;height:200px;"><line x1="52" y1="93.0" x2="884" y2="93.0" stroke="#2C302C" stroke-dasharray="3,3"/><text x="44" y="97.0" text-anchor="end" font-family="monospace" font-size="10" fill="#7A8F7A">0</text><text x="44" y="26.0" text-anchor="end" font-family="monospace" font-size="10" fill="#7A8F7A">+4.3%</text><text x="44" y="170.0" text-anchor="end" font-family="monospace" font-size="10" fill="#7A8F7A">-4.3%</text><rect x="61.9" y="93.0" width="32.2" height="9.9" fill="#E05555"/><text x="78.0" y="188" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">10</text><text x="78.0" y="198" text-anchor="middle" font-family="monospace" font-size="8" fill="#55665A">n=328</text><rect x="113.9" y="74.5" width="32.2" height="18.5" fill="#4DB87A"/><text x="130.0" y="188" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">11</text><text x="130.0" y="198" text-anchor="middle" font-family="monospace" font-size="8" fill="#55665A">n=1064</text><rect x="165.9" y="84.2" width="32.2" height="8.8" fill="#4DB87A"/><text x="182.0" y="188" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">13</text><text x="182.0" y="198" text-anchor="middle" font-family="monospace" font-size="8" fill="#55665A">n=773</text><rect x="217.9" y="93.0" width="32.2" height="5.5" fill="#E05555"/><text x="234.0" y="188" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">14</text><text x="234.0" y="198" text-anchor="middle" font-family="monospace" font-size="8" fill="#55665A">n=1013</text><rect x="269.9" y="83.6" width="32.2" height="9.4" fill="#4DB87A"/><text x="286.0" y="188" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">15</text><text x="286.0" y="198" text-anchor="middle" font-family="monospace" font-size="8" fill="#55665A">n=669</text><rect x="321.9" y="61.8" width="32.2" height="31.2" fill="#4DB87A"/><text x="338.0" y="188" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">16</text><text x="338.0" y="198" text-anchor="middle" font-family="monospace" font-size="8" fill="#55665A">n=245</text><rect x="373.9" y="42.4" width="32.2" height="50.6" fill="#4DB87A"/><text x="390.0" y="188" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">17</text><text x="390.0" y="198" text-anchor="middle" font-family="monospace" font-size="8" fill="#55665A">n=25</text><rect x="425.9" y="80.6" width="32.2" height="12.4" fill="#4DB87A"/><text x="442.0" y="188" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">18</text><text x="442.0" y="198" text-anchor="middle" font-family="monospace" font-size="8" fill="#55665A">n=1097</text><rect x="477.9" y="40.8" width="32.2" height="52.2" fill="#4DB87A"/><text x="494.0" y="188" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">19</text><text x="494.0" y="198" text-anchor="middle" font-family="monospace" font-size="8" fill="#55665A">n=168</text><rect x="529.9" y="50.3" width="32.2" height="42.7" fill="#4DB87A"/><text x="546.0" y="188" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">20</text><text x="546.0" y="198" text-anchor="middle" font-family="monospace" font-size="8" fill="#55665A">n=1329</text><rect x="581.9" y="51.4" width="32.2" height="41.6" fill="#4DB87A"/><text x="598.0" y="188" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">21</text><text x="598.0" y="198" text-anchor="middle" font-family="monospace" font-size="8" fill="#55665A">n=104</text><rect x="633.9" y="79.0" width="32.2" height="14.0" fill="#4DB87A"/><text x="650.0" y="188" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">22</text><text x="650.0" y="198" text-anchor="middle" font-family="monospace" font-size="8" fill="#55665A">n=1191</text><rect x="685.9" y="45.4" width="32.2" height="47.6" fill="#4DB87A"/><text x="702.0" y="188" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">23</text><text x="702.0" y="198" text-anchor="middle" font-family="monospace" font-size="8" fill="#55665A">n=10</text><rect x="737.9" y="46.7" width="32.2" height="46.3" fill="#4DB87A"/><text x="754.0" y="188" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">24</text><text x="754.0" y="198" text-anchor="middle" font-family="monospace" font-size="8" fill="#55665A">n=116</text><rect x="789.9" y="26.0" width="32.2" height="67.0" fill="#4DB87A"/><text x="806.0" y="188" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">25</text><text x="806.0" y="198" text-anchor="middle" font-family="monospace" font-size="8" fill="#55665A">n=397</text><rect x="841.9" y="93.0" width="32.2" height="22.9" fill="#E05555"/><text x="858.0" y="188" text-anchor="middle" font-family="monospace" font-size="9" fill="#7A8F7A">26</text><text x="858.0" y="198" text-anchor="middle" font-family="monospace" font-size="8" fill="#55665A">n=222</text></svg>
-    <div class="section-title" style="margin-top:22px;">By ETF group (diagnostic only, not used to choose the rule)</div>
-    <table class="tilt-table"><thead><tr><th>Group</th><th style="text-align:right">Bets</th><th style="text-align:right">Hit rate</th>
-      <th style="text-align:right">Always-long</th><th style="text-align:right">Excess P&amp;L</th></tr></thead><tbody><tr><td>US equity ETFs</td><td class="mono" style="text-align:right;">1085</td>
-        <td class="mono" style="text-align:right;">83%</td><td class="mono" style="text-align:right;">73%</td>
-        <td class="mono" style="text-align:right;color:var(--green);">+1.60%</td></tr><tr><td>World / regional ETFs</td><td class="mono" style="text-align:right;">1743</td>
-        <td class="mono" style="text-align:right;">74%</td><td class="mono" style="text-align:right;">65%</td>
-        <td class="mono" style="text-align:right;color:var(--green);">+1.46%</td></tr><tr><td>Sector ETFs</td><td class="mono" style="text-align:right;">2650</td>
-        <td class="mono" style="text-align:right;">77%</td><td class="mono" style="text-align:right;">69%</td>
-        <td class="mono" style="text-align:right;color:var(--green);">+1.43%</td></tr><tr><td>Factor ETFs</td><td class="mono" style="text-align:right;">953</td>
-        <td class="mono" style="text-align:right;">80%</td><td class="mono" style="text-align:right;">73%</td>
-        <td class="mono" style="text-align:right;color:var(--green);">+1.34%</td></tr><tr><td>Metals ETFs</td><td class="mono" style="text-align:right;">497</td>
-        <td class="mono" style="text-align:right;">66%</td><td class="mono" style="text-align:right;">62%</td>
-        <td class="mono" style="text-align:right;color:var(--green);">+0.83%</td></tr><tr><td>Bond ETFs</td><td class="mono" style="text-align:right;">1246</td>
-        <td class="mono" style="text-align:right;">62%</td><td class="mono" style="text-align:right;">68%</td>
-        <td class="mono" style="text-align:right;color:var(--red);">-0.07%</td></tr><tr><td>Other commodity ETFs</td><td class="mono" style="text-align:right;">577</td>
-        <td class="mono" style="text-align:right;">58%</td><td class="mono" style="text-align:right;">62%</td>
-        <td class="mono" style="text-align:right;color:var(--red);">-1.07%</td></tr></tbody></table>
-    <div class="note">Hit rate here counts a win when the target is hit first, or when the 21 days end with a positive return. The break-even
-    hit rate is |average loss| &divide; (average win + |average loss|), the stock version of 1 &divide; odds. It sits well below the hit
-    rate for any long position because most bets end on the time limit with small gains; the fair comparison is the &ldquo;same ETFs
-    always-long&rdquo; column, i.e. what buying every one of these ETFs on every day would have scored.</div>
-  </div>
-</div>
+<h2>Weekly log</h2><div class="card"><div class="scroll"><table><tr><th>Signal day</th><th>Pick</th><th>Stocks passing</th><th>Status</th></tr><tr><td>24 Nov 2026</td><td>APH</td><td>10</td><td>pending entry</td></tr></table></div></div>
 
-<div class="disclaimer">
-  <strong>How this works:</strong> the same recipe as the football board. A pick appears only when <b>both</b> form conditions hold on the latest
-  close: <code>1-month return in the bottom 10% of the ETF's own last 5 years</code> and <code>1-month volatility relative to 1-year
-  volatility in the top 10%</code> &mdash; percentile cut-offs of each ETF's own point-in-time history, not fitted values. Of the
-  99 two-condition and one-condition rules tested, the rule is chosen each year using only outcomes already
-  complete before 1 January, and the table above pools the following year's bets, never seen when the rule was chosen. A rule may fire on
-  at most 6% of ETF-days; a horizon publishes picks only if its pooled out-of-sample cluster t-statistic is at least 2.
-  <br><br><b>Read this before using it:</b> the effective sample is the number of separate market episodes, not the number of bets &mdash;
-  ETFs dip together, so 8,751 bets stand on roughly 127 months, and the t-statistic is indicative only. The edge is in
-  equity-type ETFs; bond and commodity ETFs show none (table above), and 2026 so far is negative. Single stocks are excluded: the ten in the
-  stored price panel were picked after they became large, which inflates any backtest. Costs are 5 bps round trip; entry is assumed at the
-  next close after the signal, so there is no look-ahead, but real fills will differ. Validated on past data only; the live record above is the
-  real test. This page lists candidates only &mdash; it never places a trade or touches an account, and it is research, not advice.
-  &nbsp;.&nbsp; <strong>Dr. Arun Ramanathan</strong>
-</div>
-
-</div>
+<h2>How the rule works</h2><div class="card">
+<p>A <b>match</b>: buy at the next day's close and hold 252 trading days. Higher at the end is a <b>win</b>, otherwise a <b>loss</b>. A new match starts every week; only finished matches count.</p>
+<p style="margin-top:8px">A stock qualifies when all three are true: it won 154+ of its last 156 matches; it won 96+ of its last 104 matches that began with the market on today's side of its 200-day average; and the market itself won 102+ of its last 104 matches. The best-ranked one without an open pick becomes the week's pick (exact ties go alphabetically).</p>
+<h2 style="margin-top:18px">Past test (not the live record)</h2>
+<div class="scroll"><table><tr><th>Period</th><th>Picks</th><th>Wins</th><th>Win rate</th><th>Any stock, same weeks</th></tr><tr><td>2008&ndash;2016</td><td>171</td><td>142</td><td>83.0%</td><td>77.1%</td></tr><tr><td>2017 onward</td><td>35</td><td>29</td><td>82.9%</td><td>67.4%</td></tr></table></div>
+<div class="note">The past test flatters the rule: it was selected after checking later years, and it covers only companies that are in the S&amp;P 500 today. It looks at price records only, has no stop-loss, and can stay silent for years. The weekly log above is its first clean test. Nothing here is investment advice and nothing is traded.</div></div>
+</div></body></html>

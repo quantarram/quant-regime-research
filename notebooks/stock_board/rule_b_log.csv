@@ -1,0 +1,2 @@
+signal_date,ticker,name,sector,logged_at_utc,status,market_on,n_pass,stock_wins,same_wins,market_wins,entry_date,entry_px_usd,usdsgd_entry,shares,cost_sgd,exit_date,return_pct,win,pnl_sgd,spy_pnl_sgd
+2026-11-24,APH,Amphenol,Information Technology,2026-11-28 14:39,PENDING_ENTRY,1.0,10,156.0,104.0,103.0,,,,,,,,,,
