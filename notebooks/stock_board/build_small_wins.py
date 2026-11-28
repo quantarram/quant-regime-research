@@ -1,11 +1,10 @@
 """
 S&P 500 Winning Record Checklist: paper trades that are closed as soon as they are a little ahead. No real money, no orders, no accounts.
 
-Two tracks, one trade each per weekly signal day:
-  market : buy SPY (the whole market) every week
-  stock  : buy the week's Unbeaten Stock (stock_screen.py), if one qualifies and has no open trade
+At most one trade per weekly signal day: the week's Unbeaten Stock (stock_screen.py), if one qualifies and has no
+open trade. No qualifying stock, no trade.
 
-Locked exit (2026-11-28), same for both:
+Locked exit (2026-11-28):
   buy about S$1,000 of whole shares (at least one) at the first close after the trade is logged;
   sell at the first daily close where the US$ profit after fees is 5% or more of the cost;
   otherwise sell at the close 252 trading days after buying.
@@ -40,7 +39,7 @@ LIMIT = 252           # trading days
 FEE_USD = 1.0         # per order
 SLIP = 0.0005
 
-TRACKS = {"market": "Market (SPY)", "stock": "Unbeaten Stock"}
+TRACKS = {"stock": "Unbeaten Stock"}
 COLS = ["track", "signal_date", "ticker", "name", "sector", "logged_at_utc", "status", "market_on", "n_pass",
         "stock_wins", "same_wins", "market_wins", "entry_date", "entry_px_usd", "usdsgd_entry", "shares", "cost_sgd",
         "exit_date", "exit_reason", "days_held", "net_pct", "win", "pnl_sgd"]
@@ -133,12 +132,8 @@ def log_new_weeks(log, M, mask, score, tickers, info, now_utc):
         day_ = str(d.date())
         if d < B.ANCHOR_SIGNAL_DAY:
             continue
-        have = set(log[log.signal_date == day_].track)
-        if "market" not in have:
-            log = add_row(log, dict(track="market", signal_date=day_, ticker="SPY", name="SPDR S&P 500 ETF",
-                                    sector="Whole market", logged_at_utc=stamp, status="PENDING_ENTRY"))
-        if "stock" not in have:
-            busy = set(log[(log.track == "stock") & log.status.isin(["OPEN", "PENDING_ENTRY"])].ticker)
+        if not len(log[log.signal_date == day_]):
+            busy = set(log[log.status.isin(["OPEN", "PENDING_ENTRY"])].ticker)
             cands = B.ordered(mask[w], score[w])
             pick = next((j for j in cands if tickers[j] not in busy), None)
             row = dict(track="stock", signal_date=day_, logged_at_utc=stamp, status="NO_PICK", n_pass=len(cands),
@@ -149,10 +144,6 @@ def log_new_weeks(log, M, mask, score, tickers, info, now_utc):
                            stock_wins=M["stock"][w, pick], same_wins=M["same"][w, pick])
             log = add_row(log, row)
     return log
-
-
-def series_of(ticker, spy, x):
-    return spy if ticker == "SPY" else x[ticker]
 
 
 def fill_and_close(log, spy, x, raw, fx):
@@ -174,7 +165,7 @@ def fill_and_close(log, spy, x, raw, fx):
         r = log.loc[i]
         if r.status == "OPEN":
             e = dates.get_loc(pd.Timestamp(r.entry_date))
-            closes = series_of(r.ticker, spy, x).iloc[e:].ffill().values
+            closes = x[r.ticker].iloc[e:].ffill().values
             cost_usd = r.cost_sgd / r.usdsgd_entry
             res = exit_scan(closes, cost_usd)
             if res:
@@ -207,7 +198,7 @@ def positions(log, spy, x, fx):
         sold = r.status == "SOLD"
         d1 = pd.Timestamp(r.exit_date) if sold else idx[-1]
         span = idx[(idx >= d0) & (idx <= d1)]
-        s = series_of(r.ticker, spy, x).reindex(span).ffill()
+        s = x[r.ticker].reindex(span).ffill()
         gross = s / s.iloc[0]
         cost_usd = r.cost_sgd / r.usdsgd_entry
         path = (cost_usd * gross - FEE_USD - SLIP * cost_usd) * fx.reindex(span) - (r.cost_sgd + FEE_USD * r.usdsgd_entry)
@@ -235,13 +226,13 @@ def day(s):
     return pd.Timestamp(s).strftime("%d %b %Y")
 
 
-GOLD, BLUE = "#C9A84C", "#5B8FD6"
+GOLD = "#C9A84C"
 
 
 def chart(prof):
     w, h, l, r_, t, b = 900, 240, 74, 14, 14, 26
     if prof is None or len(prof) < 2:
-        return '<div class="empty">The profit lines start once a trade has been bought and a later close is in.</div>'
+        return '<div class="empty">The profit line starts once a trade has been bought and a later close is in.</div>'
     lo, hi = min(0.0, prof.values.min()), max(0.0, prof.values.max())
     span = (hi - lo) or 1.0
     n = len(prof)
@@ -257,9 +248,8 @@ def chart(prof):
             f'<text x="{w-r_}" y="{h-6}" text-anchor="end" font-size="11" fill="#7A8F7A">{day(prof.index[-1])}</text>')
     return (f'<svg viewBox="0 0 {w} {h}" style="width:100%;height:auto;" role="img" aria-label="Net paper profit over time">'
             f'<line x1="{l}" y1="{ya(0):.1f}" x2="{w-r_}" y2="{ya(0):.1f}" stroke="#2C302C" stroke-dasharray="3,3"/>'
-            f'{labels}{ends}{line("market", BLUE)}{line("stock", GOLD)}</svg>'
-            f'<div class="legend"><span style="color:{BLUE}">&#9644;</span> Market (SPY) &nbsp; '
-            f'<span style="color:{GOLD}">&#9644;</span> Unbeaten Stock &nbsp; (net profit after fees, sold and open trades)</div>')
+            f'{labels}{ends}{line("stock", GOLD)}</svg>'
+            f'<div class="legend"><span style="color:{GOLD}">&#9644;</span> Net profit after fees, sold and open trades</div>')
 
 
 def table(head, rows, empty):
@@ -270,23 +260,19 @@ def table(head, rows, empty):
 
 
 def scoreboard(pos, tied):
-    cols = []
-    for key in ("market", "stock", None):
-        p = pos if key is None else pos[pos.track == key]
-        sold, open_ = p[p.status == "SOLD"], p[p.status == "OPEN"]
-        wins = int(sold.win.sum()) if len(sold) else 0
-        peak = 0.0 if tied is None else float(tied.sum(axis=1).max() if key is None else tied[key].max())
-        cols.append([f"{len(p)}", f"{len(open_)}", f"{len(sold)}", f"{wins} won, {len(sold)-wins} lost",
-                     f"<b>{wins/len(sold):.0%}</b>" if len(sold) else "none sold yet",
-                     money(float(sold.now_pnl.sum()) if len(sold) else 0.0),
-                     money(float(sold.now_pnl.mean())) if len(sold) else "&ndash;",
-                     money(float(open_.now_pnl.sum()) if len(open_) else 0.0),
-                     (lambda v: f'<b style="color:{col(v)}">{money(v)}</b>')(float(p.now_pnl.sum()) if len(p) else 0.0),
-                     money(float(open_.cost_sgd.sum()) if len(open_) else 0.0, False), money(peak, False)])
-    names = ["Trades bought", "Open now", "Sold", "Results", "Hit rate", "Profit from sold trades",
-             "Average per sold trade", "Open trades now", "Net profit after fees", "Money tied up now",
-             "Most money tied up at once"]
-    return table(["", TRACKS["market"], TRACKS["stock"], "Both"], [[n] + [c[k] for c in cols] for k, n in enumerate(names)], "")
+    sold, open_ = pos[pos.status == "SOLD"], pos[pos.status == "OPEN"]
+    wins = int(sold.win.sum()) if len(sold) else 0
+    net = float(pos.now_pnl.sum()) if len(pos) else 0.0
+    rows = [["Trades bought", f"{len(pos)}"], ["Open now", f"{len(open_)}"], ["Sold", f"{len(sold)}"],
+            ["Results", f"{wins} won, {len(sold)-wins} lost"],
+            ["Hit rate", f"<b>{wins/len(sold):.0%}</b>" if len(sold) else "none sold yet"],
+            ["Profit from sold trades", money(float(sold.now_pnl.sum()) if len(sold) else 0.0)],
+            ["Average per sold trade", money(float(sold.now_pnl.mean())) if len(sold) else "&ndash;"],
+            ["Open trades now", money(float(open_.now_pnl.sum()) if len(open_) else 0.0)],
+            ["Net profit after fees", f'<b style="color:{col(net)}">{money(net)}</b>'],
+            ["Money tied up now", money(float(open_.cost_sgd.sum()) if len(open_) else 0.0, False)],
+            ["Most money tied up at once", money(0.0 if tied is None else float(tied.sum(axis=1).max()), False)]]
+    return table(["", "Paper account"], rows, "")
 
 
 def render(log, pos, prof, tied, M, mask, score, tickers, info, spy, raw, fx, now_utc):
@@ -296,13 +282,12 @@ def render(log, pos, prof, tied, M, mask, score, tickers, info, spy, raw, fx, no
     mkt = M["market"][w]
     on = mkt >= B.MIN_MKT
 
-    def card(key):
-        this = log[(log.signal_date == str(sig.date())) & (log.track == key)]
-        head = f'<div class="sub">{TRACKS[key]}</div>'
+    def card():
+        this = log[log.signal_date == str(sig.date())]
         if not len(this) or this.iloc[-1].status == "NO_PICK":
             why = ("no stock passes all three checks, or every passing stock already has an open trade" if on
                    else "the market check is off, so no stock can qualify")
-            return f'<div class="card">{head}<div class="big">No trade this week</div><div class="muted">{why}.</div></div>'
+            return f'<div class="card"><div class="big">No trade this week</div><div class="muted">{why}.</div></div>'
         r = this.iloc[-1]
         px = float(raw[r.ticker].dropna().iloc[-1])
         sh = max(1, math.floor(BUDGET_SGD / (px * fx.iloc[-1])))
@@ -314,15 +299,13 @@ def render(log, pos, prof, tied, M, mask, score, tickers, info, spy, raw, fx, no
         else:
             txt = (f"To be bought at the first close after {r.logged_at_utc} UTC: about {sh} share(s), "
                    f"S${sh*px*fx.iloc[-1]:,.2f} at the latest price. Sells once 5% ahead after fees, or after {LIMIT} trading days.")
-        extra = ""
-        if key == "stock":
-            extra = (f'<div class="stats"><div><label>Stock record</label>{int(r.stock_wins)}/{B.N_STOCK} <small>needs {B.MIN_STOCK}</small></div>'
-                     f'<div><label>Same conditions</label>{int(r.same_wins)}/{B.N_SAME} <small>needs {B.MIN_SAME}</small></div>'
-                     f'<div><label>Market record</label>{int(r.market_wins)}/{B.N_MKT} <small>needs {B.MIN_MKT}</small></div></div>')
-        return (f'<div class="card">{head}<div class="big"><span class="gold">{escape(r.ticker)}</span> {escape(str(r["name"]))}</div>'
+        extra = (f'<div class="stats"><div><label>Stock record</label>{int(r.stock_wins)}/{B.N_STOCK} <small>needs {B.MIN_STOCK}</small></div>'
+                 f'<div><label>Same conditions</label>{int(r.same_wins)}/{B.N_SAME} <small>needs {B.MIN_SAME}</small></div>'
+                 f'<div><label>Market record</label>{int(r.market_wins)}/{B.N_MKT} <small>needs {B.MIN_MKT}</small></div></div>')
+        return (f'<div class="card"><div class="big"><span class="gold">{escape(r.ticker)}</span> {escape(str(r["name"]))}</div>'
                 f'<div class="muted">signal {day(r.signal_date)}</div>{extra}<div class="note">{txt}</div></div>')
 
-    name = lambda r: f'<b>{escape(r.ticker)}</b> <small>{TRACKS[r.track]}</small>'
+    name = lambda r: f'<b>{escape(r.ticker)}</b> <small>{escape(str(r["name"]))}</small>'
     pend = log[log.status == "PENDING_ENTRY"]
     open_rows = [[name(r), day(r.signal_date), "waiting for its buying close"] + ["&ndash;"] * 6 for _, r in pend.iterrows()]
     for _, r in (pos[pos.status == "OPEN"].sort_values("entry_date").iterrows() if len(pos) else []):
@@ -334,14 +317,14 @@ def render(log, pos, prof, tied, M, mask, score, tickers, info, spy, raw, fx, no
                   r.exit_reason, f'<span style="color:{col(r.pnl_sgd)}">{"WIN" if r.win else "LOSS"}</span>',
                   f"{r.net_pct:+.1f}%", f'<span style="color:{col(r.pnl_sgd)}">{money(r.pnl_sgd)}</span>']
                  for _, r in (pos[pos.status == "SOLD"].sort_values("exit_date", ascending=False).iterrows() if len(pos) else [])]
-    busy = set(log[(log.track == "stock") & log.status.isin(["OPEN", "PENDING_ENTRY"])].ticker)
+    busy = set(log[log.status.isin(["OPEN", "PENDING_ENTRY"])].ticker)
     passing = [[f"{n}", f"<b>{tickers[j]}</b> <small>{escape(str(info.at[tickers[j], 'name']))}</small>",
                 f"{int(M['stock'][w, j])}/{B.N_STOCK}", f"{int(M['same'][w, j])}/{B.N_SAME}",
                 f"US${raw[tickers[j]].dropna().iloc[-1]:,.2f}", "trade open" if tickers[j] in busy else ""]
                for n, j in enumerate(B.ordered(mask[w], score[w]), 1)]
-    history = [[day(r.signal_date), TRACKS[r.track], escape(r.ticker) if isinstance(r.ticker, str) else "no trade",
+    history = [[day(r.signal_date), escape(r.ticker) if isinstance(r.ticker, str) else "no trade", f"{int(r.n_pass)}",
                 r.status.replace("_", " ").lower()]
-               for _, r in log.sort_values(["signal_date", "track"], ascending=[False, True]).iterrows()]
+               for _, r in log.sort_values("signal_date", ascending=False).iterrows()]
 
     updated = now_utc.tz_convert(SGT).strftime("%d %b %Y, %H:%M SGT")
     html = f"""<!doctype html>
@@ -369,8 +352,8 @@ def render(log, pos, prof, tied, M, mask, score, tickers, info, spy, raw, fx, no
 <div class="card"><div class="sub">CPE Framework &mdash; Stock Checklist</div><h1>S&amp;P 500 <em>Winning Record</em> Checklist</h1>
 <div class="muted">Buy, then sell once 5% ahead after fees &middot; paper trades only, no real money &middot; locked 28 Nov 2026 &middot; updated {updated} &middot; prices to {day(spy.index[-1])}</div></div>
 
-<h2>This week's trades</h2><div class="two">{card("market")}{card("stock")}</div>
-<div class="note">Market check for the stock track: <b style="color:{col(1 if on else -1)}">{"ON" if on else "OFF"}</b> ({int(mkt)}/{B.N_MKT}). The market track trades every week. Next weekly signal in {left} trading day(s).</div>
+<h2>This week's pick</h2>{card()}
+<div class="note">Market check: <b style="color:{col(1 if on else -1)}">{"ON" if on else "OFF"}</b> ({int(mkt)}/{B.N_MKT}). Next weekly check in {left} trading day(s).</div>
 
 <h2>Scoreboard</h2><div class="card">{scoreboard(pos, tied)}<div style="margin-top:14px">{chart(prof)}</div></div>
 
@@ -380,16 +363,16 @@ def render(log, pos, prof, tied, M, mask, score, tickers, info, spy, raw, fx, no
 
 <h2>Stocks passing on {day(sig)}</h2><div class="card">{table(["Rank", "Stock", "Stock record", "Same conditions", "Latest price", ""], passing, "No stock passes this week.")}</div>
 
-<h2>Weekly log</h2><div class="card">{table(["Signal day", "Track", "Trade", "Status"], history, "Nothing logged yet.")}</div>
+<h2>Weekly log</h2><div class="card">{table(["Signal day", "Pick", "Stocks passing", "Status"], history, "Nothing logged yet.")}</div>
 
 <h2>The rules</h2><div class="card">
-<p><b>Buy:</b> about S$1,000 of whole shares (at least one) at the first close after the trade is logged. One market trade every week; one stock trade when a stock qualifies and has no open trade.</p>
+<p><b>Buy:</b> about S$1,000 of whole shares (at least one) at the first close after the trade is logged. At most one trade a week, only when a stock qualifies and has no open trade.</p>
 <p style="margin-top:8px"><b>Sell:</b> at the first daily close that is 5% or more ahead in US$ after fees. If that has not happened after 252 trading days, sell then.</p>
 <p style="margin-top:8px"><b>Win:</b> more S$ comes back than went in. Fees assumed: US$1 to buy, US$1 to sell, 0.05% slippage. Profit includes dividends and the USD/SGD move.</p>
-<p style="margin-top:8px"><b>Unbeaten Stock:</b> counting 12-month holds started weekly, the stock won {B.MIN_STOCK}+ of its last {B.N_STOCK}; {B.MIN_SAME}+ of its last {B.N_SAME} that began with the market on today's side of its 200-day average; and the market won {B.MIN_MKT}+ of its last {B.N_MKT}. The best-ranked one is the week's trade.</p>
+<p style="margin-top:8px"><b>Which stock:</b> counting 12-month holds started weekly, the stock won {B.MIN_STOCK}+ of its last {B.N_STOCK}; {B.MIN_SAME}+ of its last {B.N_SAME} that began with the market on today's side of its 200-day average; and the market won {B.MIN_MKT}+ of its last {B.N_MKT}. The best-ranked one is the week's trade.</p>
 <h2 style="margin-top:18px">Past test (not the live record)</h2>
-{table(["Track", "Period", "Trades", "Ended in profit", "Average per S$1,000 trade"], [["Market (SPY)", "2008&ndash;2016", "441", "91.2%", "+S$31"], ["Market (SPY)", "2017 onward", "447", "95.3%", "+S$46"], ["Unbeaten Stock", "2008&ndash;2016", "179", "92.7%", "+S$44"], ["Unbeaten Stock", "2017 onward", "47", "83.0%", "+S$24"]], "")}
-<div class="note">The past test sold at closing prices and left out currency moves. The 5% target and the stock rule were both chosen after looking at the later years, and the stock test covers only companies in the S&amp;P 500 today, so expect weaker live results. 2008 was the bad year: 46% of market trades ended in profit, losing S$116 on average. Nothing here is investment advice and nothing is traded.</div></div>
+{table(["Period", "Trades", "Ended in profit", "Average per S$1,000 trade"], [["2008&ndash;2016", "179", "92.7%", "+S$44"], ["2017 onward", "47", "83.0%", "+S$24"]], "")}
+<div class="note">The past test sold at closing prices and left out currency moves. The 5% target and the stock rule were both chosen after looking at the later years, and the test covers only companies in the S&amp;P 500 today, so expect weaker live results. Nothing here is investment advice and nothing is traded.</div></div>
 </div></body></html>"""
     HTML_PATH.write_text(html, encoding="utf-8")
 
@@ -412,10 +395,9 @@ def main():
     log.to_csv(LOG_PATH, index=False)
     pos, prof, tied = positions(log, spy, x, fx)
     render(log, pos, prof, tied, M, mask, score, tickers, info, spy, raw, fx, now)
-    week = log[log.signal_date == str(M["dates"][-1].date())]
+    last = log.iloc[-1]
     print(f"Stock checklist: prices to {spy.index[-1].date()} | signal {M['dates'][-1].date()} | "
-          + " | ".join(f"{r.track}: {r.ticker if isinstance(r.ticker, str) else 'none'} ({r.status})" for r in week.itertuples())
-          + f" | log {len(log)} rows")
+          f"{last.ticker if isinstance(last.ticker, str) else 'no trade'} ({last.status}) | log {len(log)} rows")
 
 
 if __name__ == "__main__":
