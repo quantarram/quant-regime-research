@@ -381,7 +381,7 @@ def scoreboard(pos, mpos, mtied):
     names = ["Picks", "Open now", "Finished (sold)", "Results", "Hit rate", "Average return per finished pick",
              "Profit from sold trades", "Open trades now", "Net profit after fees", "Money tied up now",
              "Most money tied up at once"]
-    return table(["", "All picks (the strategy's record)", "Your money (S$100 a day)"],
+    return table(["", "All picks (the strategy's record)", "Your money (S$100 a day in total)"],
                  [[n, x_, y_] for n, x_, y_ in zip(names, a, m)], "")
 
 
@@ -391,6 +391,22 @@ def render(log, pos, mpos, mprof, mtied, M, mask, score, tickers, info, spy, raw
     left = max(1, 5 - (len(spy) - 1 - M["iw"][w]))
     mkt = M["market"][w]
     on = mkt >= B.MIN_MKT
+
+    # what the money account is expected to do with picks still waiting for their first buying close (latest prices)
+    need = {i: (SHARES * float(raw[r.ticker].dropna().iloc[-1]) + FEE_USD) * float(fx.iloc[-1])
+            for i, r in log[log.status == "PENDING_ENTRY"].iterrows()}
+    plan, queue = {}, list(need)
+    for n in range(1, BUY_WINDOW + 1):
+        left = DAY_LIMIT_SGD
+        for i in list(queue):
+            if need[i] <= left:
+                left -= need[i]
+                queue.remove(i)
+                nth = {1: "1st", 2: "2nd", 3: "3rd"}.get(n, f"{n}th")
+                plan[i] = f"<b class='gold'>to buy</b> at the {nth} buying close, about S${need[i]:,.0f}"
+    for i in queue:
+        plan[i] = (f"no money <small>(one share about S${need[i]:,.0f}, over S$100)</small>" if need[i] > DAY_LIMIT_SGD
+                   else "no money <small>(daily limits already taken)</small>")
 
     def card():
         this = log[(log.signal_date == str(sig.date())) & (log.status != "NO_PICK")].rename(columns={"name": "name_"})
@@ -406,9 +422,8 @@ def render(log, pos, mpos, mprof, mtied, M, mask, score, tickers, info, spy, raw
                 cost, mine = f"S${r.cost_sgd:,.2f}", money_word(r)
             else:
                 scored = "next close"
-                est = (SHARES * px + FEE_USD) * float(fx.iloc[-1])
                 cost = f"about S${SHARES*px*fx.iloc[-1]:,.0f}"
-                mine = "to buy if it fits the day's S$100" if est <= DAY_LIMIT_SGD else "over S$100 at the latest price"
+                mine = plan[r.Index]
             rows.append([f"<b class='gold'>{escape(r.ticker)}</b> <small>{escape(str(r.name_))}</small>",
                          f"{int(r.stock_wins)}/{B.N_STOCK}", f"{int(r.same_wins)}/{B.N_SAME}", scored, cost, mine])
         return (f'<div class="card"><div class="big">{len(this)} pick(s) this week</div>'
@@ -418,7 +433,7 @@ def render(log, pos, mpos, mprof, mtied, M, mask, score, tickers, info, spy, raw
 
     name = lambda r: f'<b>{escape(r.ticker)}</b> <small>{escape(str(r["name"]))}</small>'
     pend = log[log.status == "PENDING_ENTRY"]
-    open_rows = [[name(r), day(r.signal_date), "waiting for its buying close"] + ["&ndash;"] * 4 for _, r in pend.iterrows()]
+    open_rows = [[name(r), day(r.signal_date), "waiting for its buying close"] + ["&ndash;"] * 3 + [plan[i]] for i, r in pend.iterrows()]
     for _, r in (pos[pos.status == "OPEN"].sort_values("entry_date").iterrows() if len(pos) else []):
         open_rows.append([name(r), day(r.signal_date), f"{day(r.entry_date)} @ US${r.entry_px_usd:,.2f}",
                           f'<span style="color:{col(r.now_net)}">{r.now_net:+.1f}%</span>',
@@ -478,7 +493,7 @@ def render(log, pos, mpos, mprof, mtied, M, mask, score, tickers, info, spy, raw
 
 <h2>The rules</h2><div class="card">
 <p><b>Picks:</b> each is scored on one share from the first close after it is logged. Every stock that passes on the weekly signal day is bought, unless it already has an open trade.</p>
-<p style="margin-top:8px"><b>Your money:</b> at most S$100 goes in per trading day, buy fee included, in whole shares. A pick is bought, in rank order, on the first of its first 5 trading days on which one share fits; otherwise it is never bought. Every pick is still listed and scored win or loss.</p>
+<p style="margin-top:8px"><b>Your money:</b> at most S$100 goes in per trading day in total, across all picks, buy fee included, in whole shares. A pick is bought, in rank order, on the first of its first 5 trading days on which one share fits; otherwise it is never bought. Every pick is still listed and scored win or loss.</p>
 <p style="margin-top:8px"><b>Sell:</b> at the first daily close that is 5% or more ahead in US$ after fees. If that has not happened after 252 trading days, sell then.</p>
 <p style="margin-top:8px"><b>Win:</b> more S$ comes back than went in. Fees assumed: US$1 to buy, US$1 to sell, 0.05% slippage. Profit includes dividends and the USD/SGD move.</p>
 <p style="margin-top:8px"><b>Which stock:</b> counting 12-month holds started weekly, the stock won {B.MIN_STOCK}+ of its last {B.N_STOCK}; {B.MIN_SAME}+ of its last {B.N_SAME} that began with the market on today's side of its 200-day average; and the market won {B.MIN_MKT}+ of its last {B.N_MKT}. Every one that passes is bought.</p>
