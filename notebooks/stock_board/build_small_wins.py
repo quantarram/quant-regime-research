@@ -1,5 +1,5 @@
 """
-Small Wins board: paper trades that are closed as soon as they are a little ahead. No real money, no orders, no accounts.
+S&P 500 Form Edge Checklist: paper trades that are closed as soon as they are a little ahead. No real money, no orders, no accounts.
 
 Two tracks, one trade each per weekly signal day:
   market : buy SPY (the whole market) every week
@@ -80,7 +80,7 @@ def load_market(universe):
     x = adj[tick].reindex(spy.index).ffill(limit=5)
     cov = adj[tick].reindex(spy.index).iloc[-1].notna().sum() / len(universe)
     if cov < MIN_COVERAGE or fx.isna().iloc[-1]:
-        raise SystemExit(f"Small Wins: price download incomplete (coverage {cov:.0%}); nothing logged, page not rewritten.")
+        raise SystemExit(f"Stock checklist: price download incomplete (coverage {cov:.0%}); nothing logged, page not rewritten.")
     return spy, x, raw.reindex(spy.index), fx
 
 
@@ -346,7 +346,7 @@ def render(log, pos, prof, tied, M, mask, score, tickers, info, spy, raw, fx, no
     updated = now_utc.tz_convert(SGT).strftime("%d %b %Y, %H:%M SGT")
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Small Wins Board</title>
+<title>Stock Checklist &mdash; CPE Framework</title>
 <style>
  :root{{--bg:#0C0E0D;--card:#141614;--card2:#1B1E1B;--border:#2C302C;--text:#DDE8DD;--muted:#7A8F7A;--gold:#C9A84C;--green:#4DB87A;--red:#E05555;
    --mono:'IBM Plex Mono',ui-monospace,monospace}}
@@ -366,7 +366,7 @@ def render(log, pos, prof, tied, M, mask, score, tickers, info, spy, raw, fx, no
  td{{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}} tr:last-child td{{border-bottom:none}}
  .legend{{font-size:11px;color:var(--muted);margin-top:6px}}
 </style></head><body><div class="page">
-<div class="card"><h1>Small <em>Wins</em></h1>
+<div class="card"><div class="sub">CPE Framework &mdash; Stock Checklist</div><h1>S&amp;P 500 <em>Form Edge</em> Checklist</h1>
 <div class="muted">Buy, then sell once 5% ahead after fees &middot; paper trades only, no real money &middot; locked 28 Nov 2026 &middot; updated {updated} &middot; prices to {day(spy.index[-1])}</div></div>
 
 <h2>This week's trades</h2><div class="two">{card("market")}{card("stock")}</div>
@@ -413,7 +413,7 @@ def main():
     pos, prof, tied = positions(log, spy, x, fx)
     render(log, pos, prof, tied, M, mask, score, tickers, info, spy, raw, fx, now)
     week = log[log.signal_date == str(M["dates"][-1].date())]
-    print(f"Small Wins: prices to {spy.index[-1].date()} | signal {M['dates'][-1].date()} | "
+    print(f"Stock checklist: prices to {spy.index[-1].date()} | signal {M['dates'][-1].date()} | "
           + " | ".join(f"{r.track}: {r.ticker if isinstance(r.ticker, str) else 'none'} ({r.status})" for r in week.itertuples())
           + f" | log {len(log)} rows")
 
