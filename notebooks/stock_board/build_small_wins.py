@@ -1,5 +1,5 @@
 """
-S&P 500 Form Edge Checklist: paper trades that are closed as soon as they are a little ahead. No real money, no orders, no accounts.
+S&P 500 Winning Record Checklist: paper trades that are closed as soon as they are a little ahead. No real money, no orders, no accounts.
 
 Two tracks, one trade each per weekly signal day:
   market : buy SPY (the whole market) every week
@@ -366,7 +366,7 @@ def render(log, pos, prof, tied, M, mask, score, tickers, info, spy, raw, fx, no
  td{{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}} tr:last-child td{{border-bottom:none}}
  .legend{{font-size:11px;color:var(--muted);margin-top:6px}}
 </style></head><body><div class="page">
-<div class="card"><div class="sub">CPE Framework &mdash; Stock Checklist</div><h1>S&amp;P 500 <em>Form Edge</em> Checklist</h1>
+<div class="card"><div class="sub">CPE Framework &mdash; Stock Checklist</div><h1>S&amp;P 500 <em>Winning Record</em> Checklist</h1>
 <div class="muted">Buy, then sell once 5% ahead after fees &middot; paper trades only, no real money &middot; locked 28 Nov 2026 &middot; updated {updated} &middot; prices to {day(spy.index[-1])}</div></div>
 
 <h2>This week's trades</h2><div class="two">{card("market")}{card("stock")}</div>

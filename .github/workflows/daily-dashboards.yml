@@ -105,7 +105,7 @@ jobs:
         working-directory: notebooks
         run: python cpe_signal_ledger.py
 
-      # S&P 500 Form Edge Checklist (stock board): paper trades (SPY weekly, plus the Unbeaten Stock) sold once 5% ahead after fees; locked
+      # S&P 500 Winning Record Checklist (stock board): paper trades (SPY weekly, plus the Unbeaten Stock) sold once 5% ahead after fees; locked
       # 2026-11-28 in stock_board/build_small_wins.py and stock_screen.py; ledger stock_board/small_wins_log.csv.
       # continue-on-error so a failure here never discards the day's core data and ledgers.
       - name: Build stock board
