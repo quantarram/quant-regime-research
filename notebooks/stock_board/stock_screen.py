@@ -1,5 +1,6 @@
 """
-Rule B: the locked stock rule (frozen 2026-11-28). Engine only -- build_rule_b.py runs it daily.
+Unbeaten Stock screen: the locked stock selection rule (frozen 2026-11-28). Engine only -- build_small_wins.py runs it
+daily and applies the exit. The "match" below is how a stock's record is built; it is not how the paper trade is closed.
 
 A "match": once a week, buy at the next day's close and hold 252 trading days. It is a WIN if the price (dividends
 included) ends higher than the buy price after a 0.05% cost, otherwise a LOSS. Only finished matches count.
@@ -22,7 +23,6 @@ N_STOCK, MIN_STOCK = 156, 154
 N_SAME, MIN_SAME = 104, 96
 N_MKT, MIN_MKT = 104, 102
 ANCHOR_SIGNAL_DAY = pd.Timestamp("2026-11-24")  # weekly signal days are every 5th SPY trading day, counted from here
-BUDGET_SGD = 100.0                              # paper portfolio: about this much per pick, at least one share
 
 
 def _shift(a, k):

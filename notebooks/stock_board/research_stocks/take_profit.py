@@ -3,8 +3,8 @@ target; otherwise sell at the time limit. Win = money back is more than money pu
 Fees (assumption): US$1 per order, two orders, plus 0.05% price slippage. Only picks whose full time limit has
 passed in the data are counted, so early winners are not counted before slow losers."""
 import sys, itertools, warnings; warnings.filterwarnings('ignore'); sys.path.insert(0,'.')
-import numpy as np, pandas as pd, rule_b as B, sb_core as C
-P=C.load_panel(); SP=pd.read_parquet('/private/tmp/stocks/stock_prices.parquet'); U=pd.read_csv('rule_b_universe.csv',parse_dates=['added'])
+import numpy as np, pandas as pd, stock_screen as B, sb_core as C
+P=C.load_panel(); SP=pd.read_parquet('/private/tmp/stocks/stock_prices.parquet'); U=pd.read_csv('universe.csv',parse_dates=['added'])
 spy=P['SPY'].dropna().loc['2000-01-01':]; spy=spy.loc[:SP.dropna(how='all').index[-1]]
 X=SP.reindex(spy.index).ffill(limit=5); X=X[[t for t in X.columns if t in set(U.ticker) and X[t].notna().sum()>=750]]
 M=B.compute(spy,X,positions=np.arange(4,len(spy),5)); W=M['dates']; T=list(X.columns); iw=M['iw']

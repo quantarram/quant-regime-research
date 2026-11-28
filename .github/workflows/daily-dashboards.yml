@@ -105,13 +105,13 @@ jobs:
         working-directory: notebooks
         run: python cpe_signal_ledger.py
 
-      # Stock board: Rule B, the locked weekly stock pick with a paper portfolio (rule in stock_board/rule_b.py, frozen
-      # 2026-11-28; ledger stock_board/rule_b_log.csv). It replaced the ETF dip board, whose old ledger stays in the repo.
+      # Small Wins board: paper trades (SPY weekly, plus the Unbeaten Stock) sold once 5% ahead after fees; locked
+      # 2026-11-28 in stock_board/build_small_wins.py and stock_screen.py; ledger stock_board/small_wins_log.csv.
       # continue-on-error so a failure here never discards the day's core data and ledgers.
       - name: Build stock board
         working-directory: notebooks
         continue-on-error: true
-        run: python stock_board/build_rule_b.py
+        run: python stock_board/build_small_wins.py
 
       # Display-only panel: if it ever fails, still commit the day's core data and ledgers
       # (2026-10-11: a text-vs-number bug here discarded an entire day's run).
@@ -131,7 +131,7 @@ jobs:
             predictor_dashboard.html performance_monitor.html predictor_forecasts.csv cpe_signal_events.csv monitor_history.csv ibkr_paper_ledger.csv multiasset_prices_live_history.parquet \
             football_betting/output/dashboard.html football_betting/output/dashboard_qualifying.json \
             football_betting/output/qualifying_log.csv football_betting/output/odds_history.csv \
-            stock_board/stock_board.html stock_board/rule_b_log.csv \
+            stock_board/stock_board.html stock_board/small_wins_log.csv \
             football_betting/data/matches.parquet \
             football_betting/data/season_cache/*_last_good.parquet
           if git diff --cached --quiet; then

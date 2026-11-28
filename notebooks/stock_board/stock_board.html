@@ -1,54 +1,47 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rule B Stock Picks</title>
+<title>Small Wins Board</title>
 <style>
  :root{--bg:#0C0E0D;--card:#141614;--card2:#1B1E1B;--border:#2C302C;--text:#DDE8DD;--muted:#7A8F7A;--gold:#C9A84C;--green:#4DB87A;--red:#E05555;
    --mono:'IBM Plex Mono',ui-monospace,monospace}
  *{box-sizing:border-box;margin:0;padding:0} body{background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif}
  .page{max-width:1000px;margin:0 auto;padding:32px 16px 70px}
  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
+ .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
  h1{font:400 28px 'DM Serif Display',Georgia,serif} h1 em{color:var(--gold)}
  h2{font:600 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:28px 0 12px}
- .muted,small{color:var(--muted);font-size:12px} .gold{color:var(--gold)} .big{font-size:22px;font-weight:600}
- .stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:14px;font-family:var(--mono);font-size:14px}
+ .sub{font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+ .muted,small{color:var(--muted);font-size:12px} .gold{color:var(--gold)} .big{font-size:21px;font-weight:600}
+ .stats{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;font-family:var(--mono);font-size:13px}
  .stats label{display:block;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
  .note{margin-top:12px;font-size:12px;color:var(--muted)} .empty{color:var(--muted);padding:10px 0;text-align:center}
  .scroll{overflow-x:auto} table{width:100%;border-collapse:collapse;font-size:12px}
  th{font:600 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:2px solid var(--border);white-space:nowrap}
  td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top} tr:last-child td{border-bottom:none}
- .legend{font-size:11px;color:var(--muted);margin-top:6px} details summary{cursor:pointer;color:var(--gold)}
+ .legend{font-size:11px;color:var(--muted);margin-top:6px}
 </style></head><body><div class="page">
-<div class="card"><h1>Rule B <em>Stock Picks</em></h1>
-<div class="muted">Paper portfolio only, no real money &middot; locked 28 Nov 2026 &middot; updated 28 Nov 2026, 22:46 SGT &middot; prices to 27 Nov 2026 &middot; 495 S&amp;P 500 stocks scanned</div></div>
+<div class="card"><h1>Small <em>Wins</em></h1>
+<div class="muted">Buy, then sell once 5% ahead after fees &middot; paper trades only, no real money &middot; locked 28 Nov 2026 &middot; updated 28 Nov 2026, 23:18 SGT &middot; prices to 27 Nov 2026</div></div>
 
-<h2>This week's pick</h2><div class="card"><div class="big"><span class="gold">APH</span> Amphenol</div><div class="muted">Information Technology &middot; signal 24 Nov 2026 &middot; held 252 trading days</div><div class="stats"><div><label>Stock record</label>156/156 <small>needs 154</small></div><div><label>Same conditions</label>104/104 <small>needs 96</small></div><div><label>Market record</label>103/104 <small>needs 102</small></div></div><div class="note">To be bought on paper at the first close after 2026-11-28 14:39 UTC (about 1 share(s), S$96.95 at the latest price).</div>
-<div class="note">Market check this week: <b style="color:var(--green)">ON</b> (103/104). Next weekly signal in 3 trading day(s).</div></div>
+<h2>This week's trades</h2><div class="two"><div class="card"><div class="sub">Market (SPY)</div><div class="big"><span class="gold">SPY</span> SPDR S&amp;P 500 ETF</div><div class="muted">signal 24 Nov 2026</div><div class="note">To be bought at the first close after 2026-11-28 15:11 UTC: about 1 share(s), S$939.71 at the latest price. Sells once 5% ahead after fees, or after 252 trading days.</div></div><div class="card"><div class="sub">Unbeaten Stock</div><div class="big"><span class="gold">APH</span> Amphenol</div><div class="muted">signal 24 Nov 2026</div><div class="stats"><div><label>Stock record</label>156/156 <small>needs 154</small></div><div><label>Same conditions</label>104/104 <small>needs 96</small></div><div><label>Market record</label>103/104 <small>needs 102</small></div></div><div class="note">To be bought at the first close after 2026-11-28 14:39 UTC: about 10 share(s), S$969.49 at the latest price. Sells once 5% ahead after fees, or after 252 trading days.</div></div></div>
+<div class="note">Market check for the stock track: <b style="color:var(--green)">ON</b> (103/104). The market track trades every week. Next weekly signal in 3 trading day(s).</div>
 
-<h2>Paper portfolio</h2><div class="card">
-<div class="stats" style="margin-top:0">
- <div><label>Picks bought</label>0</div><div><label>Money put in</label>S$0.00</div>
- <div><label>Value of open picks</label>S$0.00</div>
- <div><label>Net profit</label><span style="color:var(--green)">+S$0.00</span></div>
- <div><label>Closed profit</label>+S$0.00</div>
- <div><label>Average return per pick</label>&ndash; <small>in US$, every pick counted equally</small></div>
- <div><label>Same money in market</label>+S$0.00</div>
- <div><label>Results</label>0 won, 0 lost</div>
- <div><label>Hit rate</label>none finished <small>past test 83%</small></div>
-</div><div style="margin-top:14px"><div class="empty">The profit line starts once a pick has been bought and a later close is in.</div></div>
-<div class="note">Each pick buys as many whole shares as about S$100 covers, or 1 share if one costs more. Profit includes dividends, the USD/SGD move and a 0.05% cost. A win or loss is judged on the US$ return, so a win can still show a small S$ loss.</div></div>
+<h2>Scoreboard</h2><div class="card"><div class="scroll"><table><tr><th></th><th>Market (SPY)</th><th>Unbeaten Stock</th><th>Both</th></tr><tr><td>Trades bought</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Open now</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Sold</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Results</td><td>0 won, 0 lost</td><td>0 won, 0 lost</td><td>0 won, 0 lost</td></tr><tr><td>Hit rate</td><td>none sold yet</td><td>none sold yet</td><td>none sold yet</td></tr><tr><td>Profit from sold trades</td><td>+S$0.00</td><td>+S$0.00</td><td>+S$0.00</td></tr><tr><td>Average per sold trade</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr><tr><td>Open trades now</td><td>+S$0.00</td><td>+S$0.00</td><td>+S$0.00</td></tr><tr><td>Net profit after fees</td><td><b style="color:var(--green)">+S$0.00</b></td><td><b style="color:var(--green)">+S$0.00</b></td><td><b style="color:var(--green)">+S$0.00</b></td></tr><tr><td>Money tied up now</td><td>S$0.00</td><td>S$0.00</td><td>S$0.00</td></tr><tr><td>Most money tied up at once</td><td>S$0.00</td><td>S$0.00</td><td>S$0.00</td></tr></table></div><div style="margin-top:14px"><div class="empty">The profit lines start once a trade has been bought and a later close is in.</div></div></div>
 
-<h2>Picks we are on</h2><div class="card"><div class="scroll"><table><tr><th>Stock</th><th>Signal</th><th>Bought</th><th>Shares</th><th>Cost</th><th>Profit now</th><th>Market, same money</th><th>Days held</th></tr><tr><td><b>APH</b> <small>Amphenol</small></td><td>24 Nov 2026</td><td>waiting for its buying close</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr></table></div></div>
+<h2>Trades we are on</h2><div class="card"><div class="scroll"><table><tr><th>Trade</th><th>Signal</th><th>Bought</th><th>Shares</th><th>Cost</th><th>Ahead after fees</th><th>To target</th><th>Profit now</th><th>Days held</th></tr><tr><td><b>APH</b> <small>Unbeaten Stock</small></td><td>24 Nov 2026</td><td>waiting for its buying close</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr><tr><td><b>SPY</b> <small>Market (SPY)</small></td><td>24 Nov 2026</td><td>waiting for its buying close</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr></table></div></div>
 
-<h2>Finished picks</h2><div class="card"><div class="empty">The first result arrives 252 trading days after the first buy.</div></div>
+<h2>Sold trades</h2><div class="card"><div class="empty">Nothing sold yet.</div></div>
 
-<h2>All stocks passing on 24 Nov 2026</h2><div class="card"><div class="scroll"><table><tr><th>Rank</th><th>Stock</th><th>Stock record</th><th>Same conditions</th><th>Latest price</th><th></th></tr><tr><td>1</td><td><b>APH</b> <small>Amphenol</small></td><td>156/156</td><td>104/104</td><td>US$75.14</td><td>already picked</td></tr><tr><td>2</td><td><b>PH</b> <small>Parker Hannifin</small></td><td>155/156</td><td>103/104</td><td>US$912.36</td><td></td></tr><tr><td>3</td><td><b>FLEX</b> <small>Flex Ltd.</small></td><td>155/156</td><td>102/104</td><td>US$69.77</td><td></td></tr><tr><td>4</td><td><b>JPM</b> <small>JPMorgan Chase</small></td><td>156/156</td><td>101/104</td><td>US$322.96</td><td></td></tr><tr><td>5</td><td><b>GE</b> <small>GE Aerospace</small></td><td>154/156</td><td>102/104</td><td>US$323.94</td><td></td></tr><tr><td>6</td><td><b>PWR</b> <small>Quanta Services</small></td><td>154/156</td><td>102/104</td><td>US$580.60</td><td></td></tr><tr><td>7</td><td><b>CASY</b> <small>Casey&#x27;s</small></td><td>156/156</td><td>100/104</td><td>US$715.02</td><td></td></tr><tr><td>8</td><td><b>CBOE</b> <small>Cboe Global Markets</small></td><td>156/156</td><td>100/104</td><td>US$351.12</td><td></td></tr><tr><td>9</td><td><b>WMT</b> <small>Walmart</small></td><td>156/156</td><td>99/104</td><td>US$133.13</td><td></td></tr><tr><td>10</td><td><b>FIX</b> <small>Comfort Systems USA</small></td><td>155/156</td><td>96/104</td><td>US$1,128.64</td><td></td></tr></table></div></div>
+<h2>Stocks passing on 24 Nov 2026</h2><div class="card"><div class="scroll"><table><tr><th>Rank</th><th>Stock</th><th>Stock record</th><th>Same conditions</th><th>Latest price</th><th></th></tr><tr><td>1</td><td><b>APH</b> <small>Amphenol</small></td><td>156/156</td><td>104/104</td><td>US$75.14</td><td>trade open</td></tr><tr><td>2</td><td><b>PH</b> <small>Parker Hannifin</small></td><td>155/156</td><td>103/104</td><td>US$912.36</td><td></td></tr><tr><td>3</td><td><b>FLEX</b> <small>Flex Ltd.</small></td><td>155/156</td><td>102/104</td><td>US$69.77</td><td></td></tr><tr><td>4</td><td><b>JPM</b> <small>JPMorgan Chase</small></td><td>156/156</td><td>101/104</td><td>US$322.96</td><td></td></tr><tr><td>5</td><td><b>GE</b> <small>GE Aerospace</small></td><td>154/156</td><td>102/104</td><td>US$323.94</td><td></td></tr><tr><td>6</td><td><b>PWR</b> <small>Quanta Services</small></td><td>154/156</td><td>102/104</td><td>US$580.60</td><td></td></tr><tr><td>7</td><td><b>CASY</b> <small>Casey&#x27;s</small></td><td>156/156</td><td>100/104</td><td>US$715.02</td><td></td></tr><tr><td>8</td><td><b>CBOE</b> <small>Cboe Global Markets</small></td><td>156/156</td><td>100/104</td><td>US$351.12</td><td></td></tr><tr><td>9</td><td><b>WMT</b> <small>Walmart</small></td><td>156/156</td><td>99/104</td><td>US$133.13</td><td></td></tr><tr><td>10</td><td><b>FIX</b> <small>Comfort Systems USA</small></td><td>155/156</td><td>96/104</td><td>US$1,128.64</td><td></td></tr></table></div></div>
 
-<h2>Weekly log</h2><div class="card"><div class="scroll"><table><tr><th>Signal day</th><th>Pick</th><th>Stocks passing</th><th>Status</th></tr><tr><td>24 Nov 2026</td><td>APH</td><td>10</td><td>pending entry</td></tr></table></div></div>
+<h2>Weekly log</h2><div class="card"><div class="scroll"><table><tr><th>Signal day</th><th>Track</th><th>Trade</th><th>Status</th></tr><tr><td>24 Nov 2026</td><td>Market (SPY)</td><td>SPY</td><td>pending entry</td></tr><tr><td>24 Nov 2026</td><td>Unbeaten Stock</td><td>APH</td><td>pending entry</td></tr></table></div></div>
 
-<h2>How the rule works</h2><div class="card">
-<p>A <b>match</b>: buy at the next day's close and hold 252 trading days. Higher at the end is a <b>win</b>, otherwise a <b>loss</b>. A new match starts every week; only finished matches count.</p>
-<p style="margin-top:8px">A stock qualifies when all three are true: it won 154+ of its last 156 matches; it won 96+ of its last 104 matches that began with the market on today's side of its 200-day average; and the market itself won 102+ of its last 104 matches. The best-ranked one without an open pick becomes the week's pick (exact ties go alphabetically).</p>
+<h2>The rules</h2><div class="card">
+<p><b>Buy:</b> about S$1,000 of whole shares (at least one) at the first close after the trade is logged. One market trade every week; one stock trade when a stock qualifies and has no open trade.</p>
+<p style="margin-top:8px"><b>Sell:</b> at the first daily close that is 5% or more ahead in US$ after fees. If that has not happened after 252 trading days, sell then.</p>
+<p style="margin-top:8px"><b>Win:</b> more S$ comes back than went in. Fees assumed: US$1 to buy, US$1 to sell, 0.05% slippage. Profit includes dividends and the USD/SGD move.</p>
+<p style="margin-top:8px"><b>Unbeaten Stock:</b> counting 12-month holds started weekly, the stock won 154+ of its last 156; 96+ of its last 104 that began with the market on today's side of its 200-day average; and the market won 102+ of its last 104. The best-ranked one is the week's trade.</p>
 <h2 style="margin-top:18px">Past test (not the live record)</h2>
-<div class="scroll"><table><tr><th>Period</th><th>Picks</th><th>Wins</th><th>Win rate</th><th>Any stock, same weeks</th></tr><tr><td>2008&ndash;2016</td><td>171</td><td>142</td><td>83.0%</td><td>77.1%</td></tr><tr><td>2017 onward</td><td>35</td><td>29</td><td>82.9%</td><td>67.4%</td></tr></table></div>
-<div class="note">The past test flatters the rule: it was selected after checking later years, and it covers only companies that are in the S&amp;P 500 today. It looks at price records only, has no stop-loss, and can stay silent for years. The weekly log above is its first clean test. Nothing here is investment advice and nothing is traded.</div></div>
+<div class="scroll"><table><tr><th>Track</th><th>Period</th><th>Trades</th><th>Ended in profit</th><th>Average per S$1,000 trade</th></tr><tr><td>Market (SPY)</td><td>2008&ndash;2016</td><td>441</td><td>91.2%</td><td>+S$31</td></tr><tr><td>Market (SPY)</td><td>2017 onward</td><td>447</td><td>95.3%</td><td>+S$46</td></tr><tr><td>Unbeaten Stock</td><td>2008&ndash;2016</td><td>179</td><td>92.7%</td><td>+S$44</td></tr><tr><td>Unbeaten Stock</td><td>2017 onward</td><td>47</td><td>83.0%</td><td>+S$24</td></tr></table></div>
+<div class="note">The past test sold at closing prices and left out currency moves. The 5% target and the stock rule were both chosen after looking at the later years, and the stock test covers only companies in the S&amp;P 500 today, so expect weaker live results. 2008 was the bad year: 46% of market trades ended in profit, losing S$116 on average. Nothing here is investment advice and nothing is traded.</div></div>
 </div></body></html>
