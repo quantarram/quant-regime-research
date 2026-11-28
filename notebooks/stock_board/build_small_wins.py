@@ -5,7 +5,7 @@ On each weekly signal day EVERY stock that passes the checks (stock_screen.py) a
 qualifying stock, no trade. (Until 2026-11-28, before anything was bought, only the top one was taken.)
 
 Locked exit (2026-11-28):
-  buy about S$1,000 of whole shares (at least one) at the first close after the trade is logged;
+  buy ONE share at the first close after the trade is logged (set 2026-11-28, before anything was bought);
   sell at the first daily close where the US$ profit after fees is 5% or more of the cost;
   otherwise sell at the close 252 trading days after buying.
   Fees: US$1 to buy, US$1 to sell, 0.05% slippage (an assumption -- not a quoted broker schedule).
@@ -13,7 +13,6 @@ Locked exit (2026-11-28):
 
 Usage:  python stock_board/build_small_wins.py     (run from notebooks/)
 """
-import math
 import sys
 import time
 from html import escape
@@ -33,7 +32,7 @@ LOG_PATH = HERE / "small_wins_log.csv"
 HTML_PATH = HERE / "stock_board.html"
 MIN_COVERAGE = 0.95   # share of the universe that must have a price on the latest day, else nothing is logged
 
-BUDGET_SGD = 1000.0
+SHARES = 1            # one share of each pick: the aim is to test whether the strategy works, with small money
 TARGET = 0.05         # sell once the profit after fees reaches this share of the cost
 LIMIT = 252           # trading days
 FEE_USD = 1.0         # per order
@@ -165,7 +164,7 @@ def fill_and_close(log, spy, x, raw, fx):
                     if not np.isfinite(px):
                         continue
                     rate = float(fx.at[d])
-                    shares = max(1, math.floor(BUDGET_SGD / (px * rate)))
+                    shares = SHARES
                     log.loc[i, ["entry_date", "status"]] = [str(d.date()), "OPEN"]
                     log.loc[i, ["entry_px_usd", "usdsgd_entry", "shares", "cost_sgd"]] = [
                         round(float(px), 4), round(rate, 5), shares, round(shares * px * rate, 2)]
@@ -322,8 +321,7 @@ def render(log, pos, prof, tied, M, mask, score, tickers, info, spy, raw, fx, no
                 shares, cost, sell = f"{int(r.shares)}", f"S${r.cost_sgd:,.2f}", f"US${goal:,.2f}"
             else:
                 px = float(raw[r.ticker].dropna().iloc[-1])
-                sh = max(1, math.floor(BUDGET_SGD / (px * fx.iloc[-1])))
-                buy, shares, cost, sell = "next close", f"about {sh}", f"about S${sh*px*fx.iloc[-1]:,.0f}", "5% above buy, after fees"
+                buy, shares, cost, sell = "next close", f"{SHARES}", f"about S${SHARES*px*fx.iloc[-1]:,.0f}", "5% above buy, after fees"
             rows.append([f"<b class='gold'>{escape(r.ticker)}</b> <small>{escape(str(r.name_))}</small>",
                          f"{int(r.stock_wins)}/{B.N_STOCK}", f"{int(r.same_wins)}/{B.N_SAME}", buy, shares, cost, sell])
         return (f'<div class="card"><div class="big">{len(this)} pick(s) this week</div>'
@@ -394,13 +392,13 @@ def render(log, pos, prof, tied, M, mask, score, tickers, info, spy, raw, fx, no
 <h2>Weekly log</h2><div class="card">{table(["Signal day", "Bought", "Stocks passing", "Sold so far"], history, "Nothing logged yet.")}</div>
 
 <h2>The rules</h2><div class="card">
-<p><b>Buy:</b> about S$1,000 of whole shares (at least one) of each, at the first close after it is logged. Every stock that passes on the weekly signal day is bought, unless it already has an open trade.</p>
+<p><b>Buy:</b> one share of each, at the first close after it is logged. Every stock that passes on the weekly signal day is bought, unless it already has an open trade.</p>
 <p style="margin-top:8px"><b>Sell:</b> at the first daily close that is 5% or more ahead in US$ after fees. If that has not happened after 252 trading days, sell then.</p>
 <p style="margin-top:8px"><b>Win:</b> more S$ comes back than went in. Fees assumed: US$1 to buy, US$1 to sell, 0.05% slippage. Profit includes dividends and the USD/SGD move.</p>
 <p style="margin-top:8px"><b>Which stock:</b> counting 12-month holds started weekly, the stock won {B.MIN_STOCK}+ of its last {B.N_STOCK}; {B.MIN_SAME}+ of its last {B.N_SAME} that began with the market on today's side of its 200-day average; and the market won {B.MIN_MKT}+ of its last {B.N_MKT}. Every one that passes is bought.</p>
 <h2 style="margin-top:18px">Past test (not the live record)</h2>
-{table(["Period", "Trades", "Ended in profit", "Average per S$1,000 trade"], [["2008&ndash;2016", "804", "90.2%", "+S$39"], ["2017 onward", "126", "88.9%", "+S$34"]], "")}
-<div class="note">The past test sold at closing prices and left out currency moves. The 5% target and the stock rule were both chosen after looking at the later years, and the test covers only companies in the S&amp;P 500 today, so expect weaker live results. Nothing here is investment advice and nothing is traded.</div></div>
+{table(["Period", "Trades", "Ended in profit", "Average per trade, share of money put in"], [["2008&ndash;2016", "804", "90.2%", "+3.9%"], ["2017 onward", "126", "88.9%", "+3.4%"]], "")}
+<div class="note">The past test put about S$1,000 in each trade; with one share, the US$1 fees weigh more on cheap shares and expensive shares count for more in the S$ profit. It sold at closing prices and left out currency moves. The 5% target and the stock rule were both chosen after looking at the later years, and the test covers only companies in the S&amp;P 500 today, so expect weaker live results. Nothing here is investment advice and nothing is traded.</div></div>
 </div></body></html>"""
     HTML_PATH.write_text(html, encoding="utf-8")
 
