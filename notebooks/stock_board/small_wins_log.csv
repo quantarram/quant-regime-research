@@ -1,2 +1,11 @@
 track,signal_date,ticker,name,sector,logged_at_utc,status,market_on,n_pass,stock_wins,same_wins,market_wins,entry_date,entry_px_usd,usdsgd_entry,shares,cost_sgd,exit_date,exit_reason,days_held,net_pct,win,pnl_sgd
-stock,2026-11-24,APH,Amphenol,Information Technology,2026-11-28 14:39,PENDING_ENTRY,1.0,10.0,156.0,104.0,103.0,,,,,,,,,,,
+stock,2026-11-24,APH,Amphenol,Information Technology,2026-11-28 14:39,PENDING_ENTRY,1.0,10,156.0,104.0,103.0,,,,,,,,,,,
+stock,2026-11-24,PH,Parker Hannifin,Industrials,2026-11-28 16:26,PENDING_ENTRY,1.0,10,155.0,103.0,103.0,,,,,,,,,,,
+stock,2026-11-24,FLEX,Flex Ltd.,Information Technology,2026-11-28 16:26,PENDING_ENTRY,1.0,10,155.0,102.0,103.0,,,,,,,,,,,
+stock,2026-11-24,JPM,JPMorgan Chase,Financials,2026-11-28 16:26,PENDING_ENTRY,1.0,10,156.0,101.0,103.0,,,,,,,,,,,
+stock,2026-11-24,GE,GE Aerospace,Industrials,2026-11-28 16:26,PENDING_ENTRY,1.0,10,154.0,102.0,103.0,,,,,,,,,,,
+stock,2026-11-24,PWR,Quanta Services,Industrials,2026-11-28 16:26,PENDING_ENTRY,1.0,10,154.0,102.0,103.0,,,,,,,,,,,
+stock,2026-11-24,CASY,Casey's,Consumer Staples,2026-11-28 16:26,PENDING_ENTRY,1.0,10,156.0,100.0,103.0,,,,,,,,,,,
+stock,2026-11-24,CBOE,Cboe Global Markets,Financials,2026-11-28 16:26,PENDING_ENTRY,1.0,10,156.0,100.0,103.0,,,,,,,,,,,
+stock,2026-11-24,WMT,Walmart,Consumer Staples,2026-11-28 16:26,PENDING_ENTRY,1.0,10,156.0,99.0,103.0,,,,,,,,,,,
+stock,2026-11-24,FIX,Comfort Systems USA,Industrials,2026-11-28 16:26,PENDING_ENTRY,1.0,10,155.0,96.0,103.0,,,,,,,,,,,

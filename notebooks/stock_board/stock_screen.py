@@ -10,7 +10,7 @@ A stock is picked only when ALL THREE are true on the weekly signal day:
   2. same-conditions record  : won >= 96 of its last 104 finished matches that began with SPY on today's side of its
                                200-day average
   3. market record           : SPY itself won >= 102 of its last 104 finished matches
-Of those passing, the top combined rank (exact ties: alphabetical) that has no open pick is THE pick of the week.
+Every stock that passes and has no open trade is bought (listed by combined rank; exact ties alphabetical).
 Do not change these numbers: the live ledger is the test of this rule.
 """
 import numpy as np
