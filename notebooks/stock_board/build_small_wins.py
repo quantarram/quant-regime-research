@@ -397,10 +397,10 @@ def render(log, pos, mpos, mprof, mtied, M, mask, score, tickers, info, spy, raw
             for i, r in log[log.status == "PENDING_ENTRY"].iterrows()}
     plan, queue = {}, list(need)
     for n in range(1, BUY_WINDOW + 1):
-        left = DAY_LIMIT_SGD
+        day_left = DAY_LIMIT_SGD
         for i in list(queue):
-            if need[i] <= left:
-                left -= need[i]
+            if need[i] <= day_left:
+                day_left -= need[i]
                 queue.remove(i)
                 nth = {1: "1st", 2: "2nd", 3: "3rd"}.get(n, f"{n}th")
                 plan[i] = f"<b class='gold'>to buy</b> at the {nth} buying close, about S${need[i]:,.0f}"
@@ -444,7 +444,7 @@ def render(log, pos, mpos, mprof, mtied, M, mask, score, tickers, info, spy, raw
     busy = set(log[log.status.isin(["OPEN", "PENDING_ENTRY"])].ticker)
     passing = [[f"{n}", f"<b>{tickers[j]}</b> <small>{escape(str(info.at[tickers[j], 'name']))}</small>",
                 f"{int(M['stock'][w, j])}/{B.N_STOCK}", f"{int(M['same'][w, j])}/{B.N_SAME}",
-                f"US${raw[tickers[j]].dropna().iloc[-1]:,.2f}", "trade open" if tickers[j] in busy else ""]
+                f"US${raw[tickers[j]].dropna().iloc[-1]:,.2f}", "already picked" if tickers[j] in busy else ""]
                for n, j in enumerate(B.ordered(mask[w], score[w]), 1)]
     history = [[day(d_), ", ".join(escape(t) for t in g.ticker.dropna()) or "no new picks", f"{int(g.n_pass.iloc[0])}",
                 f"{int(g.status.eq('SOLD').sum())} of {int(g.ticker.notna().sum())}"]
