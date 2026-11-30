@@ -28,6 +28,24 @@ def run(cmd,env=None,cwd=HERE):
     if r.returncode: print(r.stdout[-1500:],r.stderr[-1500:]); raise SystemExit(f'failed: {" ".join(cmd)}')
     return r.stdout
 def fam(x): return x.split('_')[0]
+def refresh_extra(here,cd):
+    """The agricultural and energy targets that are not in the live panel come from data/universe_all.parquet, which nothing else updates.
+    Extend them from the dashboard's own price stores (same source, same bars). Added 2026-11-30: the file had stopped at 2026-10-09,
+    which left new tables with price histories ending there and hid conditions from the evaluation."""
+    sys.path.insert(0,here); src=open(os.path.join(here,'cpe_climate_run.py')).read()
+    ns={}; exec([l for l in src.split('\n') if l.startswith('EXTRA=')][0],ns); extra=ns['EXTRA']
+    path=os.path.join(here,'data','universe_all.parquet'); ex=pd.read_parquet(path); best={}
+    for f in glob.glob(os.path.join(cd,'prices*.parquet')):
+        s=pd.read_parquet(f)
+        for c in extra:
+            if c in s.columns and s[c].notna().any() and (c not in best or s[c].last_valid_index()>best[c].last_valid_index()): best[c]=s[c]
+    today=pd.Timestamp(date.today()); stale=[c for c in extra if c not in best or (today-best[c].last_valid_index()).days>10]
+    if stale: raise SystemExit(f'price stores are stale or missing for {stale}: pull the dashboard repo before freezing')
+    new={c:best[c][best[c].index>ex[c].last_valid_index()].dropna() for c in extra}
+    ex=ex.reindex(ex.index.union(pd.DatetimeIndex(sorted(set().union(*[set(v.index) for v in new.values()])))))
+    for c,v in new.items(): ex.loc[v.index,c]=v.values
+    ex.to_parquet(path)
+    print('extra target prices through',min(ex[c].last_valid_index() for c in extra).date(),'| bars added',sum(len(v) for v in new.values()),flush=True)
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--dash',default=DASH_DEFAULT); ap.add_argument('--date',default=str(date.today())); ap.add_argument('--skip-eval',action='store_true'); ap.add_argument('--as-if-unfrozen'); ap.add_argument('--no-cross-distinct',action='store_true',help='test only: skip rule 5 across tables (table b5 was built before that rule existed)')
     a=ap.parse_args(); DASH=a.dash; CD=os.path.join(DASH,'data','cpe_climate'); t0=time.time()
@@ -41,6 +59,7 @@ def main():
             for f in fs:
                 src=os.path.join(CD,'indices',f)
                 if os.path.exists(src): shutil.copy2(src,os.path.join(HERE,'data',d,f))
+        refresh_extra(HERE,CD)
         for scr in ('cpe_climate_data.py','cpe_slow_data.py','cpe_x4_data.py','cpe_extreme_data.py'): run([sys.executable,scr]); print('rebuilt panel',scr,f'{time.time()-t0:.0f}s',flush=True)
         for b,mode,scr in EVALS:
             run([sys.executable,scr],env={'EVAL_MODE':mode}); print('evaluated',b,f'{time.time()-t0:.0f}s',flush=True)
