@@ -1,3 +1,18 @@
 [
-
+  {
+    "fixture":"Bayern Munich vs Paderborn",
+    "league":"D1",
+    "country":"Germany",
+    "competition":"German League",
+    "start_time":"2026-12-04T19:30:00Z",
+    "pick":"Bayern Munich",
+    "home_team_matched":"Bayern Munich",
+    "away_team_matched":"Paderborn",
+    "ppg_diff":0.8333333333,
+    "home_ppg_home_only":2.4666666667,
+    "ppg_diff_threshold":0.8,
+    "home_ppg_threshold":2.2666666667,
+    "odds":1.15,
+    "qualifies":true
+  }
 ]
