@@ -341,6 +341,8 @@ def current_return(ticker, tau):
     series = prices[ticker].dropna()
     if len(series) < tau + 1:
         return None
+    if (prices.index.max() - series.index[-1]).days > 10:   # a series that stopped updating has no current state: dead
+        return None                                         # tickers (NIB, JO, ^EVZ, MATIC, UNI) kept "firing" (fixed 2026-12-01)
     if ticker in RATE_TICKERS:
         return float(series.iloc[-1] - series.iloc[-1-tau])
     return float(np.log(series.iloc[-1] / series.iloc[-1-tau]) * 100)

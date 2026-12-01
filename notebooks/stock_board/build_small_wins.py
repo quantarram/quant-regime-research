@@ -259,7 +259,7 @@ def money_word(r):
         return f"<b style='color:var(--gold)'>bought</b> {day(r.buy_date)} for S${r.buy_cost_sgd:,.2f}"
     if r.buy_status == "NOT_BOUGHT":
         return f"not bought <small>({escape(str(r.buy_note))})</small>"
-    return "waiting"
+    return "waiting" + (f" <small>({escape(str(r.buy_note))})</small>" if isinstance(r.buy_note, str) else "")
 
 
 def sgd_profit(r, gross, rate_now):

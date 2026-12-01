@@ -211,11 +211,12 @@ for tau in TAU_LIST:
     row = {}
     for t in price_tickers:
         s = prices[t].dropna()
-        if len(s) >= tau+1:
+        # a series that stopped updating has no current state (dead tickers kept "firing" until 2026-12-01)
+        if len(s) >= tau+1 and (prices.index.max() - s.index[-1]).days <= 10:
             row[t] = float(np.log(s.iloc[-1]/s.iloc[-1-tau]))
     for t in rate_tickers:
         s = prices[t].dropna()
-        if len(s) >= tau+1:
+        if len(s) >= tau+1 and (prices.index.max() - s.index[-1]).days <= 10:
             row[t] = float(s.iloc[-1] - s.iloc[-1-tau])
     current_inc[tau] = row
 
