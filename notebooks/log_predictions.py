@@ -65,6 +65,7 @@ METALS_CSV = os.path.join(BASE_DIR, "metals_predictions.csv")
 METALS_TICKERS = {"Silver": "SI=F", "Platinum": "PL=F"}
 
 TODAY = _now_sgt().date()
+from build_freshness import built_recently_enough   # a page built minutes before midnight SGT is still fresh
 NOW   = _now_sgt().strftime("%Y-%m-%d %H:%M") + " SGT"
 
 print("=" * 60)
@@ -128,7 +129,7 @@ def fetch_gold_state():
     # before build_gold_dashboard.py has been executed today.
     generated_date = D.get("generated", "")[:10]  # "YYYY-MM-DD"
     today_str = str(TODAY)
-    if generated_date != today_str:
+    if not built_recently_enough(D.get("generated", ""), TODAY):
         raise RuntimeError(
             f"gold_dashboard.html was generated on {generated_date}, not today ({today_str}).\n"
             f"Run build_gold_dashboard.py first, then re-run this script."
@@ -237,7 +238,7 @@ def fetch_portfolio_state():
     # ── STALENESS GUARD ───────────────────────────────────────
     generated_date = D.get("gen", "")[:10]  # "YYYY-MM-DD"
     today_str = str(TODAY)
-    if generated_date != today_str:
+    if not built_recently_enough(D.get("gen", ""), TODAY):
         raise RuntimeError(
             f"portfolio_dashboard.html was generated on {generated_date}, not today ({today_str}).\n"
             f"Run build_portfolio_dashboard.py first, then re-run this script."
@@ -320,7 +321,7 @@ def fetch_metals_state():
     # ── STALENESS GUARD ───────────────────────────────────────
     generated_date = D.get("gen", "")[:10]  # "YYYY-MM-DD"
     today_str = str(TODAY)
-    if generated_date != today_str:
+    if not built_recently_enough(D.get("gen", ""), TODAY):
         raise RuntimeError(
             f"precious_metals_dashboard.html was generated on {generated_date}, not today ({today_str}).\n"
             f"Run build_metals_dashboard.py first, then re-run this script."

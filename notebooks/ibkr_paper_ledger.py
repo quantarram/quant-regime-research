@@ -87,6 +87,7 @@ CLS_MAP = {"equities": "Equities", "gold": "Gold", "bonds": "Bonds",
 # IBIT and UUP are thinner and carry wider estimated spreads.
 COST_BPS = {"equities": 2.0, "gold": 3.0, "bonds": 4.0, "crypto": 6.0, "fx": 8.0}
 
+from build_freshness import built_recently_enough   # a page built minutes before midnight SGT is still fresh
 TODAY = _now_sgt().date()
 
 LEDGER_COLS = [
@@ -137,7 +138,7 @@ def fetch_dashboard_state():
     D = json.loads(match.group(1))
 
     generated_date = D.get("gen", "")[:10]
-    if generated_date != str(TODAY):
+    if not built_recently_enough(D.get("gen", ""), TODAY):
         raise RuntimeError(
             f"portfolio_dashboard.html was generated on {generated_date}, not today ({TODAY}).\n"
             f"Run build_portfolio_dashboard.py first, then re-run this script."
