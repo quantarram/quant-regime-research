@@ -54,6 +54,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: main   # a queued run must start from the latest main, not the commit it was queued on
           fetch-depth: 1
 
       - name: Set up Python
