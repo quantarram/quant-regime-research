@@ -17,6 +17,9 @@ Locked exit (2026-11-28):
   Fees: US$1 to buy, US$1 to sell, 0.05% slippage (an assumption -- not a quoted broker schedule).
   A trade is a WIN if the S$ received is more than the S$ put in, after those fees.
 
+Money shown (2026-12-05): until a share is sold, only its buying fee counts against the account. The price change, the
+currency move, the selling fee and slippage count when it is sold.
+
 Usage:  python stock_board/build_small_wins.py     (run from notebooks/)
 """
 import sys
@@ -285,9 +288,9 @@ def positions(log, spy, x, fx):
         s = x[r.ticker].reindex(span).ffill()
         gross = s / s.iloc[0]
         cost_usd = r.cost_sgd / r.usdsgd_entry
-        path = (cost_usd * gross - FEE_USD - SLIP * cost_usd) * fx.reindex(span) - (r.cost_sgd + FEE_USD * r.usdsgd_entry)
+        path = pd.Series(-FEE_USD * r.usdsgd_entry, span)     # not sold yet: only the buying fee has happened
         if sold:
-            path.iloc[-1] = r.pnl_sgd
+            path.iloc[-1] = r.pnl_sgd                          # the sale brings in price, currency, selling fee, slippage
         prof[r.track] += path.reindex(idx).ffill().fillna(0.0)
         hold = span if not sold else span[:-1]
         tied.loc[hold, r.track] += r.cost_sgd
@@ -315,8 +318,8 @@ DASH = 'stroke-dasharray="6,3"'
 
 
 def chart(pos, prof):
-    """Football-style net profit line (profit from SOLD trades, adding up as each is sold) plus the same figure with open
-    trades included. Before anything is bought it shows an empty axis at S$0."""
+    """Football-style net profit line (profit from SOLD trades, adding up as each is sold) plus the same figure less the
+    buying fees of shares not yet sold. Before anything is bought it shows an empty axis at S$0."""
     w, h, l, r_, t, b = 900, 240, 74, 20, 14, 26
     frame = f'<svg viewBox="0 0 {w} {h}" style="width:100%;height:auto;" role="img" aria-label="Net paper profit over time">'
     if prof is None or not len(prof):
@@ -350,7 +353,7 @@ def chart(pos, prof):
     return (f'{frame}<line x1="{l}" y1="{ya(0):.1f}" x2="{w-r_}" y2="{ya(0):.1f}" stroke="#2C302C" stroke-dasharray="3,3"/>'
             f'{labels}{ends}{line(total, GOLD, DASH)}{line(sold, colr)}</svg>'
             f'<div class="legend"><span style="color:{colr}">&#9644;</span> Net profit from sold trades ({money(float(sold.iloc[-1]))}) &nbsp; '
-            f'<span style="color:{GOLD}">&#9473; &#9473;</span> Including open trades ({money(float(total.iloc[-1]))}) &nbsp; after fees</div>')
+            f'<span style="color:{GOLD}">&#9473; &#9473;</span> Net so far: sold trades less buying fees on unsold shares ({money(float(total.iloc[-1]))})</div>')
 
 
 def table(head, rows, empty):
@@ -379,7 +382,7 @@ def scoreboard(pos, mpos, mtied):
           money(float(open_.cost_sgd.sum()) if len(open_) else 0.0, False),
           money(0.0 if mtied is None else float(mtied.sum(axis=1).max()), False)]
     names = ["Picks", "Open now", "Finished (sold)", "Results", "Hit rate", "Average return per finished pick",
-             "Profit from sold trades", "Open trades now", "Net profit after fees", "Money tied up now",
+             "Profit from sold trades", "Buying fees on unsold shares", "Net so far", "Money tied up now",
              "Most money tied up at once"]
     return table(["", "All picks (the strategy's record)", "Your money (S$100 a day in total)"],
                  [[n, x_, y_] for n, x_, y_ in zip(names, a, m)], "")
@@ -493,7 +496,7 @@ def render(log, pos, mpos, mprof, mtied, M, mask, score, tickers, info, spy, raw
 
 <h2>The rules</h2><div class="card">
 <p><b>Picks:</b> each is scored on one share from the first close after it is logged. Every stock that passes on the weekly signal day is bought, unless it already has an open trade.</p>
-<p style="margin-top:8px"><b>Your money:</b> at most S$100 goes in per trading day in total, across all picks, buy fee included, in whole shares. A pick is bought, in rank order, on the first of its first 5 trading days on which one share fits; otherwise it is never bought. Every pick is still listed and scored win or loss.</p>
+<p style="margin-top:8px"><b>Your money:</b> at most S$100 goes in per trading day in total, across all picks, buy fee included, in whole shares. A pick is bought, in rank order, on the first of its first 5 trading days on which one share fits; otherwise it is never bought. Every pick is still listed and scored win or loss. Until a share is sold, only its US$1 buying fee counts in the money figures; its price change, the selling fee and everything else count when it is sold.</p>
 <p style="margin-top:8px"><b>Sell:</b> at the first daily close that is 5% or more ahead in US$ after fees. If that has not happened after 252 trading days, sell then.</p>
 <p style="margin-top:8px"><b>Win:</b> more S$ comes back than went in. Fees assumed: US$1 to buy, US$1 to sell, 0.05% slippage. Profit includes dividends and the USD/SGD move.</p>
 <p style="margin-top:8px"><b>Which stock:</b> counting 12-month holds started weekly, the stock won {B.MIN_STOCK}+ of its last {B.N_STOCK}; {B.MIN_SAME}+ of its last {B.N_SAME} that began with the market on today's side of its 200-day average; and the market won {B.MIN_MKT}+ of its last {B.N_MKT}. Every one that passes is bought.</p>
