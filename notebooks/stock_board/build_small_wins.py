@@ -6,9 +6,10 @@ qualifying stock, no trade. (Until 2026-11-28, before anything was bought, only 
 
 Two views of the same picks:
   all picks  : every pick is listed and scored win or loss (one share from its first buying close) -- the strategy's record;
-  your money : at most S$100 goes in per trading day (share plus buy fee). Whole shares only. A pick is bought, in rank
-               order, on the first of its first 5 trading days on which one share fits what is left of that day's S$100;
-               otherwise it is never bought (it stays listed and scored).
+  your money : at most S$1,000 goes in per trading day (share plus buy fee); it was S$100 for closes before
+               2026-12-07, and earlier days are never re-bought under the new limit. Whole shares only. A pick is bought,
+               in rank order, on the first of its first 5 trading days on which one share fits what is left of that day's
+               limit; otherwise it is never bought (it stays listed and scored).
 
 Locked exit (2026-11-28):
   buy ONE share at the first close after the trade is logged (set 2026-11-28, before anything was bought);
@@ -22,6 +23,7 @@ currency move, the selling fee and slippage count when it is sold.
 
 Usage:  python stock_board/build_small_wins.py     (run from notebooks/)
 """
+import re
 import sys
 import time
 from html import escape
@@ -42,7 +44,9 @@ HTML_PATH = HERE / "stock_board.html"
 MIN_COVERAGE = 0.95   # share of the universe that must have a price on the latest day, else nothing is logged
 
 SHARES = 1            # one share of each pick: the aim is to test whether the strategy works, with small money
-DAY_LIMIT_SGD = 100.0 # most money put in on one trading day, buy fee included
+DAY_LIMIT_SGD = 1000.0                  # most money put in on one trading day, buy fee included
+OLD_LIMIT_SGD = 100.0                   # the limit before LIMIT_FROM
+LIMIT_FROM = pd.Timestamp("2026-12-07")  # first close bought under DAY_LIMIT_SGD (raised 2026-12-05; no back-dating)
 BUY_WINDOW = 5        # trading days (from the first buying close) in which a pick can still be bought
 TARGET = 0.05         # sell once the profit after fees reaches this share of the cost
 LIMIT = 252           # trading days
@@ -199,7 +203,7 @@ def fill_and_close(log, spy, x, raw, fx):
 
 
 def spend(log, spy, x, raw, fx):
-    """The S$100-a-day money account: which listed picks actually get bought, and when each bought share is sold."""
+    """The daily-limit money account: which listed picks actually get bought, and when each bought share is sold."""
     dates = spy.index
     picks = log[log.status.isin(["OPEN", "SOLD"])]
     log.loc[picks.index[picks.buy_status.isna()], "buy_status"] = "WAITING"
@@ -208,7 +212,8 @@ def spend(log, spy, x, raw, fx):
         for k in range(dates.get_loc(pd.Timestamp(waiting.entry_date.min())), len(dates)):
             d = dates[k]
             ds = str(d.date())
-            left = DAY_LIMIT_SGD - sum(r.buy_cost_sgd + FEE_USD * r.buy_usdsgd for r in log[log.buy_date == ds].itertuples())
+            limit = DAY_LIMIT_SGD if d >= LIMIT_FROM else OLD_LIMIT_SGD
+            left = limit - sum(r.buy_cost_sgd + FEE_USD * r.buy_usdsgd for r in log[log.buy_date == ds].itertuples())
             for i, r in log[log.buy_status == "WAITING"].sort_index().iterrows():   # log order = signal day, then rank
                 age = k - dates.get_loc(pd.Timestamp(r.entry_date))
                 if age < 0 or age >= BUY_WINDOW:
@@ -224,9 +229,10 @@ def spend(log, spy, x, raw, fx):
                                                                               round(SHARES * float(px) * rate, 2)]
                     log.loc[i, "buy_note"] = np.nan
                 else:
-                    over = need > DAY_LIMIT_SGD
-                    if not over or pd.isna(log.at[i, "buy_note"]):
-                        log.loc[i, "buy_note"] = "one share over S$100" if over else "day's S$100 already used"
+                    over = need > limit
+                    old = d >= LIMIT_FROM and old_limit_note(log.at[i, "buy_note"])
+                    if not over or old or pd.isna(log.at[i, "buy_note"]):
+                        log.loc[i, "buy_note"] = f"one share over S${limit:,.0f}" if over else f"day's S${limit:,.0f} already used"
         for i, r in log[log.buy_status == "WAITING"].iterrows():
             if len(dates) - 1 - dates.get_loc(pd.Timestamp(r.entry_date)) >= BUY_WINDOW - 1:
                 log.loc[i, "buy_status"] = "NOT_BOUGHT"
@@ -257,11 +263,17 @@ def money_view(log):
     return v
 
 
+def old_limit_note(note):
+    return isinstance(note, str) and re.search(r"S\$100\b", note) is not None
+
+
 def money_word(r):
     if r.buy_status == "BOUGHT":
         return f"<b style='color:var(--gold)'>bought</b> {day(r.buy_date)} for S${r.buy_cost_sgd:,.2f}"
     if r.buy_status == "NOT_BOUGHT":
         return f"not bought <small>({escape(str(r.buy_note))})</small>"
+    if old_limit_note(r.buy_note):     # still in its buying window when the limit was raised
+        return f"waiting <small>(S${DAY_LIMIT_SGD:,.0f} a day from {day(LIMIT_FROM)})</small>"
     return "waiting" + (f" <small>({escape(str(r.buy_note))})</small>" if isinstance(r.buy_note, str) else "")
 
 
@@ -384,7 +396,7 @@ def scoreboard(pos, mpos, mtied):
     names = ["Picks", "Open now", "Finished (sold)", "Results", "Hit rate", "Average return per finished pick",
              "Profit from sold trades", "Buying fees on unsold shares", "Net so far", "Money tied up now",
              "Most money tied up at once"]
-    return table(["", "All picks (the strategy's record)", "Your money (S$100 a day in total)"],
+    return table(["", "All picks (the strategy's record)", f"Your money (S${DAY_LIMIT_SGD:,.0f} a day in total)"],
                  [[n, x_, y_] for n, x_, y_ in zip(names, a, m)], "")
 
 
@@ -408,7 +420,7 @@ def render(log, pos, mpos, mprof, mtied, M, mask, score, tickers, info, spy, raw
                 nth = {1: "1st", 2: "2nd", 3: "3rd"}.get(n, f"{n}th")
                 plan[i] = f"<b class='gold'>to buy</b> at the {nth} buying close, about S${need[i]:,.0f}"
     for i in queue:
-        plan[i] = (f"no money <small>(one share about S${need[i]:,.0f}, over S$100)</small>" if need[i] > DAY_LIMIT_SGD
+        plan[i] = (f"no money <small>(one share about S${need[i]:,.0f}, over S${DAY_LIMIT_SGD:,.0f})</small>" if need[i] > DAY_LIMIT_SGD
                    else "no money <small>(daily limits already taken)</small>")
 
     def card():
@@ -496,13 +508,13 @@ def render(log, pos, mpos, mprof, mtied, M, mask, score, tickers, info, spy, raw
 
 <h2>The rules</h2><div class="card">
 <p><b>Picks:</b> each is scored on one share from the first close after it is logged. Every stock that passes on the weekly signal day is bought, unless it already has an open trade.</p>
-<p style="margin-top:8px"><b>Your money:</b> at most S$100 goes in per trading day in total, across all picks, buy fee included, in whole shares. A pick is bought, in rank order, on the first of its first 5 trading days on which one share fits; otherwise it is never bought. Every pick is still listed and scored win or loss. Until a share is sold, only its US$1 buying fee counts in the money figures; its price change, the selling fee and everything else count when it is sold.</p>
+<p style="margin-top:8px"><b>Your money:</b> at most S${DAY_LIMIT_SGD:,.0f} goes in per trading day in total (S${OLD_LIMIT_SGD:,.0f} before {day(LIMIT_FROM)}), across all picks, buy fee included, in whole shares. A pick is bought, in rank order, on the first of its first 5 trading days on which one share fits; otherwise it is never bought. Every pick is still listed and scored win or loss. Until a share is sold, only its US$1 buying fee counts in the money figures; its price change, the selling fee and everything else count when it is sold.</p>
 <p style="margin-top:8px"><b>Sell:</b> at the first daily close that is 5% or more ahead in US$ after fees. If that has not happened after 252 trading days, sell then.</p>
 <p style="margin-top:8px"><b>Win:</b> more S$ comes back than went in. Fees assumed: US$1 to buy, US$1 to sell, 0.05% slippage. Profit includes dividends and the USD/SGD move.</p>
 <p style="margin-top:8px"><b>Which stock:</b> counting 12-month holds started weekly, the stock won {B.MIN_STOCK}+ of its last {B.N_STOCK}; {B.MIN_SAME}+ of its last {B.N_SAME} that began with the market on today's side of its 200-day average; and the market won {B.MIN_MKT}+ of its last {B.N_MKT}. Every one that passes is bought.</p>
 <h2 style="margin-top:18px">Past test (not the live record)</h2>
 {table(["Period", "Trades", "Ended in profit", "Average per trade, share of money put in"], [["2008&ndash;2016", "804", "90.2%", "+3.9%"], ["2017 onward", "126", "88.9%", "+3.4%"]], "")}
-<div class="note">The past test covers all picks, with about S$1,000 in each trade and no daily limit; it does not show what a S$100-a-day account would have made. With one share, the US$1 fees weigh more on cheap shares. It sold at closing prices and left out currency moves. The 5% target and the stock rule were both chosen after looking at the later years, and the test covers only companies in the S&amp;P 500 today, so expect weaker live results. Nothing here is investment advice and nothing is traded.</div></div>
+<div class="note">The past test covers all picks, with about S$1,000 in each trade and no daily limit; it does not show what a S${DAY_LIMIT_SGD:,.0f}-a-day account would have made. With one share, the US$1 fees weigh more on cheap shares. It sold at closing prices and left out currency moves. The 5% target and the stock rule were both chosen after looking at the later years, and the test covers only companies in the S&amp;P 500 today, so expect weaker live results. Nothing here is investment advice and nothing is traded.</div></div>
 </div></body></html>"""
     HTML_PATH.write_text(html, encoding="utf-8")
 
