@@ -432,6 +432,15 @@ directionPanel('metals', 'Precious metals dashboard', [{label:'Silver', b:D.meta
     });
   });
   t += '</table></div>';
+  t += '<div class="c-label" style="margin-top:18px">The same outcomes split by the signal rule in use since 11 Dec 2026: a signal is used only if its lift also holds over the predictor&rsquo;s own period (%)</div>' +
+    '<div class="table-wrap"><table><tr><th>Horizon</th><th>Signals</th><th>Resolved rows</th><th>Claimed CPE</th><th>Realised</th><th>Live base</th></tr>';
+  (C.own_period || []).forEach(r => {
+    [['pass', 'pass (used)'], ['fail', 'fail (dropped)']].forEach(k => {
+      const x = r[k[0]]; if (!x) return;
+      t += '<tr><td>' + r.horizon + 'd</td><td>' + k[1] + '</td><td>' + x.n.toLocaleString() + '</td><td>' + pct(x.claimed, 1) + '</td><td>' + pct(x.hit, 1) + '</td><td>' + pct(x.live_base, 1) + '</td></tr>';
+    });
+  });
+  t += '</table></div>';
   const body = '<div class="charts"><div><div class="c-label">Claimed CPE vs realised exceedance vs live base rate, by horizon (%)</div><div id="cpeBars"></div></div>' +
     '<div><div class="c-label">By claimed-CPE band, resolved rows (%)</div><div id="cpeCal"></div></div>' +
     '<div><div class="c-label">63-day rows as the record built up: claimed, realised, live base (%; from 100 rows)</div><div id="cpeTrend63"></div></div>' +
@@ -440,7 +449,8 @@ directionPanel('metals', 'Precious metals dashboard', [{label:'Silver', b:D.meta
     'Each event is a predictor entering its tail for the first time after a day outside it (' + C.n_events.toLocaleString() + ' events); it fans out to every gated table row for that predictor, ' + C.n_rows.toLocaleString() + ' signal rows in all. ' +
     'A row scores 1 if the target&rsquo;s forward move beyond its horizon landed past the frozen q<sub>Y</sub> threshold, as the table defines it. ' +
     '<b>Table base</b> is the unconditional frequency the table assumed (1 &minus; q<sub>Y</sub>); <b>live base</b> is how often that same event happened on <i>any</i> day of the live window, so realised above live base is what the signal adds beyond the period&rsquo;s own drift. ' +
-    'Most of the table&rsquo;s claims sit at 126d to 300d, which cannot resolve before December 2026 to 2027; the 21d and 63d rows resolved so far are a small slice of the claim, from a handful of entry dates, and rows from one event are not independent of each other. ' +
+    'Most of the table&rsquo;s claims sit at 126d to 300d: 126d outcomes began resolving in December 2026, longer ones follow in 2027. ' +
+    'The table&rsquo;s own lift is measured against Y&rsquo;s whole history, so a predictor with a short history could clear it just because Y did well while the predictor existed; the second table shows what the own-period rule keeps and drops. Its base rates use only data the table itself saw, but the rule was written on 10 Dec 2026, after these outcomes. Portfolio, gold and metals calls logged before 11 Dec 2026 used every signal and stay as logged. ' +
     'Trend charts reconstruct the record as it stood on each date, using only outcomes known by then. Last price bar used: ' + C.last_bar + '.</div>';
   addPanel('cpe', 'CPE dashboard (161 instruments)', C.n_resolved.toLocaleString() + ' signal rows resolved &middot; ' + C.n_pending.toLocaleString() + ' pending', body);
   if (!done.length) return;

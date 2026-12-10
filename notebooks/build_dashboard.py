@@ -4,13 +4,15 @@ Reads parquet files, generates cpe_dashboard.html
 Run: python build_dashboard.py
 """
 import pandas as pd
+import cpe_own_period
 import numpy as np
 import json, os
 from datetime import datetime
 
 print("Loading data...")
-pairwise = pd.read_parquet("cpe_results.parquet")
-joint    = pd.read_parquet("joint_cpe_results.parquet")
+# only signals whose lift also holds over the predictor's own period (cpe_own_period.py)
+pairwise = cpe_own_period.keep(pd.read_parquet("cpe_results.parquet"), "pairwise")
+joint    = cpe_own_period.keep(pd.read_parquet("joint_cpe_results.parquet"), "joint")
 
 ASSET_CLASS_MAP = {
     "equities":    ["SPY","QQQ","IWM","DIA","VTI","VT","EFA","EEM","VEA","VWO",
@@ -650,7 +652,7 @@ function initOverview() {
   const bull = D.joint.filter(r=>r.direction==='bullish').length;
   const bear = D.joint.filter(r=>r.direction==='bearish').length;
   document.getElementById('overview-stats').innerHTML = [
-    ['Pairwise Signals','169K','CPE >= 0.80 & lift >= 1.5 & n >= 100'],
+    ['Pairwise Signals','169K','CPE >= 0.80, lift >= 1.5 (also over the predictor\\'s own period), n >= 100'],
     ['Joint Bullish', bull.toLocaleString(),'up to 10 predictors'],
     ['Joint Bearish', bear.toLocaleString(),'up to 10 predictors'],
     ['Asset Classes','6','equities, crypto, fx, rates, commodities, vol'],
@@ -834,6 +836,9 @@ document.addEventListener('DOMContentLoaded', function() {
 </body>
 </html>""")
 
+# the signal count written in the page text follows the table
+page = open(out_path, encoding="utf-8").read().replace("169K", "%.0fK" % (len(pairwise) / 1000))
+open(out_path, "w", encoding="utf-8").write(page)
 size_mb = os.path.getsize(out_path) / 1e6
 print("Saved: %s  (%.1f MB)" % (out_path, size_mb))
 print("Open in any browser - no server needed.")

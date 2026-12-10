@@ -54,6 +54,7 @@ import warnings
 import numpy as np
 import pandas as pd
 
+import cpe_own_period
 import horizon_calendar as hc
 
 warnings.filterwarnings("ignore")  # log of non-positive prices in a few series -> NaN, as in the engine
@@ -81,7 +82,7 @@ def load_inputs(today_utc=None, asof=None):
     prices = prices[prices.index.date < today_utc]
     if asof is not None:
         prices = prices[prices.index <= pd.Timestamp(asof)]
-    table = pd.read_parquet(TABLE_PATH)
+    table = cpe_own_period.annotate(pd.read_parquet(TABLE_PATH), "pairwise")   # flags only; every row is still scored
     return prices, table
 
 
@@ -206,7 +207,7 @@ def live_stats(rows=None, last_bar=None, ev=None, asof=None):
            "first_entry": str(ev["entry_date"].min()) if len(ev) else None,
            "last_entry": str(ev["entry_date"].max()) if len(ev) else None,
            "last_bar": str(last_bar.date()) if last_bar is not None else None,
-           "n_resolved": 0, "n_pending": 0, "by_horizon": [], "calibration": []}
+           "n_resolved": 0, "n_pending": 0, "by_horizon": [], "calibration": [], "own_period": []}
     if rows.empty:
         return out
     res = rows[rows["resolved"]]
@@ -233,6 +234,15 @@ def live_stats(rows=None, last_bar=None, ev=None, asof=None):
                            "base": round(float(rd["uncond_prob"].mean()), 4),
                            "live_base": round(float(rd["live_base"].mean()), 4)} if len(rd) else None)
         out["by_horizon"].append(row)
+    # the same outcomes split by the acceptance rule in use since 2026-12-11 (lift over the predictor's own period)
+    out["own_period"] = []
+    for tf, r in res.groupby("tau_future"):
+        row = {"horizon": int(tf)}
+        for name, rr in (("pass", r[r["own_ok"]]), ("fail", r[~r["own_ok"]])):
+            row[name] = ({"n": int(len(rr)), "claimed": round(float(rr["CPE"].mean()), 4),
+                          "hit": round(float(rr["event"].mean()), 4),
+                          "live_base": round(float(rr["live_base"].mean()), 4)} if len(rr) else None)
+        out["own_period"].append(row)
     bins = [0.80, 0.85, 0.90, 0.95, 1.0001]
     labels = ["0.80-0.85", "0.85-0.90", "0.90-0.95", "0.95-1.00"]
     if len(res):

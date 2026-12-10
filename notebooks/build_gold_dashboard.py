@@ -14,6 +14,7 @@ Requires: multiasset_prices.parquet, joint_cpe_results.parquet, cpe_results.parq
 """
 
 import pandas as pd
+import cpe_own_period
 import numpy as np
 import json, os, warnings
 from datetime import datetime, timezone
@@ -39,8 +40,11 @@ prices = pd.read_parquet("multiasset_prices.parquet")
 import fx_align as _fx_align
 # FX (=X) bars in the stored panel sit one bar late from 2010-08-03 (see fx_align.py); align in memory, file untouched
 prices = _fx_align.apply_if_needed(prices)
-joint  = pd.read_parquet("joint_cpe_results.parquet")
-pair   = pd.read_parquet("cpe_results.parquet")
+joint_all = pd.read_parquet("joint_cpe_results.parquet")
+pair_all  = pd.read_parquet("cpe_results.parquet")        # full table: decides which tickers are downloaded
+# signals used on the page: lift must also be >= 1.5 over the predictor's own period (cpe_own_period.py)
+joint  = cpe_own_period.keep(joint_all, "joint")
+pair   = cpe_own_period.keep(pair_all, "pairwise")
 
 # Capture parquet max date BEFORE yfinance merge — this is the true history cutoff
 # All historical analysis (gcf) will be clipped to this date
@@ -68,7 +72,7 @@ try:
     fetch_list = list(set(GOLD_Y + [FX_TICKER,"SLV","SI=F","IBIT","FBTC","BITB",
                                     "SGDUSD=X","SOXX","XLK","QQQ","VUG","EWY","GLD","IAU",
                                     "DX-Y.NYB","UUP","^GVZ"]  # DXY index, USD ETF backup, Gold Vol Index
-                                    + pair["X"].unique().tolist()))
+                                    + pair_all["X"].unique().tolist()))
     import asof_replay as _asof
     if _asof.ASOF:
         raw = _asof.raw_asof(fetch_list)
@@ -532,19 +536,14 @@ for (y,tf), grp in pd.DataFrame(signal_rows).groupby(["Y","tau_future"]):
 
 # ── PREDICTOR PROXIMITY ───────────────────────────────────────────────────────
 print("Computing predictor proximity to thresholds...")
-KEY_PREDS = {
-    "IBIT":      [(1,0.5),(5,0.5),(252,0.5),(126,0.6)],
-    "FBTC":      [(1,0.5),(5,0.5),(252,0.5),(126,0.6)],
-    "BITB":      [(1,0.5),(252,0.5),(126,0.6)],
-    "SLV":       [(252,0.95),(300,0.95),(252,0.8)],
-    "SI=F":      [(252,0.95),(300,0.95),(252,0.8)],
-    "SGDUSD=X":  [(300,0.9),(252,0.9)],
-    "GC=F":      [(63,0.10),(126,0.10),(252,0.10)],   # mean-reversion: lower tail
-    # NEW: USD and Gold Volatility
-    "DX-Y.NYB":  [(63,0.10),(252,0.10),(126,0.10)],   # weak USD (lower tail) = bullish gold
-    "UUP":       [(63,0.10),(252,0.10),(126,0.10)],   # USD ETF backup — same signal
-    "^GVZ":      [(21,0.10),(63,0.10)],                # falling vol (lower tail) = stabilising
-}
+# The bullish gold conditions that pass the filters, one per predictor (its highest own-period lift). The hand-picked
+# list used before (Bitcoin ETFs, silver, SGD) has no condition left that passes, so it is gone.
+_gold_bull = pair[pair["Y"].isin(GOLD_Y) & (pair["direction"]=="bullish")]
+KEY_PREDS = {r.X: [(int(r.tau_past), float(r.q_X))]
+             for r in _gold_bull.sort_values(["lift_own","CPE"], ascending=False).drop_duplicates("X").itertuples()}
+BULL_PREDICTORS = list(KEY_PREDS)
+# gold's own lower tail: describes the drawdown, not a signal, and not part of the proximity score
+KEY_PREDS.setdefault("GC=F", [(63,0.10),(126,0.10),(252,0.10)])
 
 pred_proximity = {}
 for ticker, params in KEY_PREDS.items():
@@ -593,17 +592,19 @@ draw_score = min(100, max(0, (-round(chg[63], 1) / 20) * 100))  # -20% = 100, 0%
 # 2. Self-referential CPE score — computed earlier from cpe_results.parquet's
 #    already-filtered (CPE>=0.80, lift>=1.5, n>=100) GC=F-predicting-GC=F rows.
 
-# 3. CPE predictor proximity score — how close are bull predictors to firing
-prox_scores = []
-for ticker in ["IBIT","FBTC","SLV","SI=F","DX-Y.NYB","UUP","^GVZ"]:
-    rows = pred_proximity.get(ticker,[])
-    for r in rows:
-        # For lower tail predictors (DXY, GVZ, GC=F): in_tail IS the bull signal
-        if r["tail_type"]=="lower":
-            prox_scores.append(r["proximity_score"])
-        elif r["tail_type"]=="upper":
-            prox_scores.append(r["proximity_score"])
+# 3. CPE predictor proximity score -- how close the passing bullish conditions are to firing (100 = firing)
+prox_scores = [r["proximity_score"] for t in BULL_PREDICTORS for r in pred_proximity.get(t, [])]
 prox_score = round(float(np.mean(prox_scores)), 1) if prox_scores else 50
+
+def _firing_count(direction):
+    c = pair[pair["Y"].isin(GOLD_Y) & (pair["direction"]==direction)][["X","tau_past","q_X"]].drop_duplicates()
+    return [int(sum(fires([r.X],[r.tau_past],[r.q_X],direction) for r in c.itertuples())), int(len(c))]
+cond_bull, cond_bear = _firing_count("bullish"), _firing_count("bearish")
+print(f"  Passing gold conditions firing: bullish {cond_bull[0]}/{cond_bull[1]}, bearish {cond_bear[0]}/{cond_bear[1]}")
+
+# the predictor panel shows the 12 closest to firing, plus gold's own drawdown rows
+_closest = sorted(BULL_PREDICTORS, key=lambda t: -max((r["proximity_score"] for r in pred_proximity.get(t, [])), default=-1))[:12]
+pred_proximity = {t: pred_proximity[t] for t in _closest + ["GC=F"] if t in pred_proximity}
 
 # 4. Joint CPE signal score (normalised to 0-100)
 gcf_252_score = scores.get("GC=F_252",{}).get("score",0)
@@ -713,6 +714,8 @@ data = {
     "scores":        scores,
     "signals":       signal_rows,
     "pred_proximity":pred_proximity,
+    "cond_bull":cond_bull,
+    "cond_bear":cond_bear,
     "chart_dates":   chart_dates,
     "chart_prices":  chart_prices,
     "chart_sgd_g":   chart_sgd_g,
@@ -1214,7 +1217,7 @@ main{padding:var(--pad);max-width:1540px;margin:0 auto;}
 
 <div class="disc">
   <strong style="color:var(--gold)">Research Disclaimer:</strong>
-  All CPE values are within-sample empirical frequencies. The composite buy score,
+  All CPE values are within-sample empirical frequencies. A signal is used only if its lift of 1.5 or more also holds over the predictor&rsquo;s own period, not just over the target&rsquo;s whole history (rule in use since 11 Dec 2026). The composite buy score,
   recovery distributions, and forward price cone are summaries of historical patterns —
   not forecasts. Past statistical structure does not guarantee future behaviour.
   This dashboard is for personal research only and does not constitute investment advice.
@@ -1324,7 +1327,7 @@ function renderBuyScore(){
     {label:'Historical Recovery % (35%)', val:c.auto_score, col:'var(--bull)',
      desc:'% of similar drawdowns that recovered over 126 days'},
     {label:'Predictor Proximity (20%)', val:c.prox_score, col:'var(--warn)',
-     desc:'How close CPE triggers (IBIT,SLV) are to firing'},
+     desc:'How close the passing bullish gold conditions are to firing'},
     {label:'CPE Signal Score (10%)',  val:c.cpe_score,  col:'var(--gold)',
      desc:'Current joint CPE weighted score (normalised)'},
   ];
@@ -1658,8 +1661,6 @@ function renderDecision() {
   const chg63    = D.chg['63'];
   const chg126   = D.chg['126'];
   const pct63    = D.curr_pct_63;
-  const slv_on   = (pp['SLV']  ||[]).some(r=>r.in_tail && r.q>=0.9);
-  const sif_on   = (pp['SI=F'] ||[]).some(r=>r.in_tail && r.q>=0.9);
   const gcf_low  = (pp['GC=F'] ||[]).some(r=>r.in_tail);
 
   // Verdict — read from the single Python-computed value (D.components),
@@ -1695,11 +1696,6 @@ function renderDecision() {
       txt:'Drawdown ('+chg63.toFixed(1)+'% over 63d at P'+pct63+') is not extreme by historical standards.'});
   }
 
-  if (slv_on && sif_on) {
-    FOR.push({col:'var(--bull)',
-      txt:'Silver (SLV & SI=F) is in its top 5% over 252 days. Our CPE analysis shows this condition historically preceded large upward moves in long-duration bonds and gold-correlated assets (CPE 0.84-1.00, lift 3-5x).'});
-  }
-
   if (gcf_low) {
     FOR.push({col:'var(--warn)',
       txt:'Gold itself is in its lower 10th percentile regime (63d & 126d) — a real drawdown, not noise.'});
@@ -1719,10 +1715,14 @@ function renderDecision() {
       txt:'No properly-filtered self-referential CPE signal (CPE≥0.80, lift≥1.5, n≥100) is currently firing for gold at this drawdown depth — insufficient historical evidence either way, not a bullish or bearish signal.'});
   }
 
-  const ibit252=(pp['IBIT']||[]).find(r=>r.tau===252);
-  if (ibit252 && !ibit252.in_tail) {
+  const cb = D.cond_bull, cs = D.cond_bear;
+  if (cb[0] > 0) {
+    FOR.push({col:'var(--bull)',
+      txt:cb[0]+' of '+cb[1]+' bullish gold conditions that pass the filters are firing.'});
+  }
+  if (cs[0] > 0) {
     AGN.push({col:'var(--bear)',
-      txt:'Bitcoin ETFs (IBIT) are well below their 252-day median — the strongest gold bull CPE signals (IBIT+FBTC above median) are far from firing. Crypto remains in a bearish regime.'});
+      txt:cs[0]+' of '+cs[1]+' bearish gold conditions that pass the filters are firing.'});
   }
 
   function pts(arr,el){
@@ -1738,8 +1738,6 @@ function renderDecision() {
   pts(AGN,'against-list');
 
   // Triggers
-  const ibit5  = (pp['IBIT']||[]).find(r=>r.tau===5);
-  const sgd    = (pp['SGDUSD=X']||[])[0];
   const trigs = [
     { name:'Self-referential CPE score &gt; 50',
       desc:'Properly-filtered (n≥100) gold-predicting-gold CPE signals turn net bullish',
@@ -1750,22 +1748,15 @@ function renderDecision() {
       cur:'Currently '+D.chg['21'].toFixed(1)+'% over 21 days',
       prog:Math.max(0,Math.min(100,50+D.chg['21']*4)),
       col:D.chg['21']>=0?'var(--bull)':'var(--warn)', fired:D.chg['21']>=0 },
-    { name:'Bitcoin ETFs turn positive (5-day)',
-      desc:'IBIT+FBTC both above their 5-day median fires the short-term gold bull signal',
-      cur:ibit5 ? (ibit5.in_tail?'FIRING ✓':
-  'Currently '+(ibit5.current).toFixed(1)+'% — needs to reach '+(ibit5.threshold).toFixed(1)+'%') : 'N/A',
-      prog:ibit5 ? Math.max(0,Math.min(100, ibit5.in_tail ? 100 : Math.max(0,(ibit5.current-Math.min(ibit5.current,ibit5.threshold))/(Math.abs(ibit5.threshold)+0.01)*50))) : 0,
-      col:'var(--bull)', fired:!!(ibit5&&ibit5.in_tail) },
+    { name:'Bullish conditions outweigh bearish ones',
+      desc:'Share of passing bullish conditions firing, against the share of passing bearish ones',
+      cur:'Bullish '+cb[0]+'/'+cb[1]+' &middot; bearish '+cs[0]+'/'+cs[1],
+      prog:Math.round(100*cb[0]/Math.max(1,cb[1])), col:'var(--bull)',
+      fired:cb[0]/Math.max(1,cb[1]) > cs[0]/Math.max(1,cs[1]) },
     { name:'Composite score &ge; 60',
       desc:'When score crosses 60 the balance of evidence tips toward buying',
       cur:score+'/100 — need 60',
       prog:score, col:score>=60?'var(--bull)':'var(--warn)', fired:score>=60 },
-    { name:'SGD strengthens vs USD (300d)',
-      desc:'Stronger SGD reduces the SGD cost of gold — also a CPE predictor',
-      cur:sgd ? (sgd.in_tail?'FIRING ✓':
-  'Currently '+(sgd.current).toFixed(1)+'% — needs to reach '+(sgd.threshold).toFixed(1)+'%') : 'N/A',
-      prog:sgd ? Math.max(0,Math.min(100, sgd.in_tail ? 100 : Math.max(0,sgd.current/sgd.threshold*80))) : 0,
-      col:'var(--gold)', fired:!!(sgd&&sgd.in_tail) },
   ];
 
   document.getElementById('trigger-list').innerHTML = trigs.map(t=>

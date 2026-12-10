@@ -27,6 +27,7 @@ from datetime import datetime, date, timedelta, timezone
 from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
+import cpe_own_period
 
 warnings.filterwarnings("ignore")
 
@@ -101,8 +102,9 @@ prices = pd.read_parquet("multiasset_prices.parquet")
 import fx_align as _fx_align
 # FX (=X) bars in the stored panel sit one bar late from 2010-08-03 (see fx_align.py); align in memory, file untouched
 prices = _fx_align.apply_if_needed(prices)
-cpe    = pd.read_parquet("cpe_results.parquet")
-jcpe   = pd.read_parquet("joint_cpe_results.parquet")
+cpe_all = pd.read_parquet("cpe_results.parquet")          # full table: decides which tickers are downloaded
+cpe     = cpe_own_period.keep(cpe_all, "pairwise")        # signals: lift also >= 1.5 over the predictor's own period
+jcpe    = cpe_own_period.keep(pd.read_parquet("joint_cpe_results.parquet"), "joint")
 print(f"  Prices: {prices.shape[0]} rows x {prices.shape[1]} tickers")
 print(f"  CPE pairwise: {cpe.shape[0]:,} rows")
 
@@ -121,7 +123,7 @@ try:
     fetch_list = list(set(
         ["GC=F","GLD","IAU","SI=F","SLV","PL=F","PPLT",
          "SGDUSD=X","DX-Y.NYB","UUP","^GVZ"]
-        + cpe["X"].unique().tolist()
+        + cpe_all["X"].unique().tolist()
     ))
     import asof_replay as _asof
     if _asof.ASOF:
@@ -892,7 +894,7 @@ html = f"""<!DOCTYPE html>
 <div class="disclaimer">
   <strong>Research Disclaimer:</strong> All CPE values are within-sample empirical frequencies computed from historical data.
   Buy scores, tilt labels, and suggested weights are descriptive summaries of historical tail co-movement and mean-reversion
-  patterns — not forecasts or investment advice. Spot prices are ETF-derived (calibrated weekly against the metal's futures
+  patterns — not forecasts or investment advice. A signal is used only if its lift of 1.5 or more also holds over the predictor&rsquo;s own period, not just over the target&rsquo;s whole history (rule in use since 11 Dec 2026). Spot prices are ETF-derived (calibrated weekly against the metal's futures
   contract) and may lag intraday moves. Past statistical structure does not guarantee future behaviour. This dashboard is
   for personal research only. Always consult a licensed financial adviser before making investment decisions.
   &nbsp;.&nbsp; <strong>Dr. Arun Ramanathan</strong>
