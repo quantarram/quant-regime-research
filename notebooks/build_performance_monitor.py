@@ -432,7 +432,7 @@ directionPanel('metals', 'Precious metals dashboard', [{label:'Silver', b:D.meta
     });
   });
   t += '</table></div>';
-  t += '<div class="c-label" style="margin-top:18px">The same outcomes split by the signal rule in use since 11 Dec 2026: a signal is used only if its lift also holds over the predictor&rsquo;s own period (%)</div>' +
+  t += '<div class="c-label" style="margin-top:18px">The same outcomes split by the signal rule added on 10 Dec 2026: a signal is used only if its lift also holds over the predictor&rsquo;s own period (%)</div>' +
     '<div class="table-wrap"><table><tr><th>Horizon</th><th>Signals</th><th>Resolved rows</th><th>Claimed CPE</th><th>Realised</th><th>Live base</th></tr>';
   (C.own_period || []).forEach(r => {
     [['pass', 'pass (used)'], ['fail', 'fail (dropped)']].forEach(k => {

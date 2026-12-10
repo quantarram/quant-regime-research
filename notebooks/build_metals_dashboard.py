@@ -894,7 +894,7 @@ html = f"""<!DOCTYPE html>
 <div class="disclaimer">
   <strong>Research Disclaimer:</strong> All CPE values are within-sample empirical frequencies computed from historical data.
   Buy scores, tilt labels, and suggested weights are descriptive summaries of historical tail co-movement and mean-reversion
-  patterns — not forecasts or investment advice. A signal is used only if its lift of 1.5 or more also holds over the predictor&rsquo;s own period, not just over the target&rsquo;s whole history (rule in use since 11 Dec 2026). Spot prices are ETF-derived (calibrated weekly against the metal's futures
+  patterns — not forecasts or investment advice. A signal is used only if its lift of 1.5 or more also holds over the predictor&rsquo;s own period, not just over the target&rsquo;s whole history (on this page from 10 Dec 2026; logged calls follow it from 11 Dec). Spot prices are ETF-derived (calibrated weekly against the metal's futures
   contract) and may lag intraday moves. Past statistical structure does not guarantee future behaviour. This dashboard is
   for personal research only. Always consult a licensed financial adviser before making investment decisions.
   &nbsp;.&nbsp; <strong>Dr. Arun Ramanathan</strong>

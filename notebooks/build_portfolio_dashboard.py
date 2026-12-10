@@ -854,7 +854,7 @@ html = f"""<!DOCTYPE html>
   <strong>Research Disclaimer:</strong> All CPE values are within-sample empirical frequencies computed from historical data (1993–2026).
   The tilt labels, suggested weights, and regime scores are descriptive summaries of historical tail co-movement patterns — not forecasts or investment advice.
   Neutral weights are derived from long-run historical Sharpe ratios (rf=0, 10-year lookback) and are not optimal in any mean-variance sense.
-  Past statistical structure does not guarantee future behaviour. A signal is used only if its lift of 1.5 or more also holds over the predictor&rsquo;s own period, not just over the target&rsquo;s whole history (rule in use since 11 Dec 2026). This dashboard is for personal research only.
+  Past statistical structure does not guarantee future behaviour. A signal is used only if its lift of 1.5 or more also holds over the predictor&rsquo;s own period, not just over the target&rsquo;s whole history (on this page from 10 Dec 2026; logged calls follow it from 11 Dec). This dashboard is for personal research only.
   Always consult a licensed financial adviser before making investment decisions.
   &nbsp;·&nbsp; <strong>Dr. Arun Ramanathan</strong>
   &nbsp;·&nbsp; zenodo.org/records/20606184
