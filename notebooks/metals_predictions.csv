@@ -480,11 +480,11 @@ date_predicted,metal,spot_price_usd_oz,composite_score,verdict,direction,horizon
 2026-09-10,Platinum,1892.93,39.2,NEUTRAL,NEUTRAL,126,45.8,7.79,9.72,-14.23,35.94,82.8,,,,,PENDING,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),,,,
 2026-09-10,Platinum,1892.93,39.2,NEUTRAL,NEUTRAL,252,43.6,7.79,9.72,-14.23,35.94,82.8,,,,,PENDING,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),,,,
 2026-09-11,Silver,63.67,40.7,WAIT & WATCH,NEUTRAL,21,60.0,-0.75,-0.49,-24.43,57.26,41.7,2026-10-09,,-4.73,0.0,RESOLVED,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),SLV,2026-09-10,57.5,54.78
-2026-09-11,Silver,63.67,40.7,WAIT & WATCH,NEUTRAL,63,61.7,-0.75,-0.49,-24.43,57.26,41.7,,,,,PENDING,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),,,,
+2026-09-11,Silver,63.67,40.7,WAIT & WATCH,NEUTRAL,63,61.7,-0.75,-0.49,-24.43,57.26,41.7,2026-12-09,,-26.07,0.0,RESOLVED,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),SLV,2026-09-10,57.5,42.51
 2026-09-11,Silver,63.67,40.7,WAIT & WATCH,NEUTRAL,126,62.3,-0.75,-0.49,-24.43,57.26,41.7,,,,,PENDING,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),,,,
 2026-09-11,Silver,63.67,40.7,WAIT & WATCH,NEUTRAL,252,64.1,-0.75,-0.49,-24.43,57.26,41.7,,,,,PENDING,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),,,,
 2026-09-11,Platinum,1780.34,39.0,NEUTRAL,NEUTRAL,21,51.3,2.22,6.61,-18.38,29.04,74.7,2026-10-09,,-5.46,0.0,RESOLVED,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),PPLT,2026-09-10,16.13,15.25
-2026-09-11,Platinum,1780.34,39.0,NEUTRAL,NEUTRAL,63,50.6,2.22,6.61,-18.38,29.04,74.7,,,,,PENDING,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),,,,
+2026-09-11,Platinum,1780.34,39.0,NEUTRAL,NEUTRAL,63,50.6,2.22,6.61,-18.38,29.04,74.7,2026-12-09,,-21.39,0.0,RESOLVED,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),PPLT,2026-09-10,16.13,12.68
 2026-09-11,Platinum,1780.34,39.0,NEUTRAL,NEUTRAL,126,46.7,2.22,6.61,-18.38,29.04,74.7,,,,,PENDING,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),,,,
 2026-09-11,Platinum,1780.34,39.0,NEUTRAL,NEUTRAL,252,45.6,2.22,6.61,-18.38,29.04,74.7,,,,,PENDING,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),,,,
 2026-09-12,Silver,63.67,39.8,NEUTRAL,NEUTRAL,21,58.8,-1.53,1.05,-23.76,56.94,47.0,2026-10-12,,-6.49,0.0,RESOLVED,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),SLV,2026-09-11,58.12,54.35
@@ -959,11 +959,11 @@ date_predicted,metal,spot_price_usd_oz,composite_score,verdict,direction,horizon
 2026-11-09,Platinum,1530.52,64.6,BUY ZONE,BULLISH,63,72.3,-6.48,-12.88,-25.49,-2.36,9.2,,,,,PENDING,,,,,
 2026-11-09,Platinum,1530.52,64.6,BUY ZONE,BULLISH,126,60.2,-6.48,-12.88,-25.49,-2.36,9.2,,,,,PENDING,,,,,
 2026-11-09,Platinum,1530.52,64.6,BUY ZONE,BULLISH,252,60.5,-6.48,-12.88,-25.49,-2.36,9.2,,,,,PENDING,,,,,
-2026-11-10,Silver,53.21,77.3,STRONG BUY,BULLISH,21,51.8,-13.36,-18.84,-38.51,9.98,4.3,,,,,PENDING,,,,,
+2026-11-10,Silver,53.21,77.3,STRONG BUY,BULLISH,21,51.8,-13.36,-18.84,-38.51,9.98,4.3,2026-12-09,,-11.7,0.0,RESOLVED,,SLV,2026-11-09,48.14,42.51
 2026-11-10,Silver,53.21,77.3,STRONG BUY,BULLISH,63,70.2,-13.36,-18.84,-38.51,9.98,4.3,,,,,PENDING,,,,,
 2026-11-10,Silver,53.21,77.3,STRONG BUY,BULLISH,126,63.8,-13.36,-18.84,-38.51,9.98,4.3,,,,,PENDING,,,,,
 2026-11-10,Silver,53.21,77.3,STRONG BUY,BULLISH,252,71.7,-13.36,-18.84,-38.51,9.98,4.3,,,,,PENDING,,,,,
-2026-11-10,Platinum,1572.48,58.5,BUY ZONE,BULLISH,21,55.8,-6.62,-9.76,-26.2,2.03,17.3,,,,,PENDING,,,,,
+2026-11-10,Platinum,1572.48,58.5,BUY ZONE,BULLISH,21,55.8,-6.62,-9.76,-26.2,2.03,17.3,2026-12-09,,-10.96,0.0,RESOLVED,,PPLT,2026-11-09,14.24,12.68
 2026-11-10,Platinum,1572.48,58.5,BUY ZONE,BULLISH,63,62.4,-6.62,-9.76,-26.2,2.03,17.3,,,,,PENDING,,,,,
 2026-11-10,Platinum,1572.48,58.5,BUY ZONE,BULLISH,126,59.6,-6.62,-9.76,-26.2,2.03,17.3,,,,,PENDING,,,,,
 2026-11-10,Platinum,1572.48,58.5,BUY ZONE,BULLISH,252,59.6,-6.62,-9.76,-26.2,2.03,17.3,,,,,PENDING,,,,,
@@ -1181,3 +1181,11 @@ date_predicted,metal,spot_price_usd_oz,composite_score,verdict,direction,horizon
 2026-12-09,Platinum,1342.39,78.6,STRONG BUY,BULLISH,63,100.0,-12.05,-28.92,-22.01,-18.57,0.1,,,,,PENDING,,,,,
 2026-12-09,Platinum,1342.39,78.6,STRONG BUY,BULLISH,126,100.0,-12.05,-28.92,-22.01,-18.57,0.1,,,,,PENDING,,,,,
 2026-12-09,Platinum,1342.39,78.6,STRONG BUY,BULLISH,252,100.0,-12.05,-28.92,-22.01,-18.57,0.1,,,,,PENDING,,,,,
+2026-12-10,Silver,46.98,79.5,STRONG BUY,BULLISH,21,48.4,-13.08,-28.92,-29.27,-20.92,1.0,,,,,PENDING,,,,,
+2026-12-10,Silver,46.98,79.5,STRONG BUY,BULLISH,63,70.0,-13.08,-28.92,-29.27,-20.92,1.0,,,,,PENDING,,,,,
+2026-12-10,Silver,46.98,79.5,STRONG BUY,BULLISH,126,91.7,-13.08,-28.92,-29.27,-20.92,1.0,,,,,PENDING,,,,,
+2026-12-10,Silver,46.98,79.5,STRONG BUY,BULLISH,252,96.7,-13.08,-28.92,-29.27,-20.92,1.0,,,,,PENDING,,,,,
+2026-12-10,Platinum,1396.28,78.4,STRONG BUY,BULLISH,21,84.6,-10.96,-21.39,-16.19,-15.43,1.0,,,,,PENDING,,,,,
+2026-12-10,Platinum,1396.28,78.4,STRONG BUY,BULLISH,63,100.0,-10.96,-21.39,-16.19,-15.43,1.0,,,,,PENDING,,,,,
+2026-12-10,Platinum,1396.28,78.4,STRONG BUY,BULLISH,126,100.0,-10.96,-21.39,-16.19,-15.43,1.0,,,,,PENDING,,,,,
+2026-12-10,Platinum,1396.28,78.4,STRONG BUY,BULLISH,252,93.8,-10.96,-21.39,-16.19,-15.43,1.0,,,,,PENDING,,,,,
