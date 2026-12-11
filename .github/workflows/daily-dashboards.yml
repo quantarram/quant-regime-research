@@ -126,7 +126,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git pull origin main
           git add gold_predictions.csv portfolio_predictions.csv metals_predictions.csv \
             gold_dashboard.html portfolio_dashboard.html precious_metals_dashboard.html \
             predictor_dashboard.html performance_monitor.html predictor_forecasts.csv cpe_signal_events.csv monitor_history.csv ibkr_paper_ledger.csv multiasset_prices_live_history.parquet \
@@ -139,14 +138,15 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "CPE daily update $(date -u +%Y-%m-%d) [automated]"
-            # If someone (or another workflow) pushed to main between our pull and
-            # this push, merge their commit and retry instead of failing the whole
-            # daily run.
+            # Someone may have pushed to main while this run was working. Commit first,
+            # drop leftover local edits (caches this job does not save), then merge. Where
+            # both changed the same lines the pushed version wins: it may be a hand-made
+            # record (a real bet), while this run's outputs are rebuilt next time.
+            git checkout -q -- :/
             for i in 1 2 3 4; do
-              if git push origin main; then
+              if git pull --no-rebase --no-edit -X theirs origin main && git push origin main; then
                 exit 0
               fi
-              git pull --no-rebase --no-edit origin main
             done
             echo "Push failed after retries" >&2
             exit 1
