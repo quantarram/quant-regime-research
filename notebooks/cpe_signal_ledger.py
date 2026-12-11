@@ -63,6 +63,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TABLE_PATH = os.path.join(HERE, "cpe_results.parquet")
 PRICES_PATH = os.path.join(HERE, "multiasset_prices_live_history.parquet")
 EVENTS_PATH = os.path.join(HERE, "cpe_signal_events.csv")
+MARKS_PATH = os.path.join(HERE, "cpe_signal_watermarks.csv")   # last price bar examined, per predictor
 
 TABLE_END = pd.Timestamp("2026-06-05")   # last date the frozen CPE table could have seen
 RATE_TICKERS = {"^VIX", "^VXN", "^OVX", "^GVZ", "^EVZ", "^VVIX", "^SKEW", "^TNX", "^TYX", "^FVX", "^IRX"}
@@ -134,13 +135,27 @@ def log_new_events():
         print("WARNING: events were logged against more than one CPE table version")
     if len(ev) and ev["table_sha"].iloc[-1] != table_sha():
         print("WARNING: cpe_results.parquet has changed since events were logged; claimed CPEs below use the new table")
-    new = find_entry_events(prices, table, after=last_logged)
+    # Each predictor is examined from its own last examined bar: bars arrive on different days, and one cut-off for
+    # all instruments skipped every signal whose bar came in after another instrument's later date had been logged.
+    marks = {}
+    if os.path.exists(MARKS_PATH):
+        m = pd.read_csv(MARKS_PATH, parse_dates=["last_bar"])
+        marks = dict(zip(m["X"], m["last_bar"]))
+    new = find_entry_events(prices, table, after=TABLE_END)
+    since = new["X"].map(marks).fillna(last_logged)
+    new = new[pd.to_datetime(new["entry_date"]) > since]
+    for x in table["X"].unique():
+        d = prices[x].last_valid_index() if x in prices.columns else None
+        if d is not None:
+            marks[x] = max(d, marks.get(x, d))
+    pd.DataFrame(sorted((x, d.strftime("%Y-%m-%d")) for x, d in marks.items()),
+                 columns=["X", "last_bar"]).to_csv(MARKS_PATH, index=False)
     if len(new):
         ev = pd.concat([ev, new], ignore_index=True).drop_duplicates(COND + ["entry_date"])
         ev = ev.sort_values(["entry_date", "X", "tau_past", "q_X", "direction"])
         ev.to_csv(EVENTS_PATH, index=False)
     print(f"CPE signal ledger: {len(new)} new entry event(s) "
-          f"({'after ' + str(last_logged.date())}; through {prices.index.max().date()}); {len(ev)} total")
+          f"(new bars per predictor; through {prices.index.max().date()}); {len(ev)} total")
     return ev
 
 
