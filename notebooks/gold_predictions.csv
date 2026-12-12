@@ -348,7 +348,7 @@ date_predicted,gcf_price_usd,price_sgd_per_g,composite_score,verdict,direction,h
 2026-09-14,4343.85,179.08,32.9,NEUTRAL,NEUTRAL,126,65.4,-1.3,7.2,-13.8,21.0,71.9,,,,,PENDING,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),,,,
 2026-09-14,4343.85,179.08,32.9,NEUTRAL,NEUTRAL,252,68.1,-1.3,7.2,-13.8,21.0,71.9,,,,,PENDING,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),,,,
 2026-09-15,4279.25,176.42,32.6,NEUTRAL,NEUTRAL,21,59.9,-1.5,2.7,-13.9,19.7,49.4,2026-10-13,,-2.84,1.0,RESOLVED,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),GLD,2026-09-14,392.84,381.67
-2026-09-15,4279.25,176.42,32.6,NEUTRAL,NEUTRAL,63,62.5,-1.5,2.7,-13.9,19.7,49.4,,,,,PENDING,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),,,,
+2026-09-15,4279.25,176.42,32.6,NEUTRAL,NEUTRAL,63,62.5,-1.5,2.7,-13.9,19.7,49.4,2026-12-11,,-13.25,0.0,RESOLVED,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),GLD,2026-09-14,392.84,340.79
 2026-09-15,4279.25,176.42,32.6,NEUTRAL,NEUTRAL,126,65.3,-1.5,2.7,-13.9,19.7,49.4,,,,,PENDING,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),,,,
 2026-09-15,4279.25,176.42,32.6,NEUTRAL,NEUTRAL,252,67.7,-1.5,2.7,-13.9,19.7,49.4,,,,,PENDING,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),,,,
 2026-09-16,4279.25,176.42,28.7,NEUTRAL,NEUTRAL,21,60.1,-2.4,-0.4,-13.2,18.7,33.8,2026-10-14,,-4.61,0.0,RESOLVED,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),GLD,2026-09-15,394.15,375.99
@@ -579,7 +579,7 @@ date_predicted,gcf_price_usd,price_sgd_per_g,composite_score,verdict,direction,h
 2026-11-11,4024.32,165.46,41.1,WAIT & WATCH,NEUTRAL,63,62.0,-3.8,-9.8,-13.8,0.8,3.6,,,,,PENDING,,,,,
 2026-11-11,4024.32,165.46,41.1,WAIT & WATCH,NEUTRAL,126,60.5,-3.8,-9.8,-13.8,0.8,3.6,,,,,PENDING,,,,,
 2026-11-11,4024.32,165.46,41.1,WAIT & WATCH,NEUTRAL,252,62.4,-3.8,-9.8,-13.8,0.8,3.6,,,,,PENDING,,,,,
-2026-11-12,3978.66,163.93,43.7,WAIT & WATCH,NEUTRAL,21,62.8,-4.2,-9.5,-14.8,-2.7,3.9,,,,,PENDING,,,,,
+2026-11-12,3978.66,163.93,43.7,WAIT & WATCH,NEUTRAL,21,62.8,-4.2,-9.5,-14.8,-2.7,3.9,2026-12-11,,-6.68,0.0,RESOLVED,,GLD,2026-11-11,365.17,340.79
 2026-11-12,3978.66,163.93,43.7,WAIT & WATCH,NEUTRAL,63,61.2,-4.2,-9.5,-14.8,-2.7,3.9,,,,,PENDING,,,,,
 2026-11-12,3978.66,163.93,43.7,WAIT & WATCH,NEUTRAL,126,58.2,-4.2,-9.5,-14.8,-2.7,3.9,,,,,PENDING,,,,,
 2026-11-12,3978.66,163.93,43.7,WAIT & WATCH,NEUTRAL,252,60.6,-4.2,-9.5,-14.8,-2.7,3.9,,,,,PENDING,,,,,
@@ -699,3 +699,7 @@ date_predicted,gcf_price_usd,price_sgd_per_g,composite_score,verdict,direction,h
 2026-12-11,3684.16,152.97,43.3,WAIT & WATCH,NEUTRAL,63,66.6,-9.0,-16.8,-10.9,-12.8,0.5,,,,,PENDING,,,,,
 2026-12-11,3684.16,152.97,43.3,WAIT & WATCH,NEUTRAL,126,58.6,-9.0,-16.8,-10.9,-12.8,0.5,,,,,PENDING,,,,,
 2026-12-11,3684.16,152.97,43.3,WAIT & WATCH,NEUTRAL,252,67.1,-9.0,-16.8,-10.9,-12.8,0.5,,,,,PENDING,,,,,
+2026-12-12,3713.04,154.9,49.2,WAIT & WATCH,NEUTRAL,21,65.1,-6.2,-13.8,-11.5,-10.6,1.1,,,,,PENDING,,,,,
+2026-12-12,3713.04,154.9,49.2,WAIT & WATCH,NEUTRAL,63,63.8,-6.2,-13.8,-11.5,-10.6,1.1,,,,,PENDING,,,,,
+2026-12-12,3713.04,154.9,49.2,WAIT & WATCH,NEUTRAL,126,56.8,-6.2,-13.8,-11.5,-10.6,1.1,,,,,PENDING,,,,,
+2026-12-12,3713.04,154.9,49.2,WAIT & WATCH,NEUTRAL,252,64.2,-6.2,-13.8,-11.5,-10.6,1.1,,,,,PENDING,,,,,
