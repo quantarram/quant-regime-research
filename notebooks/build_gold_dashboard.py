@@ -95,6 +95,9 @@ try:
     import datetime as _dt_check
     if len(raw.index) and raw.index.max().date() >= _dt_check.datetime.now(_dt_check.timezone.utc).date():
         raw = raw[raw.index.date < _dt_check.datetime.now(_dt_check.timezone.utc).date()]
+    # a Sunday-evening futures snapshot is not a daily bar (see weekend_snapshot.py)
+    import weekend_snapshot as _weekend_snapshot
+    raw = _weekend_snapshot.drop_weekend_snapshots(raw)
     # same one-bar FX offset exists in the fresh Yahoo download; align it before it is merged
     if not _asof.ASOF:
         raw = _fx_align.realign_fx(raw)

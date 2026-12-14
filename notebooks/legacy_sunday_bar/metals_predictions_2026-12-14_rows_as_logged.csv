@@ -1,0 +1,9 @@
+date_predicted,metal,spot_price_usd_oz,composite_score,verdict,direction,horizon_days,recovery_pct_positive,chg_21,chg_63,chg_126,chg_252,curr_pct_63,outcome_date,price_at_outcome,actual_return_pct,prediction_correct,status,notes,scoring_ticker,scored_entry_date,scored_entry_px,scored_outcome_px
+2026-12-14,Silver,43.45,62.4,BUY ZONE,BULLISH,21,42.6,-13.12,-31.34,-38.04,-32.09,0.7,,,,,PENDING,,,,,
+2026-12-14,Silver,43.45,62.4,BUY ZONE,BULLISH,63,72.7,-13.12,-31.34,-38.04,-32.09,0.7,,,,,PENDING,,,,,
+2026-12-14,Silver,43.45,62.4,BUY ZONE,BULLISH,126,95.5,-13.12,-31.34,-38.04,-32.09,0.7,,,,,PENDING,,,,,
+2026-12-14,Silver,43.45,62.4,BUY ZONE,BULLISH,252,100.0,-13.12,-31.34,-38.04,-32.09,0.7,,,,,PENDING,,,,,
+2026-12-14,Platinum,1293.75,78.5,STRONG BUY,BULLISH,21,80.0,-15.47,-26.1,-24.39,-21.99,0.2,,,,,PENDING,,,,,
+2026-12-14,Platinum,1293.75,78.5,STRONG BUY,BULLISH,63,100.0,-15.47,-26.1,-24.39,-21.99,0.2,,,,,PENDING,,,,,
+2026-12-14,Platinum,1293.75,78.5,STRONG BUY,BULLISH,126,100.0,-15.47,-26.1,-24.39,-21.99,0.2,,,,,PENDING,,,,,
+2026-12-14,Platinum,1293.75,78.5,STRONG BUY,BULLISH,252,100.0,-15.47,-26.1,-24.39,-21.99,0.2,,,,,PENDING,,,,,
