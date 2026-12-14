@@ -79,6 +79,7 @@ HOME_PPG_THRESHOLD_Q = 0.90
 VALIDATED_HIT_RATE = 0.838
 VALIDATED_ROI = 0.0190
 FRESH_CAPITAL_SGD = 400.0   # fresh money deposited: S$200 (betting since August 2026) + S$100 on 2026-11-01 + S$100 on 2026-12-12 (user); every other stake is re-staked winnings
+FRESH_WITHDRAWN_SGD = 400.0   # all fresh money withdrawn from Singapore Pools on 2026-12-14 (user); from then on bets use winnings only, S$10 to S$50 each
 VALIDATED_HOLDOUT_N = 648
 
 SGPOOLS_API = "https://api.singaporepools.com/football/events/v1/upcoming-event"
@@ -369,10 +370,10 @@ def render_html(qualifying_df, all_scored_df, generated_at, ppg_diff_threshold, 
         <div><div class="buy-stat-l">Resolved</div><span>{n_real_bets}</span></div>
         <div><div class="buy-stat-l">Real hit rate</div><span style="color:var(--gold)">{real_hit_rate:.1%}</span></div>
         <div><div class="buy-stat-l">Real P&amp;L</div><span style="color:{'var(--green)' if real_pnl>=0 else 'var(--red)'}">S${real_pnl:+.2f} ({real_roi:+.1%})</span></div>
-        <div><div class="buy-stat-l">Return on S${FRESH_CAPITAL_SGD:.0f} deposited</div><span style="color:{'var(--green)' if real_pnl>=0 else 'var(--red)'}">{real_pnl/FRESH_CAPITAL_SGD:+.1%}</span></div>
+        <div><div class="buy-stat-l">Fresh money put in / taken out</div><span style="color:var(--muted)">S${FRESH_CAPITAL_SGD:.0f} / S${FRESH_WITHDRAWN_SGD:.0f}</span></div>
         <div><div class="buy-stat-l">Backtested</div><span style="color:var(--muted)">{VALIDATED_HIT_RATE:.1%} / {VALIDATED_ROI:+.1%}</span></div>
       </div>
-      <div style="font-size:10px;color:var(--muted);margin-top:8px;">Stakes are summed bet by bet: winnings that were bet again count again, so the total is turnover, not fresh money put in, and the % beside Real P&amp;L is return on turnover. {pending_note}</div>"""
+      <div style="font-size:10px;color:var(--muted);margin-top:8px;">Stakes are summed bet by bet: winnings that were bet again count again, so the total is turnover, not fresh money put in, and the % beside Real P&amp;L is return on turnover. All S${FRESH_CAPITAL_SGD:.0f} of fresh money was withdrawn on 14 Dec 2026; bets from then on use winnings only, S$10 to S$50 each. {pending_note}</div>"""
     else:
         track_stats_html = f"""
       <div class="buy-stats" style="border-top:none;padding-top:0;margin-top:0;">
