@@ -1925,13 +1925,13 @@ date,dashboard,metric,value,n
 2026-12-14,predictor,no_change_mape_21d,4.221628,156
 2026-12-14,predictor,no_change_mape_5d,1.98267,94
 2026-12-14,predictor,no_change_mape_63d,6.966243,37
-2026-12-15,cpe,claimed_126d,0.8737,3653
+2026-12-15,cpe,claimed_126d,0.8737,3654
 2026-12-15,cpe,claimed_21d,0.843,498
 2026-12-15,cpe,claimed_63d,0.8497,7175
-2026-12-15,cpe,live_base_126d,0.3081,3653
-2026-12-15,cpe,live_base_21d,0.4833,498
+2026-12-15,cpe,live_base_126d,0.3079,3654
+2026-12-15,cpe,live_base_21d,0.483,498
 2026-12-15,cpe,live_base_63d,0.3991,7175
-2026-12-15,cpe,realised_126d,0.3217,3653
+2026-12-15,cpe,realised_126d,0.3218,3654
 2026-12-15,cpe,realised_21d,0.4277,498
 2026-12-15,cpe,realised_63d,0.3802,7175
 2026-12-15,football,cum_profit_sgd,414.401256,25
