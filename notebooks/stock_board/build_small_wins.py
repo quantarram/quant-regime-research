@@ -287,7 +287,7 @@ def positions(log, spy, x, fx):
     """Current figures for every bought trade, and the daily net profit and money tied up per track."""
     bought = log[log.status.isin(["OPEN", "SOLD"])].copy()
     if not len(bought):
-        return bought.assign(now_pnl=[], now_net=[], held=[]), None, None
+        return bought.assign(now_pnl=[], now_net=[], held=[], mtm_pnl=[]), None, None
     idx = spy.index[spy.index >= pd.Timestamp(bought.entry_date.min())]
     prof = pd.DataFrame(0.0, idx, list(TRACKS))
     tied = pd.DataFrame(0.0, idx, list(TRACKS))
@@ -307,8 +307,9 @@ def positions(log, spy, x, fx):
         hold = span if not sold else span[:-1]
         tied.loc[hold, r.track] += r.cost_sgd
         now_net = r.net_pct if sold else 100 * (float(gross.iloc[-1]) - 1 - 2 * FEE_USD / cost_usd - SLIP)
-        extra.append((i, r.pnl_sgd if sold else float(path.iloc[-1]), now_net, len(span) - 1))
-    ex = pd.DataFrame(extra, columns=["i", "now_pnl", "now_net", "held"]).set_index("i")
+        mtm = float(r.pnl_sgd) if sold else float(sgd_profit(r, float(gross.iloc[-1]), float(fx.iloc[-1])))
+        extra.append((i, r.pnl_sgd if sold else float(path.iloc[-1]), now_net, len(span) - 1, mtm))
+    ex = pd.DataFrame(extra, columns=["i", "now_pnl", "now_net", "held", "mtm_pnl"]).set_index("i")
     return bought.join(ex), prof, tied
 
 
@@ -387,15 +388,24 @@ def scoreboard(pos, mpos, mtied):
     sold, open_, m = stats(mpos)
     net = float(mpos.now_pnl.sum()) if len(mpos) else 0.0
     dash = "&ndash;"
-    a += [dash] * 5
+    # cash view (same idea as the football page): money got back + what unsold shares would bring in now - money put in
+    put_in = float((mpos.cost_sgd + FEE_USD * mpos.usdsgd_entry).sum()) if len(mpos) else 0.0
+    got_back = float((sold.cost_sgd + sold.pnl_sgd + FEE_USD * sold.usdsgd_entry).sum()) if len(sold) else 0.0
+    unsold_now = float((open_.cost_sgd + open_.mtm_pnl + FEE_USD * open_.usdsgd_entry).sum()) if len(open_) else 0.0
+    total = got_back + unsold_now - put_in
+    ret = f" ({total / put_in:+.1%})" if put_in else ""
+    a += [dash] * 9
     m += [money(float(sold.now_pnl.sum()) if len(sold) else 0.0),
           money(float(open_.now_pnl.sum()) if len(open_) else 0.0),
           f'<b style="color:{col(net)}">{money(net)}</b>',
           money(float(open_.cost_sgd.sum()) if len(open_) else 0.0, False),
-          money(0.0 if mtied is None else float(mtied.sum(axis=1).max()), False)]
+          money(0.0 if mtied is None else float(mtied.sum(axis=1).max()), False),
+          money(put_in, False), money(got_back, False), money(unsold_now, False),
+          f'<b style="color:{col(total)}">{money(total)}{ret}</b>']
     names = ["Picks", "Open now", "Finished (sold)", "Results", "Hit rate", "Average return per finished pick",
              "Profit from sold trades", "Buying fees on unsold shares", "Net so far", "Money tied up now",
-             "Most money tied up at once"]
+             "Most money tied up at once", "Money put in (every purchase, fees included)", "Money got back (sold trades)",
+             "Unsold shares if sold now (after fees)", "Profit: got back + unsold - put in"]
     return table(["", "All picks (the strategy's record)", f"Your money (S${DAY_LIMIT_SGD:,.0f} a day in total)"],
                  [[n, x_, y_] for n, x_, y_ in zip(names, a, m)], "")
 
@@ -496,7 +506,8 @@ def render(log, pos, mpos, mprof, mtied, M, mask, score, tickers, info, spy, raw
 
 <h2>Net profit &mdash; your money</h2><div class="card">{chart(mpos, mprof)}</div>
 
-<h2>Scoreboard</h2><div class="card">{scoreboard(pos, mpos, mtied)}</div>
+<h2>Scoreboard</h2><div class="card">{scoreboard(pos, mpos, mtied)}
+<p class="note" style="font-size:11px;margin-top:8px">Net so far counts a share's price change only once it is sold. The last four rows are the cash view: every purchase (share plus buying fee) is money put in, every sale is money got back, and shares not yet sold are valued at today's close less the selling fee and slippage. Paper trades, no real money.</p></div>
 
 <h2>Picks we are on</h2><div class="card">{table(["Pick", "Signal", "Scored from", "Ahead after fees", "To target", "Days held", "Your money"], open_rows, "No open picks.")}</div>
 
