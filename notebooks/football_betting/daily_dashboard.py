@@ -79,6 +79,8 @@ HOME_PPG_THRESHOLD_Q = 0.90
 VALIDATED_HIT_RATE = 0.838
 VALIDATED_ROI = 0.0190
 FRESH_CAPITAL_SGD = 400.0   # fresh money deposited: S$200 (betting since August 2026) + S$100 on 2026-11-01 + S$100 on 2026-12-12 (user); every other stake is re-staked winnings
+ACCOUNT_BALANCE_SGD = 412.0   # balance left in Singapore Pools after the withdrawal, reported by the user on 2026-12-14 (all of it winnings)
+ACCOUNT_BALANCE_BEFORE = "2026-12-15"   # bets that kick off on or after this date are added to that balance; earlier ones are already in it
 FRESH_WITHDRAWN_SGD = 400.0   # all fresh money withdrawn from Singapore Pools on 2026-12-14 (user); from then on bets use winnings only, S$10 to S$50 each
 VALIDATED_HOLDOUT_N = 648
 
@@ -361,6 +363,10 @@ def render_html(qualifying_df, all_scored_df, generated_at, ppg_diff_threshold, 
         real_staked_resolved = real_bets["actual_stake_sgd"].astype(float).sum()
         real_pnl = real_bets["actual_pnl"].astype(float).sum()
         real_roi = real_pnl / real_staked_resolved if real_staked_resolved else float("nan")
+        # cash view: money taken out + money in the account - money put in (resolved bets only; a pending stake is not yet a loss)
+        later = real_bets[real_bets["start_time"].astype(str) >= ACCOUNT_BALANCE_BEFORE]
+        cash_profit = FRESH_WITHDRAWN_SGD + ACCOUNT_BALANCE_SGD + later["actual_pnl"].astype(float).sum() - FRESH_CAPITAL_SGD
+        cash_gap = real_pnl - cash_profit
         pending_note = (f"{n_bets_pending_real} bet(s) still awaiting resolution &mdash; not in the hit "
                         f"rate/P&amp;L figures below yet." if n_bets_pending_real else "")
         track_stats_html = f"""
@@ -369,11 +375,12 @@ def render_html(qualifying_df, all_scored_df, generated_at, ppg_diff_threshold, 
         <div><div class="buy-stat-l">Total staked (turnover)</div><span>S${total_staked_all:.2f}</span></div>
         <div><div class="buy-stat-l">Resolved</div><span>{n_real_bets}</span></div>
         <div><div class="buy-stat-l">Real hit rate</div><span style="color:var(--gold)">{real_hit_rate:.1%}</span></div>
-        <div><div class="buy-stat-l">Real P&amp;L</div><span style="color:{'var(--green)' if real_pnl>=0 else 'var(--red)'}">S${real_pnl:+.2f} ({real_roi:+.1%})</span></div>
+        <div><div class="buy-stat-l">Profit on money put in</div><span style="color:{'var(--green)' if cash_profit>=0 else 'var(--red)'}">S${cash_profit:+.2f} ({cash_profit / FRESH_CAPITAL_SGD:+.1%})</span></div>
+        <div><div class="buy-stat-l">Bet-by-bet P&amp;L</div><span style="color:{'var(--green)' if real_pnl>=0 else 'var(--red)'}">S${real_pnl:+.2f} ({real_roi:+.1%})</span></div>
         <div><div class="buy-stat-l">Fresh money put in / taken out</div><span style="color:var(--muted)">S${FRESH_CAPITAL_SGD:.0f} / S${FRESH_WITHDRAWN_SGD:.0f}</span></div>
         <div><div class="buy-stat-l">Backtested</div><span style="color:var(--muted)">{VALIDATED_HIT_RATE:.1%} / {VALIDATED_ROI:+.1%}</span></div>
       </div>
-      <div style="font-size:10px;color:var(--muted);margin-top:8px;">Stakes are summed bet by bet: winnings that were bet again count again, so the total is turnover, not fresh money put in, and the % beside Real P&amp;L is return on turnover. All S${FRESH_CAPITAL_SGD:.0f} of fresh money was withdrawn on 14 Dec 2026; bets from then on use winnings only, S$10 to S$50 each. {pending_note}</div>"""
+      <div style="font-size:10px;color:var(--muted);margin-top:8px;">Profit on money put in = money taken out (S${FRESH_WITHDRAWN_SGD:.0f}) + money in the account (S${ACCOUNT_BALANCE_SGD:.0f} on 14 Dec, plus bets resolved since) &minus; money put in (S${FRESH_CAPITAL_SGD:.0f}); the % is on the S${FRESH_CAPITAL_SGD:.0f} put in. Bet-by-bet P&amp;L adds up each bet's win or loss and differs by S${cash_gap:.2f}, the gap between the ledger and the balance Singapore Pools showed on 14 Dec. Stakes are summed bet by bet: winnings that were bet again count again, so the total is turnover, not fresh money put in, and the % beside Bet-by-bet P&amp;L is return on turnover. All S${FRESH_CAPITAL_SGD:.0f} of fresh money was withdrawn on 14 Dec 2026; bets from then on use winnings only, S$10 to S$50 each. {pending_note}</div>"""
     else:
         track_stats_html = f"""
       <div class="buy-stats" style="border-top:none;padding-top:0;margin-top:0;">
