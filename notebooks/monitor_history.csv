@@ -2085,11 +2085,11 @@ date,dashboard,metric,value,n
 2026-12-23,cpe,claimed_21d,0.8405,575
 2026-12-23,cpe,claimed_63d,0.8511,8084
 2026-12-23,cpe,live_base_126d,0.3185,6264
-2026-12-23,cpe,live_base_21d,0.4666,575
+2026-12-23,cpe,live_base_21d,0.4665,575
 2026-12-23,cpe,live_base_63d,0.3894,8084
-2026-12-23,cpe,realised_126d,0.322,6264
+2026-12-23,cpe,realised_126d,0.3217,6264
 2026-12-23,cpe,realised_21d,0.4643,575
-2026-12-23,cpe,realised_63d,0.3759,8084
+2026-12-23,cpe,realised_63d,0.3761,8084
 2026-12-23,football,cum_profit_sgd,560.540256,27
 2026-12-23,football,implied_rate,0.848103,27
 2026-12-23,football,win_rate,0.925926,27
