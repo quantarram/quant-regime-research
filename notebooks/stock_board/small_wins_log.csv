@@ -3,7 +3,7 @@ stock,2026-11-24,APH,Amphenol,Information Technology,2026-11-28 14:39,OPEN,1.0,1
 stock,2026-11-24,PH,Parker Hannifin,Industrials,2026-11-28 16:26,OPEN,1.0,10,155.0,103.0,103.0,2026-11-30,930.88,1.29043,1.0,1201.24,,,,,,,NOT_BOUGHT,one share over S$100,,,,,,,,,,
 stock,2026-11-24,FLEX,Flex Ltd.,Information Technology,2026-11-28 16:26,SOLD,1.0,10,155.0,102.0,103.0,2026-11-30,75.27,1.29043,1.0,97.13,2026-12-16,target,12.0,5.583,1.0,6.2,BOUGHT,,2026-11-30,75.27,1.29043,97.13,2026-12-16,target,12.0,5.583,1.0,6.2
 stock,2026-11-24,JPM,JPMorgan Chase,Financials,2026-11-28 16:26,OPEN,1.0,10,156.0,101.0,103.0,2026-11-30,322.31,1.29043,1.0,415.92,,,,,,,NOT_BOUGHT,one share over S$100,,,,,,,,,,
-stock,2026-11-24,GE,GE Aerospace,Industrials,2026-11-28 16:26,OPEN,1.0,10,154.0,102.0,103.0,2026-11-30,331.7,1.29043,1.0,428.04,,,,,,,NOT_BOUGHT,one share over S$100,,,,,,,,,,
+stock,2026-11-24,GE,GE Aerospace,Industrials,2026-11-28 16:26,SOLD,1.0,10,154.0,102.0,103.0,2026-11-30,331.7,1.29043,1.0,428.04,2026-12-23,target,17.0,6.694,1.0,32.23,NOT_BOUGHT,one share over S$100,,,,,,,,,,
 stock,2026-11-24,PWR,Quanta Services,Industrials,2026-11-28 16:26,SOLD,1.0,10,154.0,102.0,103.0,2026-11-30,596.25,1.29043,1.0,769.42,2026-12-01,target,1.0,9.037,1.0,69.38,NOT_BOUGHT,one share over S$100,,,,,,,,,,
 stock,2026-11-24,CASY,Casey's,Consumer Staples,2026-11-28 16:26,SOLD,1.0,10,156.0,100.0,103.0,2026-11-30,687.07,1.29043,1.0,886.62,2026-12-09,target,7.0,7.058,1.0,64.59,NOT_BOUGHT,one share over S$100,,,,,,,,,,
 stock,2026-11-24,CBOE,Cboe Global Markets,Financials,2026-11-28 16:26,SOLD,1.0,10,156.0,100.0,103.0,2026-11-30,358.65,1.29043,1.0,462.81,2026-12-07,target,5.0,6.327,1.0,31.35,NOT_BOUGHT,one share over S$100,,,,,,,,,,
@@ -27,3 +27,7 @@ stock,2026-12-09,PWR,Quanta Services,Industrials,2026-12-10 04:04,SOLD,1.0,10,15
 stock,2026-12-09,CBOE,Cboe Global Markets,Financials,2026-12-10 04:04,OPEN,1.0,10,156.0,100.0,103.0,2026-12-10,373.58,1.29144,1.0,482.46,,,,,,,BOUGHT,,2026-12-11,374.47,1.2976,485.91,,,,,,
 stock,2026-12-09,FIX,Comfort Systems USA,Industrials,2026-12-10 04:04,SOLD,1.0,10,155.0,96.0,103.0,2026-12-10,1078.59,1.29144,1.0,1392.93,2026-12-16,target,4.0,6.662,1.0,102.79,NOT_BOUGHT,"one share over S$1,000",,,,,,,,,,
 stock,2026-12-16,CASY,Casey's,Consumer Staples,2026-12-17 04:04,OPEN,1.0,10,156.0,100.0,103.0,2026-12-17,752.97,1.30385,1.0,981.76,,,,,,,BOUGHT,,2026-12-17,752.97,1.30385,981.76,,,,,,
+stock,2026-12-23,ANET,Arista Networks,Information Technology,2026-12-24 12:36,PENDING_ENTRY,1.0,24,155.0,103.0,103.0,,,,,,,,,,,,,,,,,,,,,,,
+stock,2026-12-23,FIX,Comfort Systems USA,Industrials,2026-12-24 12:36,PENDING_ENTRY,1.0,24,155.0,103.0,103.0,,,,,,,,,,,,,,,,,,,,,,,
+stock,2026-12-23,FLEX,Flex Ltd.,Information Technology,2026-12-24 12:36,PENDING_ENTRY,1.0,24,155.0,103.0,103.0,,,,,,,,,,,,,,,,,,,,,,,
+stock,2026-12-23,PWR,Quanta Services,Industrials,2026-12-24 12:36,PENDING_ENTRY,1.0,24,154.0,102.0,103.0,,,,,,,,,,,,,,,,,,,,,,,

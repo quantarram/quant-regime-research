@@ -99,10 +99,27 @@ def load_market(universe):
         today = pd.Timestamp(now_ny.date())
         adj, raw = adj[adj.index < today], raw[raw.index < today]
     spy = adj["SPY"].dropna()
-    fx = adj["SGD=X"].dropna().reindex(spy.index, method="ffill")
     tick = [t for t in sorted(universe.ticker) if t in adj.columns and adj[t].notna().sum() >= 750]
+
+    def coverage():
+        return adj[tick].reindex(spy.index).iloc[-1].notna().sum() / len(universe)
+
+    # Yahoo sometimes returns the newest daily bar for only part of the universe (seen 2026-12-18 and 12-24, ~86%).
+    # Ask again for the late ones; if still short, work from the last complete day and let the next run add the newest.
+    if coverage() < MIN_COVERAGE:
+        late = [t for t in tick if pd.isna(adj.reindex(spy.index)[t].iloc[-1])]
+        print(f"Stock checklist: {len(late)} stocks have no price for {spy.index[-1].date()} yet (e.g. {', '.join(late[:6])}); asking again.")
+        time.sleep(30)
+        a2, r2 = download(late)
+        adj, raw = adj.fillna(a2.reindex(index=adj.index, columns=adj.columns)), raw.fillna(r2.reindex(index=raw.index, columns=raw.columns))
+    dropped = 0
+    while coverage() < MIN_COVERAGE and dropped < 2:
+        print(f"Stock checklist: {spy.index[-1].date()} is incomplete (coverage {coverage():.0%}); using the previous day.")
+        spy = spy.iloc[:-1]
+        dropped += 1
+    fx = adj["SGD=X"].dropna().reindex(spy.index, method="ffill")
     x = adj[tick].reindex(spy.index).ffill(limit=5)
-    cov = adj[tick].reindex(spy.index).iloc[-1].notna().sum() / len(universe)
+    cov = coverage()
     if cov < MIN_COVERAGE or fx.isna().iloc[-1]:
         raise SystemExit(f"Stock checklist: price download incomplete (coverage {cov:.0%}); nothing logged, page not rewritten.")
     return spy, x, raw.reindex(spy.index), fx
