@@ -2111,7 +2111,7 @@ date,dashboard,metric,value,n
 2026-12-24,cpe,claimed_21d,0.8405,577
 2026-12-24,cpe,claimed_63d,0.8512,8189
 2026-12-24,cpe,live_base_126d,0.3165,6529
-2026-12-24,cpe,live_base_21d,0.4658,577
+2026-12-24,cpe,live_base_21d,0.4657,577
 2026-12-24,cpe,live_base_63d,0.3912,8189
 2026-12-24,cpe,realised_126d,0.3175,6529
 2026-12-24,cpe,realised_21d,0.4627,577
