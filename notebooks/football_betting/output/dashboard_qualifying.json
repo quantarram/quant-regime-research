@@ -1,5 +1,21 @@
 [
   {
+    "fixture":"Arsenal vs Ipswich",
+    "league":"E0",
+    "country":"England",
+    "competition":"English Premier",
+    "start_time":"2027-01-02T15:00:00Z",
+    "pick":"Arsenal",
+    "home_team_matched":"Arsenal",
+    "away_team_matched":"Ipswich",
+    "ppg_diff":1.0,
+    "home_ppg_home_only":2.4333333333,
+    "ppg_diff_threshold":0.8,
+    "home_ppg_threshold":2.2666666667,
+    "odds":1.13,
+    "qualifies":true
+  },
+  {
     "fixture":"Inter vs Sassuolo",
     "league":"I1",
     "country":"Italy",

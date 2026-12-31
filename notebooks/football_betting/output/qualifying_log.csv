@@ -28,3 +28,4 @@ run_date,fixture,league,country,competition,start_time,pick,home_team_matched,aw
 2026-12-16,Barcelona vs Sociedad,SP1,Spain,Spanish League,2026-12-19T20:00:00Z,Barcelona,Barcelona,Sociedad,1.4,2.8,0.8,2.2666666666666666,1.07,True,RESOLVED,Home win (user-reported result; exact scoreline pending data-source confirmation),1.0,3.5,True,502.39,1.09902466211509,49.749
 2026-12-30,Inter vs Sassuolo,I1,Italy,Italian League,2027-01-03T11:30:00Z,Inter,Inter,Sassuolo,1.0333333333333334,2.3666666666666667,0.8,2.2666666666666666,1.18,True,PENDING,,,,False,,,
 2026-12-30,Real Madrid vs Getafe,SP1,Spain,Spanish League,2027-01-03T15:15:00Z,Real Madrid,Real Madrid,Getafe,1.0333333333333332,2.6333333333333333,0.8,2.2666666666666666,1.07,True,PENDING,,,,False,,,
+2026-12-31,Arsenal vs Ipswich,E0,England,English Premier,2027-01-02T15:00:00Z,Arsenal,Arsenal,Ipswich,1.0,2.433333333333333,0.8,2.2666666666666666,1.13,True,PENDING,,,,False,,,
