@@ -57,7 +57,7 @@ date_predicted,gcf_price_usd,price_sgd_per_g,composite_score,verdict,direction,h
 2026-07-01,4012.67,165.43,47.6,WAIT & WATCH,NEUTRAL,252,70.9,-11.4,-10.8,-10.8,22.6,2.9,,,,,PENDING,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),,,,
 2026-07-02,4036.86,166.43,55.9,BUY ZONE,BULLISH,21,65.4,-8.8,-12.2,-5.6,22.3,2.0,2026-07-31,,0.25,1.0,RESOLVED,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),GLD,2026-07-01,370.6,371.54
 2026-07-02,4036.86,166.43,55.9,BUY ZONE,BULLISH,63,64.4,-8.8,-12.2,-5.6,22.3,2.0,2026-09-30,,2.76,1.0,RESOLVED,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),GLD,2026-07-01,370.6,380.84
-2026-07-02,4036.86,166.43,55.9,BUY ZONE,BULLISH,126,69.3,-8.8,-12.2,-5.6,22.3,2.0,,,,,PENDING,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),,,,
+2026-07-02,4036.86,166.43,55.9,BUY ZONE,BULLISH,126,69.3,-8.8,-12.2,-5.6,22.3,2.0,2026-12-30,,-13.05,0.0,RESOLVED,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),GLD,2026-07-01,370.6,322.23
 2026-07-02,4036.86,166.43,55.9,BUY ZONE,BULLISH,252,72.6,-8.8,-12.2,-5.6,22.3,2.0,,,,,PENDING,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),,,,
 2026-07-04,4118.88,169.81,59.5,BUY ZONE,BULLISH,21,65.5,-8.1,-13.7,-5.6,23.2,1.1,2026-08-03,,-1.7,0.0,RESOLVED,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),GLD,2026-07-02,378.13,371.71
 2026-07-04,4118.88,169.81,59.5,BUY ZONE,BULLISH,63,66.9,-8.1,-13.7,-5.6,23.2,1.1,2026-10-01,,1.22,1.0,RESOLVED,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),GLD,2026-07-02,378.13,382.76
@@ -412,7 +412,7 @@ date_predicted,gcf_price_usd,price_sgd_per_g,composite_score,verdict,direction,h
 2026-09-30,4171.73,171.99,32.9,NEUTRAL,NEUTRAL,126,71.4,-7.7,3.5,-7.7,10.7,54.1,,,,,PENDING,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),,,,
 2026-09-30,4171.73,171.99,32.9,NEUTRAL,NEUTRAL,252,72.1,-7.7,3.5,-7.7,10.7,54.1,,,,,PENDING,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),,,,
 2026-10-01,4149.39,171.07,30.8,NEUTRAL,NEUTRAL,21,62.0,-6.6,2.6,-9.9,9.6,48.6,2026-10-29,,-3.22,0.0,RESOLVED,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),GLD,2026-09-30,380.84,368.57
-2026-10-01,4149.39,171.07,30.8,NEUTRAL,NEUTRAL,63,64.9,-6.6,2.6,-9.9,9.6,48.6,,,,,PENDING,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),,,,
+2026-10-01,4149.39,171.07,30.8,NEUTRAL,NEUTRAL,63,64.9,-6.6,2.6,-9.9,9.6,48.6,2026-12-30,,-15.39,0.0,RESOLVED,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),GLD,2026-09-30,380.84,322.23
 2026-10-01,4149.39,171.07,30.8,NEUTRAL,NEUTRAL,126,69.8,-6.6,2.6,-9.9,9.6,48.6,,,,,PENDING,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),,,,
 2026-10-01,4149.39,171.07,30.8,NEUTRAL,NEUTRAL,252,71.0,-6.6,2.6,-9.9,9.6,48.6,,,,,PENDING,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),,,,
 2026-10-02,4170.31,171.93,34.6,NEUTRAL,NEUTRAL,21,60.5,-4.4,1.9,-12.1,9.4,45.0,2026-10-30,,-7.05,0.0,RESOLVED,restated 2026-10-29: point-in-time replay with current-state inputs from live prices (originally scored against a series frozen at 2026-06-16),GLD,2026-10-01,382.76,355.78
@@ -655,7 +655,7 @@ date_predicted,gcf_price_usd,price_sgd_per_g,composite_score,verdict,direction,h
 2026-11-30,3643.41,151.14,45.9,WAIT & WATCH,NEUTRAL,63,64.0,-10.2,-19.7,-20.2,-12.1,0.3,,,,,PENDING,,,,,
 2026-11-30,3643.41,151.14,45.9,WAIT & WATCH,NEUTRAL,126,48.3,-10.2,-19.7,-20.2,-12.1,0.3,,,,,PENDING,,,,,
 2026-11-30,3643.41,151.14,45.9,WAIT & WATCH,NEUTRAL,252,61.2,-10.2,-19.7,-20.2,-12.1,0.3,,,,,PENDING,,,,,
-2026-12-01,3618.9,150.14,44.2,WAIT & WATCH,NEUTRAL,21,75.3,-9.1,-18.2,-18.1,-12.0,0.4,,,,,PENDING,,,,,
+2026-12-01,3618.9,150.14,44.2,WAIT & WATCH,NEUTRAL,21,75.3,-9.1,-18.2,-18.1,-12.0,0.4,2026-12-30,,-2.99,1.0,RESOLVED,,GLD,2026-11-30,332.15,322.23
 2026-12-01,3618.9,150.14,44.2,WAIT & WATCH,NEUTRAL,63,68.6,-9.1,-18.2,-18.1,-12.0,0.4,,,,,PENDING,,,,,
 2026-12-01,3618.9,150.14,44.2,WAIT & WATCH,NEUTRAL,126,48.9,-9.1,-18.2,-18.1,-12.0,0.4,,,,,PENDING,,,,,
 2026-12-01,3618.9,150.14,44.2,WAIT & WATCH,NEUTRAL,252,67.1,-9.1,-18.2,-18.1,-12.0,0.4,,,,,PENDING,,,,,
@@ -775,3 +775,7 @@ date_predicted,gcf_price_usd,price_sgd_per_g,composite_score,verdict,direction,h
 2026-12-30,3532.72,147.78,36.8,NEUTRAL,NEUTRAL,63,67.0,-2.2,-14.8,-11.8,-21.4,0.8,,,,,PENDING,,,,,
 2026-12-30,3532.72,147.78,36.8,NEUTRAL,NEUTRAL,126,61.7,-2.2,-14.8,-11.8,-21.4,0.8,,,,,PENDING,,,,,
 2026-12-30,3532.72,147.78,36.8,NEUTRAL,NEUTRAL,252,56.5,-2.2,-14.8,-11.8,-21.4,0.8,,,,,PENDING,,,,,
+2026-12-31,3510.82,146.84,36.2,NEUTRAL,NEUTRAL,21,65.1,-2.3,-14.5,-12.3,-17.2,0.9,,,,,PENDING,,,,,
+2026-12-31,3510.82,146.84,36.2,NEUTRAL,NEUTRAL,63,66.2,-2.3,-14.5,-12.3,-17.2,0.9,,,,,PENDING,,,,,
+2026-12-31,3510.82,146.84,36.2,NEUTRAL,NEUTRAL,126,56.0,-2.3,-14.5,-12.3,-17.2,0.9,,,,,PENDING,,,,,
+2026-12-31,3510.82,146.84,36.2,NEUTRAL,NEUTRAL,252,56.8,-2.3,-14.5,-12.3,-17.2,0.9,,,,,PENDING,,,,,
