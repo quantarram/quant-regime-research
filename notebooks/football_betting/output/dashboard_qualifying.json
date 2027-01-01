@@ -8,7 +8,7 @@
     "pick":"Arsenal",
     "home_team_matched":"Arsenal",
     "away_team_matched":"Ipswich",
-    "ppg_diff":1.0,
+    "ppg_diff":1.1666666667,
     "home_ppg_home_only":2.4333333333,
     "ppg_diff_threshold":0.8,
     "home_ppg_threshold":2.2666666667,
@@ -28,7 +28,7 @@
     "home_ppg_home_only":2.3666666667,
     "ppg_diff_threshold":0.8,
     "home_ppg_threshold":2.2666666667,
-    "odds":1.18,
+    "odds":1.17,
     "qualifies":true
   },
   {
