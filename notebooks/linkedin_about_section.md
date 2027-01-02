@@ -15,7 +15,7 @@ Conditional Probability of Exceedance (CPE): a live signal system across 161 ins
 - Repos: github.com/quantarram/quant-regime-research, /sg-buy-timing-dashboard
 
 Beyond CPE:
-I took my doctoral multifractal cascade work into finance. Markets predict in pockets, not in the atmosphere's polite, steady fade. Live price forecasts on 22 instruments: no tradeable alpha. It also yields an AI/ML training-window rule. Five attempts to beat the ceiling (architecture, depth, data, loss, uncertainty) failed. A sixth, at the decision layer, hit the same wall.
+I took my doctoral multifractal cascade work into finance. Markets predict in pockets, not in the atmosphere's polite, steady fade. Live price forecasts on 22 instruments: no tradeable alpha. Five attempts to beat the ceiling (architecture, depth, data, loss, uncertainty) failed. A sixth, at the decision layer, hit the same wall.
 
 Failures get equal billing:
 Paper 7's Sugar Reversal: a geographic artefact. The hurricane study: one of two hypotheses backed. Three AI-stock assumptions: empty. Everyday weather: no price signal (Paper 17), so rare extremes stay open. Singapore housing timing: nothing survives out of sample (Paper 18). Nobody asked me to publish these. I did anyway.

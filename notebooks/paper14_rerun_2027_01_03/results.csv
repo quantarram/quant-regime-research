@@ -1,0 +1,481 @@
+ticker,multiple,training,model,error_pct
+GLD,0.5,as published,climatology,3.346
+GLD,0.5,as published,tree,3.675
+GLD,0.5,known outcomes only,climatology,13.041
+GLD,0.5,known outcomes only,tree,13.174
+GLD,0.5,-,no change,13.711
+GLD,1.0,as published,climatology,3.983
+GLD,1.0,as published,tree,4.372
+GLD,1.0,known outcomes only,climatology,12.916
+GLD,1.0,known outcomes only,tree,13.117
+GLD,1.0,-,no change,13.711
+GLD,1.5,as published,climatology,4.454
+GLD,1.5,as published,tree,5.054
+GLD,1.5,known outcomes only,climatology,12.817
+GLD,1.5,known outcomes only,tree,13.012
+GLD,1.5,-,no change,13.711
+GLD,2.0,as published,climatology,4.866
+GLD,2.0,as published,tree,5.426
+GLD,2.0,known outcomes only,climatology,12.694
+GLD,2.0,known outcomes only,tree,12.967
+GLD,2.0,-,no change,13.711
+GLD,3.0,as published,climatology,5.494
+GLD,3.0,as published,tree,6.228
+GLD,3.0,known outcomes only,climatology,12.503
+GLD,3.0,known outcomes only,tree,13.13
+GLD,3.0,-,no change,13.711
+GLD,4.0,as published,climatology,5.984
+GLD,4.0,as published,tree,6.851
+GLD,4.0,known outcomes only,climatology,12.429
+GLD,4.0,known outcomes only,tree,13.258
+GLD,4.0,-,no change,13.711
+GLD,6.0,as published,climatology,6.88
+GLD,6.0,as published,tree,7.748
+GLD,6.0,known outcomes only,climatology,12.388
+GLD,6.0,known outcomes only,tree,13.364
+GLD,6.0,-,no change,13.711
+GLD,8.0,as published,climatology,7.753
+GLD,8.0,as published,tree,8.654
+GLD,8.0,known outcomes only,climatology,12.206
+GLD,8.0,known outcomes only,tree,13.411
+GLD,8.0,-,no change,13.711
+JPM,0.5,as published,climatology,5.705
+JPM,0.5,as published,tree,6.107
+JPM,0.5,known outcomes only,climatology,27.477
+JPM,0.5,known outcomes only,tree,27.668
+JPM,0.5,-,no change,22.32
+JPM,1.0,as published,climatology,6.576
+JPM,1.0,as published,tree,7.215
+JPM,1.0,known outcomes only,climatology,27.289
+JPM,1.0,known outcomes only,tree,27.559
+JPM,1.0,-,no change,22.32
+JPM,1.5,as published,climatology,7.294
+JPM,1.5,as published,tree,8.187
+JPM,1.5,known outcomes only,climatology,27.135
+JPM,1.5,known outcomes only,tree,27.301
+JPM,1.5,-,no change,22.32
+JPM,2.0,as published,climatology,8.022
+JPM,2.0,as published,tree,9.16
+JPM,2.0,known outcomes only,climatology,26.989
+JPM,2.0,known outcomes only,tree,27.339
+JPM,2.0,-,no change,22.32
+JPM,3.0,as published,climatology,9.224
+JPM,3.0,as published,tree,10.539
+JPM,3.0,known outcomes only,climatology,26.704
+JPM,3.0,known outcomes only,tree,26.986
+JPM,3.0,-,no change,22.32
+JPM,4.0,as published,climatology,10.401
+JPM,4.0,as published,tree,11.691
+JPM,4.0,known outcomes only,climatology,26.328
+JPM,4.0,known outcomes only,tree,26.711
+JPM,4.0,-,no change,22.32
+JPM,6.0,as published,climatology,12.203
+JPM,6.0,as published,tree,13.724
+JPM,6.0,known outcomes only,climatology,25.826
+JPM,6.0,known outcomes only,tree,26.703
+JPM,6.0,-,no change,22.32
+JPM,8.0,as published,climatology,13.798
+JPM,8.0,as published,tree,15.607
+JPM,8.0,known outcomes only,climatology,25.548
+JPM,8.0,known outcomes only,tree,26.524
+JPM,8.0,-,no change,22.32
+AAPL,0.5,as published,climatology,5.489
+AAPL,0.5,as published,tree,5.956
+AAPL,0.5,known outcomes only,climatology,26.324
+AAPL,0.5,known outcomes only,tree,26.542
+AAPL,0.5,-,no change,21.318
+AAPL,1.0,as published,climatology,6.666
+AAPL,1.0,as published,tree,7.202
+AAPL,1.0,known outcomes only,climatology,26.035
+AAPL,1.0,known outcomes only,tree,26.434
+AAPL,1.0,-,no change,21.318
+AAPL,1.5,as published,climatology,7.57
+AAPL,1.5,as published,tree,8.438
+AAPL,1.5,known outcomes only,climatology,25.697
+AAPL,1.5,known outcomes only,tree,26.327
+AAPL,1.5,-,no change,21.318
+AAPL,2.0,as published,climatology,8.42
+AAPL,2.0,as published,tree,9.344
+AAPL,2.0,known outcomes only,climatology,25.422
+AAPL,2.0,known outcomes only,tree,26.499
+AAPL,2.0,-,no change,21.318
+AAPL,3.0,as published,climatology,9.766
+AAPL,3.0,as published,tree,10.549
+AAPL,3.0,known outcomes only,climatology,25.078
+AAPL,3.0,known outcomes only,tree,26.834
+AAPL,3.0,-,no change,21.318
+AAPL,4.0,as published,climatology,10.668
+AAPL,4.0,as published,tree,11.645
+AAPL,4.0,known outcomes only,climatology,25.13
+AAPL,4.0,known outcomes only,tree,27.388
+AAPL,4.0,-,no change,21.318
+AAPL,6.0,as published,climatology,11.784
+AAPL,6.0,as published,tree,14.035
+AAPL,6.0,known outcomes only,climatology,25.815
+AAPL,6.0,known outcomes only,tree,28.44
+AAPL,6.0,-,no change,21.318
+AAPL,8.0,as published,climatology,12.963
+AAPL,8.0,as published,tree,15.623
+AAPL,8.0,known outcomes only,climatology,26.348
+AAPL,8.0,known outcomes only,tree,29.946
+AAPL,8.0,-,no change,21.318
+XLK,0.5,as published,climatology,4.5
+XLK,0.5,as published,tree,4.827
+XLK,0.5,known outcomes only,climatology,17.028
+XLK,0.5,known outcomes only,tree,17.107
+XLK,0.5,-,no change,17.217
+XLK,1.0,as published,climatology,5.446
+XLK,1.0,as published,tree,5.949
+XLK,1.0,known outcomes only,climatology,17.059
+XLK,1.0,known outcomes only,tree,17.233
+XLK,1.0,-,no change,17.217
+XLK,1.5,as published,climatology,6.161
+XLK,1.5,as published,tree,6.744
+XLK,1.5,known outcomes only,climatology,17.134
+XLK,1.5,known outcomes only,tree,17.198
+XLK,1.5,-,no change,17.217
+XLK,2.0,as published,climatology,6.676
+XLK,2.0,as published,tree,7.27
+XLK,2.0,known outcomes only,climatology,17.165
+XLK,2.0,known outcomes only,tree,17.469
+XLK,2.0,-,no change,17.217
+XLK,3.0,as published,climatology,7.391
+XLK,3.0,as published,tree,7.965
+XLK,3.0,known outcomes only,climatology,17.227
+XLK,3.0,known outcomes only,tree,17.917
+XLK,3.0,-,no change,17.217
+XLK,4.0,as published,climatology,7.823
+XLK,4.0,as published,tree,8.896
+XLK,4.0,known outcomes only,climatology,17.41
+XLK,4.0,known outcomes only,tree,18.428
+XLK,4.0,-,no change,17.217
+XLK,6.0,as published,climatology,8.771
+XLK,6.0,as published,tree,9.913
+XLK,6.0,known outcomes only,climatology,17.455
+XLK,6.0,known outcomes only,tree,18.558
+XLK,6.0,-,no change,17.217
+XLK,8.0,as published,climatology,9.865
+XLK,8.0,as published,tree,11.303
+XLK,8.0,known outcomes only,climatology,17.417
+XLK,8.0,known outcomes only,tree,18.744
+XLK,8.0,-,no change,17.217
+EURUSD=X,0.5,as published,climatology,2.704
+EURUSD=X,0.5,as published,tree,2.89
+EURUSD=X,0.5,known outcomes only,climatology,10.192
+EURUSD=X,0.5,known outcomes only,tree,10.325
+EURUSD=X,0.5,-,no change,6.389
+EURUSD=X,1.0,as published,climatology,3.204
+EURUSD=X,1.0,as published,tree,3.471
+EURUSD=X,1.0,known outcomes only,climatology,10.213
+EURUSD=X,1.0,known outcomes only,tree,10.346
+EURUSD=X,1.0,-,no change,6.389
+EURUSD=X,1.5,as published,climatology,3.688
+EURUSD=X,1.5,as published,tree,3.915
+EURUSD=X,1.5,known outcomes only,climatology,10.184
+EURUSD=X,1.5,known outcomes only,tree,10.367
+EURUSD=X,1.5,-,no change,6.389
+EURUSD=X,2.0,as published,climatology,4.231
+EURUSD=X,2.0,as published,tree,4.473
+EURUSD=X,2.0,known outcomes only,climatology,10.14
+EURUSD=X,2.0,known outcomes only,tree,10.292
+EURUSD=X,2.0,-,no change,6.389
+EURUSD=X,3.0,as published,climatology,5.233
+EURUSD=X,3.0,as published,tree,5.503
+EURUSD=X,3.0,known outcomes only,climatology,9.911
+EURUSD=X,3.0,known outcomes only,tree,10.16
+EURUSD=X,3.0,-,no change,6.389
+EURUSD=X,4.0,as published,climatology,6.042
+EURUSD=X,4.0,as published,tree,6.236
+EURUSD=X,4.0,known outcomes only,climatology,9.517
+EURUSD=X,4.0,known outcomes only,tree,9.884
+EURUSD=X,4.0,-,no change,6.389
+EURUSD=X,6.0,as published,climatology,6.837
+EURUSD=X,6.0,as published,tree,7.035
+EURUSD=X,6.0,known outcomes only,climatology,8.558
+EURUSD=X,6.0,known outcomes only,tree,9.678
+EURUSD=X,6.0,-,no change,6.389
+EURUSD=X,8.0,as published,climatology,6.956
+EURUSD=X,8.0,as published,tree,7.461
+EURUSD=X,8.0,known outcomes only,climatology,8.117
+EURUSD=X,8.0,known outcomes only,tree,9.75
+EURUSD=X,8.0,-,no change,6.389
+IWM,0.5,as published,climatology,4.272
+IWM,0.5,as published,tree,4.614
+IWM,0.5,known outcomes only,climatology,6.046
+IWM,0.5,known outcomes only,tree,6.424
+IWM,0.5,-,no change,4.523
+IWM,1.0,as published,climatology,4.793
+IWM,1.0,as published,tree,5.305
+IWM,1.0,known outcomes only,climatology,5.707
+IWM,1.0,known outcomes only,tree,6.525
+IWM,1.0,-,no change,4.523
+IWM,1.5,as published,climatology,4.793
+IWM,1.5,as published,tree,5.786
+IWM,1.5,known outcomes only,climatology,5.407
+IWM,1.5,known outcomes only,tree,6.509
+IWM,1.5,-,no change,4.523
+IWM,2.0,as published,climatology,4.74
+IWM,2.0,as published,tree,5.903
+IWM,2.0,known outcomes only,climatology,5.218
+IWM,2.0,known outcomes only,tree,6.457
+IWM,2.0,-,no change,4.523
+IWM,3.0,as published,climatology,4.687
+IWM,3.0,as published,tree,5.908
+IWM,3.0,known outcomes only,climatology,5.029
+IWM,3.0,known outcomes only,tree,6.599
+IWM,3.0,-,no change,4.523
+IWM,4.0,as published,climatology,4.673
+IWM,4.0,as published,tree,6.144
+IWM,4.0,known outcomes only,climatology,4.894
+IWM,4.0,known outcomes only,tree,6.643
+IWM,4.0,-,no change,4.523
+IWM,6.0,as published,climatology,4.618
+IWM,6.0,as published,tree,6.296
+IWM,6.0,known outcomes only,climatology,4.757
+IWM,6.0,known outcomes only,tree,6.462
+IWM,6.0,-,no change,4.523
+IWM,8.0,as published,climatology,4.572
+IWM,8.0,as published,tree,6.281
+IWM,8.0,known outcomes only,climatology,4.731
+IWM,8.0,known outcomes only,tree,6.506
+IWM,8.0,-,no change,4.523
+MSFT,0.5,as published,climatology,8.151
+MSFT,0.5,as published,tree,8.979
+MSFT,0.5,known outcomes only,climatology,21.04
+MSFT,0.5,known outcomes only,tree,21.807
+MSFT,0.5,-,no change,19.056
+MSFT,1.0,as published,climatology,9.84
+MSFT,1.0,as published,tree,10.46
+MSFT,1.0,known outcomes only,climatology,20.547
+MSFT,1.0,known outcomes only,tree,21.644
+MSFT,1.0,-,no change,19.056
+MSFT,1.5,as published,climatology,11.215
+MSFT,1.5,as published,tree,12.499
+MSFT,1.5,known outcomes only,climatology,20.314
+MSFT,1.5,known outcomes only,tree,21.627
+MSFT,1.5,-,no change,19.056
+MSFT,2.0,as published,climatology,12.577
+MSFT,2.0,as published,tree,13.695
+MSFT,2.0,known outcomes only,climatology,20.293
+MSFT,2.0,known outcomes only,tree,21.793
+MSFT,2.0,-,no change,19.056
+MSFT,3.0,as published,climatology,14.68
+MSFT,3.0,as published,tree,15.962
+MSFT,3.0,known outcomes only,climatology,20.145
+MSFT,3.0,known outcomes only,tree,22.405
+MSFT,3.0,-,no change,19.056
+MSFT,4.0,as published,climatology,15.363
+MSFT,4.0,as published,tree,17.622
+MSFT,4.0,known outcomes only,climatology,19.741
+MSFT,4.0,known outcomes only,tree,22.401
+MSFT,4.0,-,no change,19.056
+MSFT,6.0,as published,climatology,16.031
+MSFT,6.0,as published,tree,18.305
+MSFT,6.0,known outcomes only,climatology,17.798
+MSFT,6.0,known outcomes only,tree,21.033
+MSFT,6.0,-,no change,19.056
+MSFT,8.0,as published,climatology,15.499
+MSFT,8.0,as published,tree,19.187
+MSFT,8.0,known outcomes only,climatology,16.269
+MSFT,8.0,known outcomes only,tree,19.909
+MSFT,8.0,-,no change,19.056
+QQQ,0.5,as published,climatology,3.932
+QQQ,0.5,as published,tree,4.228
+QQQ,0.5,known outcomes only,climatology,5.931
+QQQ,0.5,known outcomes only,tree,6.263
+QQQ,0.5,-,no change,4.722
+QQQ,1.0,as published,climatology,4.516
+QQQ,1.0,as published,tree,4.977
+QQQ,1.0,known outcomes only,climatology,5.647
+QQQ,1.0,known outcomes only,tree,6.414
+QQQ,1.0,-,no change,4.722
+QQQ,1.5,as published,climatology,4.585
+QQQ,1.5,as published,tree,5.434
+QQQ,1.5,known outcomes only,climatology,5.37
+QQQ,1.5,known outcomes only,tree,6.404
+QQQ,1.5,-,no change,4.722
+QQQ,2.0,as published,climatology,4.607
+QQQ,2.0,as published,tree,5.685
+QQQ,2.0,known outcomes only,climatology,5.243
+QQQ,2.0,known outcomes only,tree,6.377
+QQQ,2.0,-,no change,4.722
+QQQ,3.0,as published,climatology,4.63
+QQQ,3.0,as published,tree,5.956
+QQQ,3.0,known outcomes only,climatology,5.037
+QQQ,3.0,known outcomes only,tree,6.646
+QQQ,3.0,-,no change,4.722
+QQQ,4.0,as published,climatology,4.593
+QQQ,4.0,as published,tree,6.211
+QQQ,4.0,known outcomes only,climatology,4.864
+QQQ,4.0,known outcomes only,tree,6.615
+QQQ,4.0,-,no change,4.722
+QQQ,6.0,as published,climatology,4.521
+QQQ,6.0,as published,tree,6.51
+QQQ,6.0,known outcomes only,climatology,4.685
+QQQ,6.0,known outcomes only,tree,6.601
+QQQ,6.0,-,no change,4.722
+QQQ,8.0,as published,climatology,4.466
+QQQ,8.0,as published,tree,6.441
+QQQ,8.0,known outcomes only,climatology,4.657
+QQQ,8.0,known outcomes only,tree,6.64
+QQQ,8.0,-,no change,4.722
+SPY,0.5,as published,climatology,3.14
+SPY,0.5,as published,tree,3.374
+SPY,0.5,known outcomes only,climatology,12.65
+SPY,0.5,known outcomes only,tree,12.75
+SPY,0.5,-,no change,12.462
+SPY,1.0,as published,climatology,3.646
+SPY,1.0,as published,tree,3.941
+SPY,1.0,known outcomes only,climatology,12.579
+SPY,1.0,known outcomes only,tree,12.605
+SPY,1.0,-,no change,12.462
+SPY,1.5,as published,climatology,4.044
+SPY,1.5,as published,tree,4.441
+SPY,1.5,known outcomes only,climatology,12.521
+SPY,1.5,known outcomes only,tree,12.65
+SPY,1.5,-,no change,12.462
+SPY,2.0,as published,climatology,4.355
+SPY,2.0,as published,tree,4.854
+SPY,2.0,known outcomes only,climatology,12.479
+SPY,2.0,known outcomes only,tree,12.67
+SPY,2.0,-,no change,12.462
+SPY,3.0,as published,climatology,4.84
+SPY,3.0,as published,tree,5.454
+SPY,3.0,known outcomes only,climatology,12.484
+SPY,3.0,known outcomes only,tree,12.983
+SPY,3.0,-,no change,12.462
+SPY,4.0,as published,climatology,5.24
+SPY,4.0,as published,tree,5.963
+SPY,4.0,known outcomes only,climatology,12.488
+SPY,4.0,known outcomes only,tree,13.315
+SPY,4.0,-,no change,12.462
+SPY,6.0,as published,climatology,6.006
+SPY,6.0,as published,tree,6.932
+SPY,6.0,known outcomes only,climatology,12.399
+SPY,6.0,known outcomes only,tree,13.528
+SPY,6.0,-,no change,12.462
+SPY,8.0,as published,climatology,6.836
+SPY,8.0,as published,tree,8.066
+SPY,8.0,known outcomes only,climatology,12.281
+SPY,8.0,known outcomes only,tree,13.729
+SPY,8.0,-,no change,12.462
+XLE,0.5,as published,climatology,5.707
+XLE,0.5,as published,tree,6.08
+XLE,0.5,known outcomes only,climatology,24.915
+XLE,0.5,known outcomes only,tree,24.936
+XLE,0.5,-,no change,18.708
+XLE,1.0,as published,climatology,6.677
+XLE,1.0,as published,tree,7.393
+XLE,1.0,known outcomes only,climatology,24.677
+XLE,1.0,known outcomes only,tree,24.893
+XLE,1.0,-,no change,18.708
+XLE,1.5,as published,climatology,7.462
+XLE,1.5,as published,tree,8.295
+XLE,1.5,known outcomes only,climatology,24.554
+XLE,1.5,known outcomes only,tree,25.206
+XLE,1.5,-,no change,18.708
+XLE,2.0,as published,climatology,8.22
+XLE,2.0,as published,tree,9.159
+XLE,2.0,known outcomes only,climatology,24.463
+XLE,2.0,known outcomes only,tree,25.202
+XLE,2.0,-,no change,18.708
+XLE,3.0,as published,climatology,9.404
+XLE,3.0,as published,tree,10.568
+XLE,3.0,known outcomes only,climatology,24.549
+XLE,3.0,known outcomes only,tree,25.824
+XLE,3.0,-,no change,18.708
+XLE,4.0,as published,climatology,10.335
+XLE,4.0,as published,tree,11.646
+XLE,4.0,known outcomes only,climatology,24.611
+XLE,4.0,known outcomes only,tree,26.256
+XLE,4.0,-,no change,18.708
+XLE,6.0,as published,climatology,11.774
+XLE,6.0,as published,tree,13.326
+XLE,6.0,known outcomes only,climatology,25.237
+XLE,6.0,known outcomes only,tree,27.262
+XLE,6.0,-,no change,18.708
+XLE,8.0,as published,climatology,13.439
+XLE,8.0,as published,tree,14.837
+XLE,8.0,known outcomes only,climatology,25.921
+XLE,8.0,known outcomes only,tree,28.707
+XLE,8.0,-,no change,18.708
+XLF,0.5,as published,climatology,4.839
+XLF,0.5,as published,tree,5.144
+XLF,0.5,known outcomes only,climatology,18.947
+XLF,0.5,known outcomes only,tree,19.059
+XLF,0.5,-,no change,14.375
+XLF,1.0,as published,climatology,5.5
+XLF,1.0,as published,tree,6.048
+XLF,1.0,known outcomes only,climatology,19.028
+XLF,1.0,known outcomes only,tree,19.504
+XLF,1.0,-,no change,14.375
+XLF,1.5,as published,climatology,6.128
+XLF,1.5,as published,tree,6.927
+XLF,1.5,known outcomes only,climatology,19.196
+XLF,1.5,known outcomes only,tree,19.883
+XLF,1.5,-,no change,14.375
+XLF,2.0,as published,climatology,6.706
+XLF,2.0,as published,tree,7.416
+XLF,2.0,known outcomes only,climatology,19.328
+XLF,2.0,known outcomes only,tree,20.273
+XLF,2.0,-,no change,14.375
+XLF,3.0,as published,climatology,7.842
+XLF,3.0,as published,tree,8.743
+XLF,3.0,known outcomes only,climatology,19.516
+XLF,3.0,known outcomes only,tree,20.824
+XLF,3.0,-,no change,14.375
+XLF,4.0,as published,climatology,9.006
+XLF,4.0,as published,tree,9.826
+XLF,4.0,known outcomes only,climatology,19.627
+XLF,4.0,known outcomes only,tree,21.044
+XLF,4.0,-,no change,14.375
+XLF,6.0,as published,climatology,11.223
+XLF,6.0,as published,tree,12.007
+XLF,6.0,known outcomes only,climatology,19.619
+XLF,6.0,known outcomes only,tree,21.54
+XLF,6.0,-,no change,14.375
+XLF,8.0,as published,climatology,12.608
+XLF,8.0,as published,tree,13.865
+XLF,8.0,known outcomes only,climatology,19.271
+XLF,8.0,known outcomes only,tree,21.532
+XLF,8.0,-,no change,14.375
+XOM,0.5,as published,climatology,4.919
+XOM,0.5,as published,tree,5.289
+XOM,0.5,known outcomes only,climatology,10.896
+XOM,0.5,known outcomes only,tree,11.096
+XOM,0.5,-,no change,7.797
+XOM,1.0,as published,climatology,5.787
+XOM,1.0,as published,tree,6.31
+XOM,1.0,known outcomes only,climatology,10.479
+XOM,1.0,known outcomes only,tree,10.948
+XOM,1.0,-,no change,7.797
+XOM,1.5,as published,climatology,6.51
+XOM,1.5,as published,tree,7.09
+XOM,1.5,known outcomes only,climatology,10.124
+XOM,1.5,known outcomes only,tree,10.878
+XOM,1.5,-,no change,7.797
+XOM,2.0,as published,climatology,7.185
+XOM,2.0,as published,tree,7.727
+XOM,2.0,known outcomes only,climatology,9.719
+XOM,2.0,known outcomes only,tree,10.681
+XOM,2.0,-,no change,7.797
+XOM,3.0,as published,climatology,7.784
+XOM,3.0,as published,tree,8.907
+XOM,3.0,known outcomes only,climatology,9.057
+XOM,3.0,known outcomes only,tree,10.463
+XOM,3.0,-,no change,7.797
+XOM,4.0,as published,climatology,7.793
+XOM,4.0,as published,tree,9.274
+XOM,4.0,known outcomes only,climatology,8.665
+XOM,4.0,known outcomes only,tree,10.624
+XOM,4.0,-,no change,7.797
+XOM,6.0,as published,climatology,7.578
+XOM,6.0,as published,tree,9.516
+XOM,6.0,known outcomes only,climatology,8.336
+XOM,6.0,known outcomes only,tree,10.537
+XOM,6.0,-,no change,7.797
+XOM,8.0,as published,climatology,7.579
+XOM,8.0,as published,tree,9.87
+XOM,8.0,known outcomes only,climatology,8.248
+XOM,8.0,known outcomes only,tree,10.842
+XOM,8.0,-,no change,7.797
