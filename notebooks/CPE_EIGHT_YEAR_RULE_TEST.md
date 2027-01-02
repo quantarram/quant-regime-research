@@ -22,6 +22,6 @@ figure right unless kept signals also come true near the claim.
 | 126 days | dropped | 4,701 | 87% | 38% | 38% |
 
 21 days has only 10 kept rows. Same target and direction at 63 days: kept beat dropped in 12 of 42 cases. Kept entries beat the any-day rate in June and July
-(45% against 33%) and fell well behind in August and September (14% and 11% against 26% and 32%). Gold-volatility conditions (all bullish) were the worst
+(44% against 32%) and fell well behind in August and September (14% and 11% against 26% and 32%). Gold-volatility conditions (all bullish) were the worst
 (8% against 19%), but without them kept signals still trail (32% against 35%). Consistency across past years did not carry into a new market episode.
 The rule is not applied to any dashboard. The frozen list is still to be scored on entries from 2027-01-04.
