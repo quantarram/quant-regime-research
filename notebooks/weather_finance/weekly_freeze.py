@@ -20,9 +20,9 @@ DASH_DEFAULT='/Users/arrams/Documents/personal_work/quant/wid-exposure'
 DASH_PY='/Users/arrams/Documents/personal_work/quant/climate-energy-dashboard/.venv/bin/python'
 KEY=['X','Y','tau_past','tau_future','q_X','q_Y','direction']
 ENSO={'ONI','NINO34','NINO12','NINO3','NINO4','MEI2','SOI'}; EXCL={'ACE','CBTMP','HDDGAS','CDDPOW','ICE','IOD'}
-EVALS=[('b1','formation','cpe_climate_eval.py'),('b2','extreme_formation','cpe_extreme_eval.py'),('b3','slow_formation','cpe_slow_eval.py'),('b4','x4_formation','cpe_x4_eval.py')]
+EVALS=[('b1','formation','cpe_climate_eval.py'),('b2','extreme_formation','cpe_extreme_eval.py'),('b3','slow_formation','cpe_slow_eval.py'),('b4','x4_formation','cpe_x4_eval.py'),('b7','world_formation','cpe_world_eval.py')]
 INDEX_MAP={'climate':['oni.txt','sstoi.txt','ao.txt','nao.txt','pdo.txt','soi.txt'],'climate3':['meiv2.txt','aao.txt','tna.txt','tsa.txt','whwp.txt','pna.txt','sstoi.txt'],
-           'climate4':['tni.txt','npgo.txt','gistemp.csv','snow.txt'],'extremes':['climdiv-pdsist.txt']}
+           'climate4':['tni.txt','npgo.txt','gistemp.csv','snow.txt'],'extremes':['climdiv-pdsist.txt'],'world':['world_monthly.csv']}
 def run(cmd,env=None,cwd=HERE):
     r=subprocess.run(cmd,cwd=cwd,env={**os.environ,**(env or {})},capture_output=True,text=True)
     if r.returncode: print(r.stdout[-1500:],r.stderr[-1500:]); raise SystemExit(f'failed: {" ".join(cmd)}')
@@ -58,9 +58,9 @@ def main():
         for d,fs in INDEX_MAP.items():
             for f in fs:
                 src=os.path.join(CD,'indices',f)
-                if os.path.exists(src): shutil.copy2(src,os.path.join(HERE,'data',d,f))
+                if os.path.exists(src): os.makedirs(os.path.join(HERE,'data',d),exist_ok=True); shutil.copy2(src,os.path.join(HERE,'data',d,f))
         refresh_extra(HERE,CD)
-        for scr in ('cpe_climate_data.py','cpe_slow_data.py','cpe_x4_data.py','cpe_extreme_data.py'): run([sys.executable,scr]); print('rebuilt panel',scr,f'{time.time()-t0:.0f}s',flush=True)
+        for scr in ('cpe_climate_data.py','cpe_slow_data.py','cpe_x4_data.py','cpe_extreme_data.py','cpe_world_data.py'): run([sys.executable,scr]); print('rebuilt panel',scr,f'{time.time()-t0:.0f}s',flush=True)
         for b,mode,scr in EVALS:
             run([sys.executable,scr],env={'EVAL_MODE':mode}); print('evaluated',b,f'{time.time()-t0:.0f}s',flush=True)
     E=pd.concat([pd.read_parquet(os.path.join(HERE,'cpe_climate',f'{m}_eval.parquet')).assign(batch=b) for b,m,_ in EVALS],ignore_index=True).drop_duplicates(KEY)
@@ -83,7 +83,7 @@ def main():
     px=pd.read_parquet(os.path.join(R.NB,'multiasset_prices_live_history.parquet')); ex=pd.read_parquet(os.path.join(R.HERE,'data','universe_all.parquet'))
     for t in R.EXTRA:
         if t in ex.columns and t not in px.columns: px[t]=ex[t].reindex(px.index)
-    parts=[pd.read_parquet(os.path.join(R.HERE,'data',f)).reindex(px.index) for f in ('climate/climate_daily.parquet','extremes/extremes_daily.parquet','slow/slow_daily.parquet','x4/x4_daily.parquet')]
+    parts=[pd.read_parquet(os.path.join(R.HERE,'data',f)).reindex(px.index) for f in ('climate/climate_daily.parquet','extremes/extremes_daily.parquet','slow/slow_daily.parquet','x4/x4_daily.parquet','world/world_daily.parquet')]
     C=pd.concat(parts,axis=1); C=C.loc[:,~C.columns.duplicated()]; inc_f,fut_f,thr_f,_,_=R.build(px,C,R.CUTOFF)
     keep=['Y','X','tau_past','tau_future','q_X','q_Y','direction','CPE','n_condition','n_ep_f','hit_f','conv_f','cpe_test','base_test','n_test','n_ep_t','hit_t','tier','ysub']
     T=W[keep].copy(); T['uncond_prob']=1.0-T.q_Y; T['lift']=T.CPE/T.uncond_prob
@@ -97,7 +97,7 @@ def main():
     P=pd.DataFrame(index=px.index)
     for y in sorted(T.Y.unique()): P[y]=px[y]
     P.to_parquet(os.path.join(CD,f'prices_{bid}.parquet'))
-    man.append({'id':bid,'label':f'Batch {n}: weekly watch tier, new distinct conditions ({a.date})','table':f'cpe_climate_table_{bid}.parquet','events':f'cpe_climate_events_{bid}.csv','prices':f'prices_{bid}.parquet','frozen':a.date,'decisions':False,
+    man.append({'id':bid,'label':f'Batch {n}: weekly watch tier, new distinct conditions ({a.date})','table':f'cpe_climate_table_{bid}.parquet','events':f'cpe_climate_events_{bid}.csv','prices':f'prices_{bid}.parquet','frozen':a.date,'start':a.date,'decisions':False,
         'note':'Weekly watch-tier freeze: only conditions distinct from every earlier table (ENSO family excluded). Weaker evidence; a condition ledger only, not part of the registered decision rule.'})
     json.dump(man,open(man_path,'w'),indent=1)
     print(f'FROZE {bid}: {len(T)} rows, {T.groupby(["X","tau_past","q_X","direction"]).ngroups} conditions, families {sorted(set(T.X.map(fam)))}, sha {sha}')
