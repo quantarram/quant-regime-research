@@ -1,0 +1,125 @@
+{
+ "picks": {
+  "published": [
+   "SPY",
+   "IWM",
+   "AAPL",
+   "MSFT",
+   "GLD"
+  ],
+  "before_test": [
+   "SPY",
+   "MSFT",
+   "JPM",
+   "EURUSD=X"
+  ],
+  "by_block": [
+   {
+    "block_start": "2006-03-31",
+    "instruments": [
+     "SPY",
+     "MSFT",
+     "JPM",
+     "EURUSD=X"
+    ]
+   },
+   {
+    "block_start": "2010-04-15",
+    "instruments": [
+     "MSFT"
+    ]
+   },
+   {
+    "block_start": "2014-04-30",
+    "instruments": [
+     "MSFT"
+    ]
+   },
+   {
+    "block_start": "2018-05-16",
+    "instruments": []
+   },
+   {
+    "block_start": "2022-05-31",
+    "instruments": [
+     "IWM"
+    ]
+   }
+  ]
+ },
+ "results": {
+  "all 12, no filter": {
+   "sharpe": 0.291,
+   "annual_pct": 1.49,
+   "max_drawdown_pct": -11.77,
+   "blocks_beating_all12": 0
+  },
+  "published pick (full history)": {
+   "sharpe": 0.323,
+   "annual_pct": 1.86,
+   "max_drawdown_pct": -16.15,
+   "blocks_beating_all12": 3
+  },
+  "picked once, before the test": {
+   "sharpe": 0.251,
+   "annual_pct": 1.48,
+   "max_drawdown_pct": -18.37,
+   "blocks_beating_all12": 3
+  },
+  "re-picked before each block": {
+   "sharpe": -0.099,
+   "annual_pct": -0.73,
+   "max_drawdown_pct": -40.85,
+   "blocks_beating_all12": 1
+  },
+  "published pick (full history) + crisis sleeve": {
+   "sharpe": 0.357,
+   "annual_pct": 1.75,
+   "max_drawdown_pct": -13.14,
+   "blocks_beating_all12": 3
+  },
+  "picked once, before the test + crisis sleeve": {
+   "sharpe": 0.284,
+   "annual_pct": 1.45,
+   "max_drawdown_pct": -14.99,
+   "blocks_beating_all12": 3
+  },
+  "re-picked before each block + crisis sleeve": {
+   "sharpe": -0.054,
+   "annual_pct": -0.32,
+   "max_drawdown_pct": -34.3,
+   "blocks_beating_all12": 2
+  }
+ },
+ "crisis_sleeve_pre2014": {
+  "signal_days_before_2014": 37,
+  "hit_rate": 1.0,
+  "any_day_rate": 0.5
+ },
+ "jpm_xlb": {
+  "JPM, published": {
+   "model": "credit_only",
+   "master_pct_per_year": 0.78,
+   "kelly_pct_per_year": 27.81,
+   "kelly_beta": 1.79
+  },
+  "XLB, published": {
+   "model": "climatology",
+   "master_pct_per_year": 0.97,
+   "kelly_pct_per_year": 4.82,
+   "kelly_beta": 1.59
+  },
+  "JPM, chosen before 2022": {
+   "model": "both",
+   "master_pct_per_year": -3.44,
+   "kelly_pct_per_year": 22.49,
+   "kelly_beta": 1.9
+  },
+  "XLB, chosen before 2022": {
+   "model": "both",
+   "master_pct_per_year": 2.53,
+   "kelly_pct_per_year": 3.53,
+   "kelly_beta": 1.42
+  }
+ }
+}
