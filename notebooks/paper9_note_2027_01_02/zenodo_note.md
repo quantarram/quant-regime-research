@@ -1,0 +1,3 @@
+Correction (2 January 2027): the section "Calibration discipline: why the financial validation matters here" quotes Paper 4 of this series as out-of-sample. It was not: Paper 4's signal tables were built on data covering its evaluation period. The 97.0% hit rate on 100,397 instances, the t-statistics (5.51, 3.60) and the description of these as held-out tests are withdrawn. With tables built only on earlier data, Paper 4's bullish gold signals came true 76.6% of the time against 89.6% on any ordinary day, and its portfolio tilt fell behind the neutral portfolio. The climate signals in this note do not depend on those figures. The attached PDF has not been changed.
+
+Details: https://zenodo.org/records/20830462
