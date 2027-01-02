@@ -57,3 +57,15 @@ def summary(o,d=None):
     g=o if d is None else o[o.direction==d]; g=g[g.n>0]; n=g.n.sum()
     return dict(signals=int(o.signals.sum()) if d is None else int(o[o.direction==d].signals.sum()), resolved=int(n),
                 claimed=(g.CPE*g.n).sum()/n if n else np.nan, true=g.hits.sum()/n if n else np.nan, anyday=(g.anyday*g.n).sum()/n if n else np.nan)
+
+def join_prices(fx,live,end="2026-12-31"):
+    """Frozen panel, continued with the live history from each column's own last common date (level-matched there)."""
+    live=live[live.index<=end].reindex(columns=fx.columns)
+    idx=fx.index.union(live.index); out={}
+    for c in fx.columns:
+        a=fx[c].reindex(idx); b=live[c].reindex(idx); com=a.notna()&b.notna()
+        if not com.any(): out[c]=a; continue
+        d=idx[com.values][-1]
+        k=1.0 if c in ENGINE_RATES else a[d]/b[d]
+        out[c]=a.where(idx<=d,b*k)
+    return pd.DataFrame(out,index=idx)

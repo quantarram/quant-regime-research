@@ -1,9 +1,6 @@
 from score import *
 fx=pd.read_parquet("prices_fx.parquet"); live=pd.read_parquet("live.parquet").sort_index()
-ext=live[live.index<="2026-12-31"].reindex(columns=fx.columns)
-scale=fx.ffill().iloc[-1]/ext[ext.index<=fx.index[-1]].ffill().iloc[-1]
-scale[[c for c in fx.columns if c in ENGINE_RATES]]=1.0
-full=pd.concat([fx,ext[ext.index>fx.index[-1]]*scale])
+full=join_prices(fx,live)
 pub=pd.read_parquet(D+"/cpe_results.parquet"); pub=pub[pub.Y.isin(GOLD)].reset_index(drop=True)
 s=Scorer(full,start="2026-06-08",end="2026-12-31")
 o=s.score(pub)

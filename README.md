@@ -45,15 +45,15 @@ This produces 169,357 pairwise signals. A greedy joint-conditioning procedure th
 > |---|---|---|---|
 > | As published (in-sample) | 93.0% | 97.0% | 92.9% |
 > | Tables built only to 31 December 2024 | 84.2% | 76.6% | 89.6% |
-> | Published signals fired after 5 June 2026 (new data, to 31 December 2026) | 87.7% | 0.9% | 7.9% |
+> | Published signals fired after 5 June 2026 (new data, to 31 December 2026) | 87.9% | 1.4% | 10.0% |
 >
-> The second row also applies the later FX-alignment and own-period fixes. The paper's 103,983 resolved instances are bullish and bearish together (94.7% came true); 97.0% is the 100,397 bullish ones. Its joint-signal, gold-dashboard and portfolio-tilt results use tables built the same way and have not been re-run. Paper 5 analyses the same portfolio and calibration results, so it is affected too. Details: [`notebooks/paper4_rerun_2027_01_02/`](notebooks/paper4_rerun_2027_01_02/RESULTS.md).
+> The second row also applies the later FX-alignment and own-period fixes. The paper's 103,983 resolved instances are bullish and bearish together (94.7% came true); 97.0% is the 100,397 bullish ones. Its other results use tables built the same way. Rebuilt to end-2024: no joint gold signal fired at all (published: 99.5% came true); gold returned +6.74% on bullish days against +6.87% on all days; and the portfolio tilt did worse than neutral at 21, 63 and 126 days (-0.07%, -0.25%, -0.59% per period; published +0.10%, +0.86%, +1.21%). The cumulative +30.6% and Sharpe 1.43 cannot be reproduced from the saved code. Paper 5 analyses the same portfolio and calibration results, so it is affected too. Details: [`notebooks/paper4_rerun_2027_01_02/`](notebooks/paper4_rerun_2027_01_02/RESULTS.md).
 
 **Key empirical results from the core CPE series (Papers 1–5):**
 - **Calibration (Paper 4):** the 97.0% figure is withdrawn (correction above). With tables limited to data to end-2024, bullish gold signals came true 76.6% of the time, below the 89.6% rate on any ordinary day.
-- **Gold dashboard:** BULLISH throughout all of 2025 (gold: $2,629 → $5,318/oz, +102%). Pivoted BEARISH in early February 2026. Directional discrimination: +7.23% average gold return on BULLISH days vs +2.46% on BEARISH days (from Paper 4's replay, which is in-sample).
+- **Gold dashboard:** BULLISH throughout all of 2025 (gold: $2,629 → $5,318/oz, +102%). Pivoted BEARISH in early February 2026. Directional discrimination: +7.23% average gold return on BULLISH days vs +2.46% on BEARISH days (from Paper 4's replay, which is in-sample; rebuilt to end-2024: +6.74% on bullish days, +5.43% on bearish, +6.87% on all days).
 - **Portfolio tilt (Paper 3):** Hold-to-horizon Sharpe 1.224 (pct_exceeding 1.8% vs 1,000 randomisation repetitions). Cross-sectional extension: Sharpe 1.613 across 61 episode-validated targets. **See the Limitations section below** — a 2026-08 four-year re-test, benchmarked against published momentum strategies, found this result showed up in one of the four real years tested and did not repeat in the other three.
-- **Portfolio tilt (Paper 4):** Cumulative +30.6% vs +17.4% neutral equal-weight over 1.4 years. Sharpe 1.43 vs 1.03 (60/40), 0.94 (time-series momentum), 0.71 (risk parity). In-sample (correction above) and not re-run.
+- **Portfolio tilt (Paper 4):** Cumulative +30.6% vs +17.4% neutral equal-weight over 1.4 years. Sharpe 1.43 vs 1.03 (60/40), 0.94 (time-series momentum), 0.71 (risk parity). In-sample (correction above). Rebuilt to end-2024, the tilt did worse than neutral; these cumulative and Sharpe figures do not reproduce.
 
 ---
 

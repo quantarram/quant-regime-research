@@ -6,13 +6,8 @@ old=pd.read_parquet("cat_2024_fx.parquet"); oldo=own_period(old,fx,pd.Timestamp(
 pub=pd.read_parquet(D+"/cpe_results.parquet"); pub=pub[pub.Y.isin(GOLD)].reset_index(drop=True)
 s={y:pd.read_parquet("prices_raw.parquet")[y].dropna() for y in GOLD}
 imp=[s[y].index[n-1] if n<=len(s[y]) else pd.NaT for y,n in zip(pub.Y,pub.n_total)]
-# outcomes known by end-2026: frozen panel, extended with live rows after its last date (returns chained so there is no level jump)
-ext=live.reindex(columns=fx.columns)
-new=ext[ext.index>fx.index[-1]]
-base=ext[ext.index<=fx.index[-1]]
-scale=fx.ffill().iloc[-1]/base.ffill().iloc[-1]
-rate=[c for c in fx.columns if c in ENGINE_RATES]; scale[rate]=1.0
-full=pd.concat([fx,new*scale]); full=full[~full.index.duplicated()]
+# outcomes known by end-2026
+full=join_prices(fx,live)
 sx=Scorer(full)
 days=sx.idx[(sx.idx>="2025-01-01")&(sx.idx<=fx.index[-1])]
 for name,cat,im in (("published",pub,imp),("table to 2024 + both fixes",oldo,None)):
