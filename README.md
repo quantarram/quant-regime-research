@@ -47,7 +47,7 @@ This produces 169,357 pairwise signals. A greedy joint-conditioning procedure th
 > | Tables built only to 31 December 2024 | 84.2% | 76.6% | 89.6% |
 > | Published signals fired after 5 June 2026 (new data, to 31 December 2026) | 87.7% | 0.9% | 7.9% |
 >
-> The second row also applies the later FX-alignment and own-period fixes. The paper's 103,983 resolved instances are bullish and bearish together (94.7% came true); 97.0% is the 100,397 bullish ones. Its joint-signal, gold-dashboard and portfolio-tilt results use tables built the same way and have not been re-run. Details: [`notebooks/paper4_rerun_2027_01_02/`](notebooks/paper4_rerun_2027_01_02/RESULTS.md).
+> The second row also applies the later FX-alignment and own-period fixes. The paper's 103,983 resolved instances are bullish and bearish together (94.7% came true); 97.0% is the 100,397 bullish ones. Its joint-signal, gold-dashboard and portfolio-tilt results use tables built the same way and have not been re-run. Paper 5 analyses the same portfolio and calibration results, so it is affected too. Details: [`notebooks/paper4_rerun_2027_01_02/`](notebooks/paper4_rerun_2027_01_02/RESULTS.md).
 
 **Key empirical results from the core CPE series (Papers 1–5):**
 - **Calibration (Paper 4):** the 97.0% figure is withdrawn (correction above). With tables limited to data to end-2024, bullish gold signals came true 76.6% of the time, below the 89.6% rate on any ordinary day.
@@ -279,7 +279,7 @@ Updated daily via automated pipeline. All predictions are publicly timestamped a
 - [Paper 8: VPD and Moisture Stress...](https://zenodo.org/records/21021264)
 - [Paper 7: Agricultural Crop-Zone Temperatures in the CPE Framework: Heat Stress Thresholds, Growing Degree Days, and the Reversal of the Paper 6 Sugar Signal](https://zenodo.org/records/20993837)
 - [Paper 6: Beyond Tail Co-Movement: How Temperature Extremes Shift Financial Return Distributions](https://zenodo.org/records/20964819)
-- [Paper 5: Corrected Inference for the CPE Portfolio Tilt Strategy: Newey-West HAC Standard Errors and Robustness Checks](https://zenodo.org/records/20908417)
+- [Paper 5: Corrected Inference for the CPE Portfolio Tilt Strategy: Newey-West HAC Standard Errors and Robustness Checks](https://zenodo.org/records/20908417) (corrected 2 January 2027: analyses Paper 4's in-sample results)
 - [Paper 4: Signal-Level Calibration and Dashboard Utility of the CPE Framework](https://zenodo.org/records/20830462) (corrected 2 January 2027: results were in-sample)
 - [Paper 3: From Descriptive Atlas to Tradeable Signal](https://zenodo.org/records/20815386)
 - [Paper 2: A Conditional Exceedance Framework for Interpretable Trading Decisions](https://zenodo.org/records/20769150)
