@@ -1,0 +1,73 @@
+weights,table,strategy,line,ret,vol,sharpe
+as coded,full_std,5-asset,No-tilt benchmark,16.55,15.3,1.089
+as coded,full_std,5-asset,SPY buy-and-hold,18.01,19.52,0.955
+as coded,full_std,5-asset,Static tilt,17.15,15.48,1.112
+as coded,full_std,5-asset,Hold-to-horizon,18.77,15.15,1.224
+as coded,full_std,61-target,Equal-weight benchmark,14.97,11.59,1.276
+as coded,full_std,61-target,SPY buy-and-hold,18.01,19.52,0.955
+as coded,full_std,61-target,Structure A: Long-tilt,18.91,13.28,1.385
+as coded,full_std,61-target,Structure B: Top-quartile,25.25,14.77,1.616
+as coded,full_std,61-target,Structure C: Score-proportional,22.91,15.25,1.443
+as coded,full_weak,5-asset,No-tilt benchmark,16.55,15.3,1.089
+as coded,full_weak,5-asset,SPY buy-and-hold,18.01,19.52,0.955
+as coded,full_weak,5-asset,Static tilt,16.78,15.4,1.096
+as coded,full_weak,5-asset,Hold-to-horizon,18.89,15.23,1.226
+as coded,full_weak,61-target,Equal-weight benchmark,14.45,10.81,1.317
+as coded,full_weak,61-target,SPY buy-and-hold,18.01,19.52,0.955
+as coded,full_weak,61-target,Structure A: Long-tilt,17.41,12.15,1.397
+as coded,full_weak,61-target,Structure B: Top-quartile,24.58,14.42,1.613
+as coded,full_weak,61-target,Structure C: Score-proportional,22.09,14.82,1.435
+as coded,cut_std,5-asset,No-tilt benchmark,16.55,15.3,1.089
+as coded,cut_std,5-asset,SPY buy-and-hold,18.01,19.52,0.955
+as coded,cut_std,5-asset,Static tilt,17.15,15.48,1.112
+as coded,cut_std,5-asset,Hold-to-horizon,18.77,15.15,1.224
+as coded,cut_std,61-target,Equal-weight benchmark,14.23,11.51,1.228
+as coded,cut_std,61-target,SPY buy-and-hold,18.01,19.52,0.955
+as coded,cut_std,61-target,Structure A: Long-tilt,16.72,12.67,1.298
+as coded,cut_std,61-target,Structure B: Top-quartile,21.45,15.26,1.364
+as coded,cut_std,61-target,Structure C: Score-proportional,21.59,15.42,1.359
+as coded,cut_weak,5-asset,No-tilt benchmark,16.55,15.3,1.089
+as coded,cut_weak,5-asset,SPY buy-and-hold,18.01,19.52,0.955
+as coded,cut_weak,5-asset,Static tilt,16.78,15.4,1.096
+as coded,cut_weak,5-asset,Hold-to-horizon,19.16,16.68,1.147
+as coded,cut_weak,61-target,Equal-weight benchmark,13.78,10.77,1.267
+as coded,cut_weak,61-target,SPY buy-and-hold,18.01,19.52,0.955
+as coded,cut_weak,61-target,Structure A: Long-tilt,15.85,11.71,1.33
+as coded,cut_weak,61-target,Structure B: Top-quartile,21.89,15.04,1.406
+as coded,cut_weak,61-target,Structure C: Score-proportional,21.6,14.96,1.396
+pre-2025,full_std,5-asset,No-tilt benchmark,16.55,15.3,1.089
+pre-2025,full_std,5-asset,SPY buy-and-hold,18.01,19.52,0.955
+pre-2025,full_std,5-asset,Static tilt,17.15,15.48,1.112
+pre-2025,full_std,5-asset,Hold-to-horizon,17.56,15.36,1.142
+pre-2025,full_std,61-target,Equal-weight benchmark,14.49,13.47,1.083
+pre-2025,full_std,61-target,SPY buy-and-hold,18.01,19.52,0.955
+pre-2025,full_std,61-target,Structure A: Long-tilt,17.8,14.71,1.2
+pre-2025,full_std,61-target,Structure B: Top-quartile,23.63,15.68,1.446
+pre-2025,full_std,61-target,Structure C: Score-proportional,21.32,16.14,1.291
+pre-2025,full_weak,5-asset,No-tilt benchmark,16.55,15.3,1.089
+pre-2025,full_weak,5-asset,SPY buy-and-hold,18.01,19.52,0.955
+pre-2025,full_weak,5-asset,Static tilt,16.78,15.4,1.096
+pre-2025,full_weak,5-asset,Hold-to-horizon,17.84,15.58,1.144
+pre-2025,full_weak,61-target,Equal-weight benchmark,13.81,12.53,1.107
+pre-2025,full_weak,61-target,SPY buy-and-hold,18.01,19.52,0.955
+pre-2025,full_weak,61-target,Structure A: Long-tilt,16.35,13.57,1.196
+pre-2025,full_weak,61-target,Structure B: Top-quartile,22.94,15.23,1.447
+pre-2025,full_weak,61-target,Structure C: Score-proportional,20.48,15.6,1.285
+pre-2025,cut_std,5-asset,No-tilt benchmark,16.55,15.3,1.089
+pre-2025,cut_std,5-asset,SPY buy-and-hold,18.01,19.52,0.955
+pre-2025,cut_std,5-asset,Static tilt,17.15,15.48,1.112
+pre-2025,cut_std,5-asset,Hold-to-horizon,17.56,15.36,1.142
+pre-2025,cut_std,61-target,Equal-weight benchmark,14.93,13.71,1.096
+pre-2025,cut_std,61-target,SPY buy-and-hold,18.01,19.52,0.955
+pre-2025,cut_std,61-target,Structure A: Long-tilt,16.91,14.47,1.164
+pre-2025,cut_std,61-target,Structure B: Top-quartile,20.86,16.29,1.257
+pre-2025,cut_std,61-target,Structure C: Score-proportional,21.0,16.45,1.254
+pre-2025,cut_weak,5-asset,No-tilt benchmark,16.55,15.3,1.089
+pre-2025,cut_weak,5-asset,SPY buy-and-hold,18.01,19.52,0.955
+pre-2025,cut_weak,5-asset,Static tilt,16.78,15.4,1.096
+pre-2025,cut_weak,5-asset,Hold-to-horizon,17.84,15.58,1.144
+pre-2025,cut_weak,61-target,Equal-weight benchmark,14.11,12.71,1.114
+pre-2025,cut_weak,61-target,SPY buy-and-hold,18.01,19.52,0.955
+pre-2025,cut_weak,61-target,Structure A: Long-tilt,15.86,13.35,1.183
+pre-2025,cut_weak,61-target,Structure B: Top-quartile,21.32,15.87,1.311
+pre-2025,cut_weak,61-target,Structure C: Score-proportional,21.03,15.79,1.301
