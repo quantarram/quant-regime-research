@@ -107,6 +107,15 @@ _orig.SUBCLASS.update(WX_SUBCLASS)
 for (_k, (_conf, _why)) in WX_CHANNELS.items():
     _orig.ADMISSIBLE_CHANNELS[_k] = _why; _orig.ADMISSIBLE_KEYS.add(_k)
     if _conf != 'standard': _orig.CONFIDENCE_OVERRIDES[_k] = _conf
+# ---- BATCH 7: producing-region rainfall and temperature outside the US (registered 2027-01-02, before any result) ----
+WORLD_NAMES = {'BRA': 'Brazil centre-south (coffee, sugar, orange juice, soybeans)', 'ARG': 'the Argentine Pampas (soybeans, corn, wheat)', 'IND': 'India (sugar, cotton, wheat)',
+               'AUS': 'the Australian wheat belt (wheat, sugar)', 'WAF': 'West Africa (cocoa)', 'SEA': 'South-East Asia (sugar, coffee, palm and hence soybean oil)', 'BS': 'the Black Sea (wheat, corn)'}
+for _r, _what in WORLD_NAMES.items():
+    for _v in ('RAIN', 'TMP'):
+        for _form in ('chg', 'mean'):
+            _orig.SUBCLASS[f'{_r}{_v}_{_form}'] = f'weather_{_r.lower()}'
+    _orig.ADMISSIBLE_CHANNELS[(f'weather_{_r.lower()}', 'agriculture')] = f'rainfall and temperature in {_what} change crop supply and prices'
+    _orig.ADMISSIBLE_KEYS.add((f'weather_{_r.lower()}', 'agriculture'))
 is_admissible = _orig.is_admissible
 admissible_predictors_for = _orig.admissible_predictors_for
 get_subclass = _orig.get_subclass
