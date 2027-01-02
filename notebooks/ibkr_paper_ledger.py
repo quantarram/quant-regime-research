@@ -37,6 +37,13 @@ today forward -- the per-horizon signal detail it needs was never
 persisted for past dates, only the aggregated daily tilt label the
 other two tracks use, so there is no way to backfill its history.
 
+A fourth "follow" track (added 2027-01-02) holds the dashboard's suggested
+weights as published, so money for a tilted-up sleeve comes out of the
+weaker ones. The bullish-only rule cannot do that: with a single sleeve
+tilted up it has nothing to fund it with, and holds the neutral weights.
+The track starts level with the neutral track on its first day and is not
+backfilled.
+
 Usage:
   python ibkr_paper_ledger.py
 ============================================================
@@ -112,6 +119,10 @@ LEDGER_COLS = [
     "hth_turnover_pct", "hth_est_cost_drag_sgd", "hth_cum_cost_drag_sgd",
     "hth_cash_usd",
     "notes",
+    "equities_follow_weight", "gold_follow_weight", "bonds_follow_weight", "crypto_follow_weight", "fx_follow_weight",
+    "equities_follow_shares", "gold_follow_shares", "bonds_follow_shares", "crypto_follow_shares", "fx_follow_shares",
+    "nav_follow_sgd", "daily_return_follow", "cum_return_follow",
+    "follow_est_cost_drag_sgd", "follow_cum_cost_drag_sgd",
 ]
 
 
@@ -218,6 +229,13 @@ def neutral_weights(state):
     return {cls: w / total for cls, w in raw.items()}
 
 
+def follow_weights(state):
+    """The dashboard's suggested weights as published: tilted-down sleeves fund tilted-up ones."""
+    raw = {cls: s["suggested_w"] for cls, s in state.items()}
+    total = sum(raw.values())
+    return {cls: w / total for cls, w in raw.items()}
+
+
 def main():
     print("=" * 60)
     print("  IBKR PAPER LEDGER (simulated)")
@@ -317,6 +335,29 @@ def main():
         nav_tilt_sgd_prev = float(df.iloc[-1]["nav_tilt_sgd"])
         daily_return_tilt = nav_tilt_sgd / nav_tilt_sgd_prev - 1
         cum_return_tilt    = nav_tilt_sgd / STARTING_CAPITAL_SGD - 1
+
+    # ── Follow track: the suggested weights in full ──────────────────
+    target_follow = follow_weights(state)
+    follow_prev_exists = (
+        not df.empty and "equities_follow_shares" in df.columns
+        and pd.notna(df.iloc[-1]["equities_follow_shares"])
+    )
+    if follow_prev_exists:
+        shares_follow_prev = {cls: float(df.iloc[-1][f"{cls}_follow_shares"]) for cls in TICKERS}
+        nav_follow_usd = sum(shares_follow_prev[cls] * prices[cls] for cls in TICKERS)
+        est_cost_follow_usd = sum(
+            abs(target_follow[cls] * nav_follow_usd / prices[cls] - shares_follow_prev[cls]) * prices[cls]
+            * COST_BPS[cls] / 10_000 for cls in TICKERS
+        )
+        cum_cost_follow_prev = float(df.iloc[-1]["follow_cum_cost_drag_sgd"])
+    else:   # opens level with the neutral track, so the two lines compare directly from the first day
+        nav_follow_usd = nav_neutral_usd
+        est_cost_follow_usd = cum_cost_follow_prev = 0.0
+    nav_follow_usd_net = nav_follow_usd - est_cost_follow_usd
+    shares_follow = {cls: target_follow[cls] * nav_follow_usd_net / prices[cls] for cls in TICKERS}
+    nav_follow_sgd = nav_follow_usd_net * usdsgd
+    daily_return_follow = (nav_follow_sgd / float(df.iloc[-1]["nav_follow_sgd"]) - 1) if follow_prev_exists else 0.0
+    cum_return_follow = nav_follow_sgd / STARTING_CAPITAL_SGD - 1
 
     # ── Hold-to-horizon (HTH) track ──────────────────────────────────
     # Respects what CPE actually claims: a signal firing at horizon h is a
@@ -470,6 +511,14 @@ def main():
     row["hth_cum_cost_drag_sgd"] = round(hth_cum_cost_drag_sgd, 4)
     row["hth_cash_usd"]          = round(cash_hth_usd, 2)
     row["notes"]                 = notes
+    for cls in TICKERS:
+        row[f"{cls}_follow_weight"] = round(target_follow[cls] * 100, 2)
+        row[f"{cls}_follow_shares"] = round(shares_follow[cls], 6)
+    row["nav_follow_sgd"]           = round(nav_follow_sgd, 2)
+    row["daily_return_follow"]      = round(daily_return_follow * 100, 4)
+    row["cum_return_follow"]        = round(cum_return_follow * 100, 4)
+    row["follow_est_cost_drag_sgd"] = round(est_cost_follow_usd * usdsgd, 4)
+    row["follow_cum_cost_drag_sgd"] = round(cum_cost_follow_prev + est_cost_follow_usd * usdsgd, 4)
 
     df = pd.concat([df, pd.DataFrame([row], columns=LEDGER_COLS)], ignore_index=True)
     df.to_csv(LEDGER_CSV, index=False)
@@ -486,6 +535,9 @@ def main():
           f"SGD {cum_cost_drag_sgd:,.2f} cumulative (estimated, not measured fills)")
     print(f"  NAV (hold-to-horizon): SGD {nav_hth_sgd:,.2f}  ({cum_return_hth*100:+.2f}% cum, "
           f"{daily_return_hth*100:+.2f}% today)")
+    print(f"  NAV (follow)  : SGD {nav_follow_sgd:,.2f}  ({cum_return_follow*100:+.2f}% cum, "
+          f"{daily_return_follow*100:+.2f}% today)  " +
+          "  ".join(f"{cls}={target_follow[cls]*100:.1f}%" for cls in TICKERS))
     held_str = ", ".join(f"{cls}→{new_hold_until[cls]}" for cls in held_cls + opening_cls) or "none"
     print(f"  HTH active holds: {held_str}")
     print(f"  Row appended → {LEDGER_CSV}")

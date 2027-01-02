@@ -130,6 +130,7 @@ def portfolio_block():
     nav = {"dates": led["date"].tolist()}
     for k in ("tilt", "neutral", "hth"):
         nav[k] = [_r(v, 3) for v in led[f"cum_return_{k}"]]
+    nav["follow"] = [_r(v, 3) for v in led["cum_return_follow"]] if "cum_return_follow" in led else []
     return {"rows": rows, "all": allr, "n_pending": int((p["status"] == "PENDING").sum()),
             "nav": nav, "ledger_start": led["date"].iloc[0], "ledger_last": led["date"].iloc[-1],
             "ledger_days": int(len(led))}
@@ -357,7 +358,7 @@ directionPanel('metals', 'Precious metals dashboard', [{label:'Silver', b:D.meta
   const body = '<div class="charts"><div><div class="c-label">Average resolved-window P&amp;L (%), tilt vs neutral, by horizon</div><div id="pfBars"></div></div>' +
     '<div><div class="c-label">Simulated paper portfolio, cumulative return since ' + P.ledger_start + ' (%)</div><div id="pfNav"></div></div>' +
     '<div><div class="c-label">Tilt minus neutral, average resolved-window P&amp;L, as the record built up (points; shown from 10 windows)</div><div id="pfTrend"></div></div></div>' + t +
-    '<div class="note">The tilt portfolio re-weights daily to the dashboard&rsquo;s bullish tilts; the neutral portfolio keeps constant weights; hold-to-horizon opens a position when a sleeve fires and holds it until the shortest firing horizon elapses. ' +
+    '<div class="note">The tilt portfolio re-weights daily to the dashboard&rsquo;s bullish tilts; the neutral portfolio keeps constant weights; hold-to-horizon opens a position when a sleeve fires and holds it until the shortest firing horizon elapses. The follow track (from 2027-01-02) holds the suggested weights in full, taking money from weaker sleeves, and starts level with neutral. ' +
     'The paper ledger is simulated (no broker), runs from ' + P.ledger_start + ' (' + P.ledger_days + ' daily rows, last ' + P.ledger_last + '), includes estimated trading-cost drag for the tilt and hold-to-horizon tracks, and its bullish-only tilt is a different rule from the resolved-window tilt in the table.</div>';
   addPanel('portfolio', 'Portfolio tilt dashboard', P.all.n + ' resolved windows &middot; ' + P.n_pending + ' pending', body);
   Plotly.newPlot('pfBars', [
@@ -370,7 +371,8 @@ directionPanel('metals', 'Precious metals dashboard', [{label:'Silver', b:D.meta
   Plotly.newPlot('pfNav', [
     {x:P.nav.dates, y:P.nav.tilt, name:'Tilt', mode:'lines', line:{color:'#5B8DBE', width:2}},
     {x:P.nav.dates, y:P.nav.neutral, name:'Neutral', mode:'lines', line:{color:'#B5726A', width:1.5, dash:'dot'}},
-    {x:P.nav.dates, y:P.nav.hth, name:'Hold-to-horizon', mode:'lines', line:{color:'#C8A84A', width:1.5}}
+    {x:P.nav.dates, y:P.nav.hth, name:'Hold-to-horizon', mode:'lines', line:{color:'#C8A84A', width:1.5}},
+    {x:P.nav.dates, y:P.nav.follow, name:'Follow suggested weights', mode:'lines+markers', marker:{size:3}, line:{color:'#4DB87A', width:1.5}}
   ], merge({yaxis:{gridcolor:'#1B1E1B', zeroline:false, ticksuffix:'%'}}), CFG);
 })();
 
