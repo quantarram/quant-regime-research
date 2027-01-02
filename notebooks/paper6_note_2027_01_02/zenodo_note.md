@@ -1,0 +1,3 @@
+Correction (2 January 2027): this paper compares its temperature results with financial-to-financial CPE pairs "achieving 97.0% hit rates" (abstract, introduction and results). That figure, from Paper 4 of this series, was in-sample and is withdrawn: with signal tables built only on earlier data, Paper 4's bullish gold signals came true 76.6% of the time, against 89.6% on any ordinary day. The contrast drawn with financial pairs is therefore not supported. The temperature signals themselves were selected on data to 2024 and do not depend on that figure. The attached PDF has not been changed, and the description below is the original.
+
+Details: https://zenodo.org/records/20830462

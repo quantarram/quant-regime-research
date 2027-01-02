@@ -103,6 +103,7 @@ All probability tables are computed using pre-2025 data and remain frozen during
 - No parameters are tuned on test data. All configurations frozen at training cutoff.
 
 **Climate-finance extensions (Papers 6–9):**
+- **Correction (2027-01-02), Paper 6:** its comparison with financial-to-financial pairs "achieving 97.0% hit rates" uses a Paper 4 figure that was in-sample and is withdrawn (see the Paper 4 correction above). The temperature signals themselves were selected on data to 2024.
 - **Weather data source:** Open-Meteo archive API (free, no API key) for daily city/crop-zone temperatures, growing degree days, and vapour pressure deficit
 - **Financial data:** Same yfinance universe and CPE gating thresholds (CPE ≥ 0.80, lift ≥ 1.5×, n ≥ 100) as the core framework, with weather variables added as conditioning predictors
 - **Paper 7 correction:** rebuilds Paper 6's temperature predictors using ERA5-consistent gridded crop-zone coordinates (rather than city centroids) — see Limitations below for what this correction found. Paper 9 is a standalone research-note summary of the whole programme that revisits this same reversal as its lead example, rather than an independent correction of its own.
