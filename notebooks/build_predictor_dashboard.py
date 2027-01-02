@@ -243,9 +243,11 @@ footer{padding:24px var(--pad) 40px;text-align:center;font-family:var(--mono);fo
     program (five different trading-strategy designs, five post-processing designs, and formal
     statistical alpha-significance tests) found <b>no instrument with statistically demonstrated
     tradeable alpha</b>. The forecasts below have real but modest accuracy value for most instruments
-    &mdash; shown here as an honest, continuously-tracked record, not a signal to act on. “Backtest MAPE”
-    is the mean absolute percentage error of this exact model on genuinely held-out data (2022 onward),
-    never touched during model selection.
+    &mdash; shown here as a continuously-tracked record, not a signal to act on. “Backtest MAPE”
+    is the mean absolute percentage error of this model from 2022 onward. <b>Correction (2027-01-02):</b>
+    those years were also used to choose each instrument&rsquo;s model, so the backtest figures flatter it. Chosen
+    on earlier data only, average accuracy is no better than the plain historical average. The live record
+    is the fair test.
   </div>
   <details class="methodology">
     <summary>What AI/ML models generate these forecasts?</summary>
@@ -277,19 +279,19 @@ footer{padding:24px var(--pad) 40px;text-align:center;font-family:var(--mono);fo
         <tr><td>Credit+VIX</td><td>LightGBM using both regime interactions together</td></tr>
       </table>
       The winner for each instrument is whichever candidate has the lowest mean absolute percentage error (MAPE)
-      on a genuinely held-out period (2022 onward) never touched while choosing between candidates &mdash; climatology
+      from 2022 onward (the forecast horizon was chosen on earlier data, the candidate on this period) &mdash; climatology
       is not a baseline to beat, it is a real candidate, and it wins outright for 12 of the 22 instruments shown below.
       <h4>Training: research vs. live</h4>
       The backtested research behind this dashboard used strict walk-forward validation (each model trained only on
       data before the period it was tested on). The live forecasts shown here instead retrain a single <i>final</i>
       model on all available history through today, each time this page is rebuilt, and predict forward from today's
       freshest feature values &mdash; the one genuinely new mode of operation versus the backtested research.
-      <h4>Post-processing (2 of 22 instruments only)</h4>
-      For <b>GLD and JPM specifically</b> &mdash; the only two instruments, out of five independently designed
-      correction techniques tested, where a real and repeatable forecast bias was found &mdash; an ongoing rolling
+      <h4>Post-processing (GLD only)</h4>
+      For <b>GLD</b> an ongoing rolling
       bias correction (moment-matching then quantile-mapping, refit from a trailing window of already-resolved past
-      predictions) is layered on top of the raw model output. The other 20 instruments use the raw model forecast,
-      uncorrected, because correction was tested and found to make them worse.
+      predictions) is layered on top of the raw model output. The other 21 instruments use the raw model forecast.
+      JPM was also corrected until 2027-01-02; the correction was removed because it does not help over the
+      whole of 2022 onward, and makes forecasts worse when the model is chosen on earlier data.
       <h4>Full methodology</h4>
       Every equation, all five trading-strategy tests, all five post-processing designs, and the honest economic
       results (including why none of this is shown as a trading signal) are documented in the accompanying

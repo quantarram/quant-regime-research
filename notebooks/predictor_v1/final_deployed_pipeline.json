@@ -45,10 +45,9 @@
   "JPM": {
     "winner": "credit_only",
     "horizon": 252,
-    "method": "rolling_postprocessed",
-    "mape_deployed": 9.573500431580452,
-    "mape_raw": 13.369155279088703,
-    "mape_whole_period_fyi": 15.505938333701616
+    "method": "raw",
+    "mape_deployed": 15.387429229319174,
+    "mape_raw": 15.387429229319174
   },
   "MSFT": {
     "winner": "climatology",

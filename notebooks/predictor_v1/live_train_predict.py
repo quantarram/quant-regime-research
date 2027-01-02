@@ -14,7 +14,7 @@ Per-ticker logic driven entirely by `master_model_final_decision.json`
     as `38_fss_selection_holdout_split.py`, trained on every historical row
     with a computable forward-return label, predicting on today's single
     labelless feature row.
-  - ticker in (GLD, JPM): additionally corrected via postprocess_lib, using
+  - ticker GLD: additionally corrected via postprocess_lib, using
     the SAME correction transform (fit from q0.5 resolved pairs) applied
     uniformly across all 5 quantiles -- a monotonic transform (moment-match
     rescale + quantile map are both order-preserving), so applying it
@@ -46,7 +46,7 @@ REPO_DIR = os.path.dirname(OUT_DIR)
 ALPHAS = fl.ALPHAS
 LGB_BASE = dict(n_estimators=200, max_depth=4, learning_rate=0.05,
                  subsample=0.8, colsample_bytree=0.8, random_state=0, verbosity=-1)
-POST_PROCESSED_TICKERS = ("GLD", "JPM")
+POST_PROCESSED_TICKERS = ("GLD",)  # JPM removed 2027-01-02, see paper12_rerun_2027_01_02
 
 
 def load_decisions():
